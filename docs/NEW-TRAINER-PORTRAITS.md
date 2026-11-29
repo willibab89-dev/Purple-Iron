@@ -1,6 +1,6 @@
 # New trainer portraits
 
-All 34 portraits supplied in `newtrainers.zip` are used by 40 individual encounters. Most replace the battle portrait for an existing trainer; their trainer class, team, dialogue and overworld sprite remain the existing ones. The Falkener portrait is used by a Bird Keeper and does not add Falkner as a named character or Gym Leader. Twins is a portrait for a single existing trainer battle; it does not introduce double battles.
+All 34 portraits supplied in `newtrainers.zip` are used by 43 individual encounters. Most replace the battle portrait for an existing trainer; their trainer class, team, dialogue and overworld sprite remain the existing ones. The Falkener portrait is used by a Bird Keeper and does not add Falkner as a named character or Gym Leader. Twins is a portrait for a single existing trainer battle; it does not introduce double battles.
 
 The third student in Viridian's school now offers an optional battle when spoken to. The student is displayed as SCHOOLBOY and uses the first Viridian Forest Bug Catcher team (level 6 Weedle and Caterpie). The student's original explanation remains available after the battle. The school trainer uses an otherwise unused saved event flag and does not share its defeat state with the forest trainer.
 
@@ -8,6 +8,9 @@ The following table lists map, existing class and party number, and portrait; th
 
 | Map | Internal class | Party | Portrait |
 | --- | --- | ---: | --- |
+| Pewter House 2 | Super Nerd | 1 | supernerd2 |
+| Vermilion House 2 | Super Nerd | 2 | supernerd2 |
+| Vermilion House 2 | Sailor | 1 | soldier |
 | Viridian School | Bug Catcher | 1 | schoolboy |
 | Route 3 | Youngster | 1 | schoolboy |
 | Route 3 | Youngster | 2 | youngster2 |

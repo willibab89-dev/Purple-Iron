@@ -4,6 +4,18 @@ GetTrainerName_:
 	and a
 	jr nz, .foundName
 	ld a, [wCurMap]
+	cp VERMILION_HOUSE_2
+	jr nz, .checkSchool
+	ld a, [wTrainerClass]
+	cp SAILOR
+	jr nz, .ordinaryName
+	ld a, [wTrainerNo]
+	cp 1
+	jr nz, .ordinaryName
+	ld hl, IndoorSoldierName
+	jr .foundName
+.checkSchool
+	ld a, [wCurMap]
 	cp VIRIDIAN_SCHOOL
 	jr nz, .ordinaryName
 	ld a, [wTrainerClass]
@@ -38,3 +50,6 @@ GetTrainerName_:
 SchoolTrainerName:
 	db "SCHOOLBOY@"
 	ds 3
+IndoorSoldierName:
+	db "SOLDIER@"
+	ds 5

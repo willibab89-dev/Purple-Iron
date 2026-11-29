@@ -1,8 +1,83 @@
 VermilionHouse2Script:
-	jp EnableAutoTextBoxDrawing
+	call EnableAutoTextBoxDrawing
+	ld hl, VermilionHouse2TrainerHeader0
+	ld de, VermilionHouse2ScriptPointers
+	ld a, [wVermilionHouse2CurScript]
+	call ExecuteCurMapScriptInTable
+	ld [wVermilionHouse2CurScript], a
+	ret
+
+VermilionHouse2ScriptPointers:
+	dw CheckFightingMapTrainers
+	dw DisplayEnemyTrainerTextAndStartBattle
+	dw VermilionHouse2EndTrainerBattle
+
+; The two trainers use different event-flag bytes, so restore the selected
+; header before the common battle-completion handler reads its flag address.
+VermilionHouse2EndTrainerBattle:
+	ld a, [wTrainerHeaderFlagBit]
+	cp 3
+	jr nz, .first
+	ld hl, VermilionHouse2TrainerHeader1
+	call StoreTrainerHeaderPointer
+.first
+	jp EndTrainerBattle
 
 VermilionHouse2TextPointers:
 	dw VermilionHouse2Text1
+	dw VermilionHouse2Text2
+	dw VermilionHouse2Text3
+
+VermilionHouse2TrainerHeader0:
+	dbEventFlagBit EVENT_DEFEATED_HOUSE_SOLDIER ; object 2
+	db 0
+	dwEventFlagAddress EVENT_DEFEATED_HOUSE_SOLDIER
+	dw VermilionHouse2BattleText
+	dw VermilionHouse2AfterText
+	dw VermilionHouse2EndText
+	dw VermilionHouse2EndText
+
+VermilionHouse2TrainerHeader1:
+	dbEventFlagBit EVENT_DEFEATED_VERMILION_COLLECTOR ; object 3
+	db 0
+	dwEventFlagAddress EVENT_DEFEATED_VERMILION_COLLECTOR
+	dw VermilionHouse2NerdBattleText
+	dw VermilionHouse2AfterText
+	dw VermilionHouse2EndText
+	dw VermilionHouse2EndText
+	db $ff
+
+VermilionHouse2Text2:
+	TX_ASM
+	callab IndoorSoldierConversation
+	jr nc, .done
+	ld hl, VermilionHouse2TrainerHeader0
+	call TalkToTrainer
+.done
+	jp TextScriptEnd
+
+VermilionHouse2Text3:
+	TX_ASM
+	callab IndoorNerdLateConversation
+	jr nc, .done
+	ld hl, VermilionHouse2TrainerHeader1
+	call TalkToTrainer
+.done
+	jp TextScriptEnd
+
+VermilionHouse2BattleText:
+	text "Defend yourself!"
+	done
+VermilionHouse2NerdBattleText:
+	text "Let's compare"
+	line "our discoveries!"
+	done
+VermilionHouse2EndText:
+	text "Well fought!"
+	done
+VermilionHouse2AfterText:
+	text "See you around!"
+	done
 
 VermilionHouse2Text1:
 	TX_ASM

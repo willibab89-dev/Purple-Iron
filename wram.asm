@@ -2787,14 +2787,15 @@ wBluesHouseCurScript:: ; d5f3
 	ds 1
 wViridianCityCurScript:: ; d5f4
 	ds 1
-	ds 2
+wCeladonDinerCurScript:: ds 1
+wPewterHouse2CurScript:: ds 1
 wPewterCityCurScript:: ; d5f7
 	ds 1
 wRoute3CurScript:: ; d5f8
 	ds 1
 wRoute4CurScript:: ; d5f9
 	ds 1
-	ds 1
+wVermilionHouse2CurScript:: ds 1
 wViridianGymCurScript:: ; d5fb
 	ds 1
 wPewterGymCurScript:: ; d5fc

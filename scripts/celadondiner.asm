@@ -1,6 +1,38 @@
 CeladonDinerScript:
 	call EnableAutoTextBoxDrawing
+	ld hl, CeladonDinerTrainerHeader
+	ld de, CeladonDinerScriptPointers
+	ld a, [wCeladonDinerCurScript]
+	call ExecuteCurMapScriptInTable
+	ld [wCeladonDinerCurScript], a
 	ret
+
+CeladonDinerScriptPointers:
+	dw CheckFightingMapTrainers
+	dw DisplayEnemyTrainerTextAndStartBattle
+	dw EndTrainerBattle
+
+CeladonDinerTrainerHeader:
+	dbEventFlagBit EVENT_DEFEATED_DINER_GAMBLER ; object 4
+	db 0
+	dwEventFlagAddress EVENT_DEFEATED_DINER_GAMBLER
+	dw CeladonDinerBattleText
+	dw CeladonDinerAfterText
+	dw CeladonDinerEndText
+	dw CeladonDinerEndText
+	db $ff
+
+CeladonDinerBattleText:
+	text "Cards down!"
+	line "Let's battle!"
+	done
+CeladonDinerEndText:
+	text "Well played!"
+	done
+CeladonDinerAfterText:
+	text "Care for another"
+	line "game sometime?"
+	done
 
 CeladonDinerTextPointers:
 	dw CeladonDinerText1
@@ -22,8 +54,13 @@ CeladonDinerText3:
 	db "@"
 
 CeladonDinerText4:
-	TX_FAR _CeladonDinerText4
-	db "@"
+	TX_ASM
+	callab IndoorGamblerConversation
+	jr nc, .done
+	ld hl, CeladonDinerTrainerHeader
+	call TalkToTrainer
+.done
+	jp TextScriptEnd
 
 CeladonDinerText5:
 	TX_ASM

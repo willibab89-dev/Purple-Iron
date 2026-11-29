@@ -86,6 +86,7 @@ jobs:
           python3 tools/test_cocoon.py
           python3 tools/test_reviewed_trainers.py
           python3 tools/test_new_trainer_portraits.py
+          python3 tools/test_indoor_challenges.py
           python3 tools/test_giovanni_no_rematch.py
           python3 tools/test_gym_rematches.py
           python3 tools/test_league_rematches.py
@@ -121,6 +122,7 @@ jobs:
             ${{ runner.temp }}/patches/AUDIT-2026-11-29.md
             ${{ runner.temp }}/patches/ABILITY-AND-VERSION-AUDIT-2026-11-29.md
             ${{ runner.temp }}/patches/NEW-TRAINER-PORTRAITS.md
+            ${{ runner.temp }}/patches/INDOOR-CHALLENGES.md
             ${{ runner.temp }}/patches/UNIQUE-SPECIES.md
             ${{ runner.temp }}/patches/MOVE-PATCH-1.md
             ${{ runner.temp }}/patches/MOVE-PATCH-2.md

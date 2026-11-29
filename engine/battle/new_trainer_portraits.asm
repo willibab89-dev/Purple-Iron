@@ -41,6 +41,12 @@ FindNewTrainerPortrait::
 
 ; map, trainer class, team number, compressed portrait
 NewTrainerPortraitAssignments::
+ db PEWTER_HOUSE_2, SUPER_NERD, 1
+ dw NewTrainer_supernerd2
+ db VERMILION_HOUSE_2, SUPER_NERD, 2
+ dw NewTrainer_supernerd2
+ db VERMILION_HOUSE_2, SAILOR, 1
+ dw NewTrainer_soldier
  db VIRIDIAN_SCHOOL, BUG_CATCHER, 1
  dw NewTrainer_schoolboy
  db ROUTE_3, YOUNGSTER, 1

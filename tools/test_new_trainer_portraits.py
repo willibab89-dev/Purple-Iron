@@ -13,11 +13,11 @@ ROWS = re.findall(r'^ db (\w+), (\w+), (\d+)\n dw NewTrainer_(\w+)$', SOURCE.rea
 MAPS = {name: int(value, 16) for name, value in re.findall(r'^\s*mapconst\s+(\w+),[^\n]*; \$([0-9A-Fa-f]+)', (ROOT/'constants/map_constants.asm').read_text(), re.M)}
 
 def object_file(name):
-    special = {'VIRIDIAN_SCHOOL':'school', 'FIGHTING_DOJO':'fightingdojo', 'ROCKET_HIDEOUT_1':'rockethideout1', 'ROCKET_HIDEOUT_3':'rockethideout3', 'SILPH_CO_2F':'silphco2', 'SILPH_CO_3F':'silphco3', 'VICTORY_ROAD_1':'victoryroad1', 'VICTORY_ROAD_3':'victoryroad3', 'SS_ANNE_8':'ssanne8'}
+    special = {'VIRIDIAN_SCHOOL':'school', 'PEWTER_HOUSE_2':'pewterhouse2', 'VERMILION_HOUSE_2':'vermilionhouse2', 'FIGHTING_DOJO':'fightingdojo', 'ROCKET_HIDEOUT_1':'rockethideout1', 'ROCKET_HIDEOUT_3':'rockethideout3', 'SILPH_CO_2F':'silphco2', 'SILPH_CO_3F':'silphco3', 'VICTORY_ROAD_1':'victoryroad1', 'VICTORY_ROAD_3':'victoryroad3', 'SS_ANNE_8':'ssanne8'}
     return ROOT/'data/mapObjects'/f'{special.get(name, name.replace("_", "").lower())}.asm'
 
 def validate_data():
-    assert len(ROWS)==40 and len({(m,c,n) for m,c,n,p in ROWS})==40
+    assert len(ROWS)==43 and len({(m,c,n) for m,c,n,p in ROWS})==43
     assert {p for m,c,n,p in ROWS} == {p.stem for p in (ROOT/'pic/new_trainers').glob('*.png')}
     for m,c,n,p in ROWS:
         assert m in MAPS and c in TRAINERS, (m,c,n,p)
@@ -72,6 +72,9 @@ def validate(version):
         put('wLinkState',0);put('wCurMap',MAPS['VIRIDIAN_SCHOOL']);put('wTrainerClass',TRAINERS['BUG_CATCHER']);put('wTrainerNo',1);call('GetTrainerName_')
         encoded=bytes(0x80+ord(c)-ord('A') for c in 'SCHOOLBOY')+b'\x50'
         assert bytes(g.memory[addr('wTrainerName'):addr('wTrainerName')+len(encoded)])==encoded,(version,'school name')
+        put('wCurMap',MAPS['VERMILION_HOUSE_2']);put('wTrainerClass',TRAINERS['SAILOR']);put('wTrainerNo',1);call('GetTrainerName_')
+        encoded=bytes(0x80+ord(c)-ord('A') for c in 'SOLDIER')+b'\x50'
+        assert bytes(g.memory[addr('wTrainerName'):addr('wTrainerName')+len(encoded)])==encoded,(version,'soldier name')
         # Talk to the third school object, then execute the actual post-battle
         # map script and verify its event and script reset.
         flagaddr=addr('wEventFlags')+0x91b//8
