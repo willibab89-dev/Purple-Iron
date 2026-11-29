@@ -1967,7 +1967,9 @@ INCLUDE "engine/battle/ghost_marowak_anim.asm"
 INCLUDE "engine/battle/battle_transitions.asm"
 INCLUDE "engine/town_map.asm"
 INCLUDE "engine/mon_party_sprites.asm"
+SECTION "In-game trade engine", ROMX, BANK[$3d]
 INCLUDE "engine/in_game_trades.asm"
+SECTION "Palettes and save", ROMX, BANK[$1c]
 INCLUDE "engine/palettes.asm"
 INCLUDE "engine/save.asm"
 
@@ -2209,6 +2211,7 @@ INCLUDE "engine/battle/ability_ooze.asm"
 INCLUDE "engine/battle/battle_intro_silhouettes.asm"
 INCLUDE "engine/battle/new_trainer_portraits.asm"
 INCLUDE "engine/overworld/indoor_challenges.asm"
+INCLUDE "engine/overworld/special_trades.asm"
 
 SECTION "Nature definitions", ROMX, BANK[$3b]
 INCLUDE "data/natures.asm"

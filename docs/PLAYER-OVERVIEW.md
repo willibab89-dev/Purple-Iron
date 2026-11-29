@@ -11,6 +11,7 @@ Kantwo is a work-in-progress Kanto adventure built on Shin Pokémon Red and Blue
 - **Convenience:** Faster walking, an experience bar, a move relearner and deleter, and five color schemes are available. Ability Capsules, Nature Capsules and First Aid are sold by a postgame vendor in Celadon.
 - **Trainer portraits:** New trainer battle portraits appear throughout Kanto. A student in Viridian's school offers an optional practice battle.
 - **Indoor encounters:** Talk to people indoors for optional battles, games, rewards and clues about newly discovered Pokémon.
+- **Trades:** New traders offer rare Pokémon with specific abilities after you reach certain milestones.
 
 The game still uses a single Special stat. The move panel's power is the move's listed power; abilities and other battle conditions can change the damage it actually deals. Shiny Pokémon exist, but the proposed 1% shiny rate has not yet been implemented.
 

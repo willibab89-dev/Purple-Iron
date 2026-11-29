@@ -10,3 +10,6 @@ TradeMons:
 	db RAICHU,    ELECTRODE,1,"DORIS@@@@@@"
 	db VENONAT,   TANGELA,  2,"CRINKLES@@@"
 	db NIDORAN_M, NIDORAN_F,2,"SPOT@@@@@@@"
+	db SPEAROW,   MAREEP,   0,"MAREEP@@@@@" ; Shed Wool
+	db PIKACHU,   TYKER,    0,"TYKER@@@@@@" ; Savage Jaws
+	db DROWZEE,   SABLEYE,  0,"SABLEYE@@@@" ; Shadow Ambush

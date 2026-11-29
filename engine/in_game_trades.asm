@@ -102,7 +102,7 @@ InGameTrade_DoTrade:
 	ld a, [wcf91]
 	cp b
 	ld a, $2
-	jr nz, .tradeFailed ; jump if the selected mon's species is not the required one
+	jp nz, .tradeFailed ; jump if the selected mon's species is not the required one
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMon1Level
 	ld bc, wPartyMon2 - wPartyMon1
@@ -114,6 +114,10 @@ InGameTrade_DoTrade:
 	ld c, a
 	ld b, FLAG_SET
 	predef FlagActionPredef
+	; wWhichTrade aliases the outgoing trade species during the animation.
+	; Preserve the ID for the special ability assignment after generation.
+	ld a, [wWhichTrade]
+	push af
 	ld hl, ConnectCableText
 	call PrintText
 	ld a, [wWhichPokemon]
@@ -136,6 +140,9 @@ InGameTrade_DoTrade:
 	ld a, $80 ; prevent the player from naming the mon
 	ld [wMonDataLocation], a
 	call AddPartyMon
+	pop af
+	ld [wNatureOverride], a
+	abilitycall ApplySpecialTradeAbility
 	call InGameTrade_CopyDataToReceivedMon
 	callab EvolveTradeMon
 	call ClearScreen

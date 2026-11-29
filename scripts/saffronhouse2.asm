@@ -3,6 +3,34 @@ SaffronHouse2Script:
 
 SaffronHouse2TextPointers:
 	dw SaffronHouse2Text1
+	dw SaffronHouse2Text2
+
+SaffronHouse2Text2:
+	TX_ASM
+	CheckEvent EVENT_BEAT_SILPH_CO_GIOVANNI
+	jr z, .locked
+	ld hl, SaffronSpecialTradeOffer
+	call PrintText
+	ld a, 12
+	ld [wWhichTrade], a
+	predef DoInGameTradeDialogue
+	jp TextScriptEnd
+.locked
+	ld hl, SaffronSpecialTradeLocked
+	call PrintText
+	jp TextScriptEnd
+
+SaffronSpecialTradeLocked:
+	text "ROCKET occupies"
+	line "SILPH CO.! Drive"
+	cont "their boss out,"
+	cont "then come back."
+	done
+SaffronSpecialTradeOffer:
+	text "My SABLEYE has"
+	line "SHADOW AMBUSH."
+	cont "Trade a DROWZEE?"
+	done
 
 SaffronHouse2Text1:
 	TX_ASM

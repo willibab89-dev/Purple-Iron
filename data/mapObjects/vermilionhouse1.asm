@@ -7,10 +7,11 @@ VermilionHouse1Object:
 
 	db 0 ; signs
 
-	db 3 ; objects
+	db 4 ; objects
 	object SPRITE_BUG_CATCHER, 5, 3, STAY, LEFT, 1 ; person
 	object SPRITE_BIRD, 3, 5, WALK, 2, 2 ; person
 	object SPRITE_PAPER_SHEET, 4, 3, STAY, NONE, 3 ; person
+	object SPRITE_BLACK_HAIR_BOY_2, 1, 2, STAY, DOWN, 4 ; special trader
 
 	; warp-to
 	warp_to 2, 7, VERMILION_HOUSE_1_WIDTH
