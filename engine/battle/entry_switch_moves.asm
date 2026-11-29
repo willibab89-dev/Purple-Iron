@@ -88,6 +88,12 @@ EntryTryPhaze:
 	ld a, [wIsInBattle]
 	cp 2
 	jr z, .trainer
+	; Wild Roar/Whirlwind normally take the escape path without a hit test.
+	; Protect must still block them before that path ends the battle.
+	call ProtectCheckTarget
+	ld a, [wAbilityCheckResult]
+	and a
+	jp nz, .failed
 	xor a
 	ret
 .trainer

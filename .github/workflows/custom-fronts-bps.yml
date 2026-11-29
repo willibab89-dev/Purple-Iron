@@ -95,6 +95,7 @@ jobs:
           python3 tools/test_type_chart.py
           python3 tools/test_abilities.py
           python3 tools/test_early_abilities.py
+          python3 tools/test_ability_panel_layout.py
           python3 tools/test_move_info_panel.py
           python3 tools/test_title_exp_bar.py
           python3 tools/test_natures.py
@@ -103,13 +104,16 @@ jobs:
       - name: Upload patches and Windows guide only
         uses: actions/upload-artifact@v4
         with:
-          name: pokemon-183-species-bps
+          name: kantwo-199-species-bps
           retention-days: 30
           if-no-files-found: error
           path: |
             ${{ runner.temp }}/patches/*.bps
             ${{ runner.temp }}/patches/CHECKSUMS.txt
             ${{ runner.temp }}/patches/WINDOWS-PATCHING.md
+            ${{ runner.temp }}/patches/PLAYER-OVERVIEW.md
+            ${{ runner.temp }}/patches/AVAILABILITY-CHECK-2026-11-28.md
+            ${{ runner.temp }}/patches/AUDIT-2026-11-29.md
             ${{ runner.temp }}/patches/UNIQUE-SPECIES.md
             ${{ runner.temp }}/patches/MOVE-PATCH-1.md
             ${{ runner.temp }}/patches/MOVE-PATCH-2.md

@@ -38,6 +38,7 @@ def validate(version):
         call('PrintMenuItem')
         assert text(5,9,3).strip()=='35', (version,'power',text(5,9,3))
         assert text(5,10,3).strip()=='95', (version,'accuracy',text(5,10,3))
+        assert get('wTileMap') is not None and game.memory[addr('wTileMap')+10*20+8]==0x7f,(version,'stray accuracy glyph')
         assert text(3,11,2).strip()=='20' and text(6,11,2).strip()=='35', (version,'pp',text(1,11,9))
         assert text(1,8,6)=='NORMAL', (version,'type',text(1,8,6))
         assert get('wPlayerMoveAccuracy')==242 and get('wCurrentMenuItem')==1

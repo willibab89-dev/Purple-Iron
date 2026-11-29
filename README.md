@@ -1,3 +1,5 @@
+> **Kantwo players:** This branch contains substantial changes beyond the original Shin project described below. See the [Kantwo player overview](docs/PLAYER-OVERVIEW.md) and [current availability](docs/AVAILABILITY-CHECK-2026-11-28.md).
+
 # Shin Pokémon Red and Blue
 
 Version 1.16

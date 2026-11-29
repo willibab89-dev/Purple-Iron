@@ -115,8 +115,6 @@ MoveInfoPanel:
  ld de, wcd6d
  lb bc, 1, 3
  call PrintNumber
- coord hl, 8, 10
- ld [hl], "%"
  jr .pp
 .alwaysHits
  ld a, 100
@@ -125,8 +123,6 @@ MoveInfoPanel:
  ld de, wcd6d
  lb bc, 1, 3
  call PrintNumber
- coord hl, 8, 10
- ld [hl], "%"
  jr .pp
 .noAccuracy
  pop af

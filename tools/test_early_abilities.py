@@ -1885,7 +1885,7 @@ def validate(version):
             for attack,roll,sub,protection,want in [('WATER_GUN',0,0,None,6),('WATER_GUN',39,0,None,6),('WATER_GUN',40,0,None,7),('TACKLE',0,0,None,7),('WATER_GUN',0,1,None,7),('WATER_GUN',0,0,'SHIELD_DUST',7),('WATER_GUN',0,0,'CLEAR_BODY',7)]:
                 init(turn);move(turn,attack);aid(turn,'DEEP_SEA_PRESSURE');aid(1-turn,protection);put('wCustomTargetHadSub',sub);rng(roll);call('AbilityAfterHit');assert get(target+'MonSpeedMod')==want,(turn,attack,roll,sub,protection,'deep sea pressure',get(target+'MonSpeedMod'))
             ap,tp=init(turn);move(turn,'BARRAGE');put(actor+'MoveType',TYPES['WATER']);aid(turn,'DEEP_SEA_PRESSURE');rng(40,0);call('AbilityAfterHit');call('AbilityAfterHit');assert get(target+'MonSpeedMod')==7 and state['index']==1,(turn,'deep sea one roll')
-        for slot,name in [(1,'LIQUID BODY'),(4,'WATER ABSORB'),(5,'DEEP SEA PRESSURE')]:
+        for slot,name in [(1,'LIQUID BODY'),(4,'WATER ABSORB'),(5,'DEEP SEA')]:
             metadata('wPartyMon1','VAPOREON',slot,17);call('AbilityEnsureMon',HL=addr('wPartyMon1'));assert game.register_file.A==255
             game.memory[0xff40]=0;call('AbilityDrawDescription',A=255);expected=bytes(0x7f if c==' ' else 0x80+ord(c)-ord('A') for c in name);assert bytes(game.memory[addr('wTileMap')+4*20+2:addr('wTileMap')+4*20+2+len(name)])==expected,(slot,name)
         for slot in range(1,6):

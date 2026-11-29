@@ -160,6 +160,14 @@ def validate(version):
             init('FLY',turn);put(mine,5);rng(0);execute(turn);assert get(mine)==0,(turn,'charging move resets')
             put(mine,0x83);call('SequenceNewRound');assert get(mine)==3,(turn,'round expiration')
             call('ResidualClearEnemy' if turn else 'ResidualClearPlayer');assert get(mine)==0,(turn,'switch reset')
+        # Protect also stops wild Roar/Whirlwind from ending the battle.
+        for turn in (0,1):
+            for attack in ('ROAR','WHIRLWIND'):
+                for protected in (False,True):
+                    init(attack,turn);put('wIsInBattle',1);put('wCurEnemyLVL',100);put('wBattleMonLevel',100)
+                    put('wPlayerProtect',128 if turn and protected else 0);put('wEnemyProtect',128 if not turn and protected else 0)
+                    put('wEscapedFromBattle',0);rng(0);execute(turn)
+                    assert get('wEscapedFromBattle')==int(not protected),(turn,attack,protected,'wild phazing vs Protect')
         # Newly created Pokémon receive Fortify at the planned level, with PP.
         for species,level in ((68,30),(140,41),(146,46)):
             for current in (level-1,level):
