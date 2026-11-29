@@ -8,7 +8,7 @@ Kantwo is a work-in-progress Kanto adventure built on Shin Pokémon Red and Blue
 - **Updated battles:** Many Pokémon have revised stats, types, moves and abilities. There are new and changed moves, including Protect, Fortify and a stronger-risk Swords Dance. Move selection shows the move's type, listed power, adjusted accuracy and PP.
 - **Status and type changes:** Paralysis halves Speed and has a 20% chance to stop an action. Poison also lowers the affected Pokémon's Special stat. Ground is resisted by Ice, and Poison is neutral against Bug.
 - **Trainers and postgame:** Expect revised teams, rematches and extra postgame encounters, including the special trainer Pokémon. Mew and Mewtwo have postgame requirements.
-- **Convenience:** Faster walking, an experience bar, a move relearner and deleter, and seven color schemes are available. Ability Capsules, Nature Capsules and First Aid are sold by a postgame vendor in Celadon.
+- **Convenience:** Faster walking, an experience bar, a move relearner and deleter, and five color schemes are available. Ability Capsules, Nature Capsules and First Aid are sold by a postgame vendor in Celadon.
 
 The game still uses a single Special stat. The move panel's power is the move's listed power; abilities and other battle conditions can change the damage it actually deals. Shiny Pokémon exist, but the proposed 1% shiny rate has not yet been implemented.
 

@@ -160,7 +160,7 @@ DisplayOptionMenu:
  jr nz, .colorValue
  ld a, [wColorScheme]
  and 7
- cp 7
+ cp 5
  jr c, .colorValue
  xor a
 .colorValue
@@ -168,13 +168,13 @@ DisplayOptionMenu:
  jr z, .colorRight
  and a
  jr nz, .colorLeft
- ld a, 7
+ ld a, 5
 .colorLeft
  dec a
  jr .colorSave
 .colorRight
  inc a
- cp 7
+ cp 5
  jr c, .colorSave
  xor a
 .colorSave
@@ -250,14 +250,12 @@ BattleStyleOptionText:
 ColorSchemeText:
  db "COLOR: @"
 ColorSchemeNames:
- dw .default, .gray, .sgb, .green, .night, .mononoke, .hollow
+ dw .default, .gray, .sgb, .green, .night
 .default db "DEFAULT     @"
 .gray db "BLACK/WHITE @"
 .sgb db "SUPER GB    @"
 .green db "GREEN       @"
 .night db "NIGHT       @"
-.mononoke db "MONONOKE    @"
-.hollow db "HOLLOW      @"
 PlaceColorScheme:
  coord hl, 1, 15
  ld de, ColorSchemeText
@@ -269,7 +267,7 @@ PlaceColorScheme:
  jr nz, .index
  ld a, [wColorScheme]
  and 7
- cp 7
+ cp 5
  jr c, .index
  xor a
 .index
@@ -433,8 +431,8 @@ GetGBCBasePalAddressBanked:
  ld a, [wColorScheme]
  and 7
  jr z, .indexed
- cp 7
- jr z, .indexed
+ cp 5
+ jr nc, .indexed
  cp 2
  jr z, .super
  cp 1
@@ -446,10 +444,7 @@ GetGBCBasePalAddressBanked:
  cp 4
  ld de, ColorSchemeNight
  jr z, .fixed
- cp 5
- ld de, ColorSchemeMononoke
- jr z, .fixed
- ld de, ColorSchemeHollow
+ jr .indexed
 .fixed
  pop hl
  ret

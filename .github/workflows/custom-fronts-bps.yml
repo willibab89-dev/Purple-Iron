@@ -50,6 +50,7 @@ jobs:
         run: |
           python3 -m pip install pyboy==2.9.0 Pillow==11.3.0
           python3 tools/test_unique_species.py
+          python3 tools/test_unique_names.py
           python3 tools/test_pokedex_capacity.py
           python3 tools/test_umbreon_evolution.py
           python3 tools/test_submitted_species_art.py
@@ -91,13 +92,16 @@ jobs:
           python3 tools/test_mew_gate.py
           python3 tools/test_route_encounters.py
           python3 tools/test_postgame_encounters.py
+          python3 tools/test_battle_dispatch.py
           python3 tools/test_badge_boosts.py
           python3 tools/test_type_chart.py
           python3 tools/test_abilities.py
           python3 tools/test_early_abilities.py
           python3 tools/test_ability_panel_layout.py
           python3 tools/test_move_info_panel.py
+          python3 tools/test_level_up_stats.py
           python3 tools/test_title_exp_bar.py
+          python3 tools/test_color_schemes.py
           python3 tools/test_natures.py
           python3 tools/test_status_balance.py
           python3 tools/test_curated_supplies.py

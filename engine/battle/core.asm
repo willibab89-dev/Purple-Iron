@@ -6914,7 +6914,7 @@ DetermineWildOpponent:
 	ret nz
 	callab TryDoWildEncounter
 	ret nz
-InitBattleCommon:
+InitBattleCommon::
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; wispnote - Store PKMN Levels at the beginning of the Battle.
 	callba StorePKMNLevels
@@ -6926,6 +6926,11 @@ InitBattleCommon:
 	push af
 	res 1, [hl]
 	callab InitBattleVariables
+	; A random grass/surf encounter has no scripted opponent. Species IDs
+	; can now exceed 199, so never interpret those wild IDs as trainer IDs.
+	ld a, [wCurOpponent]
+	and a
+	jp z, InitWildBattle
 	ld a, [wEnemyMonSpecies2]
 	sub 200
 	jp c, InitWildBattle

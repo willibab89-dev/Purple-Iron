@@ -7,7 +7,7 @@ MoveInfoPanel:
  ld [H_AUTOBGTRANSFERENABLED], a
  coord hl, 0, 6
  ld b, 5
- ld c, 9
+ ld c, 8
  call TextBoxBorder
  ld a, [wPlayerDisabledMove]
  and a
@@ -162,4 +162,103 @@ MoveInfoPower: db "PWR@"
 MoveInfoAccuracy: db "ACC@"
 MoveInfoPP: db "PP@"
 MoveInfoDash: db "--@"
-MoveInfoDisabled: db "disabled!@"
+MoveInfoDisabled: db "DISABLED@"
+
+; Capture max HP and four core stats before a level-up recalculates them.
+CaptureLevelUpStats:
+ ld a, [wWhichPokemon]
+ jr CaptureLevelUpStatsAtIndex
+
+; ItemUseMedicine restores wWhichPokemon before applying the item, so use
+; its separately saved selection instead.
+CaptureItemLevelUpStats:
+ ld a, [wUsedItemOnWhichPokemon]
+CaptureLevelUpStatsAtIndex:
+ ld hl, wPartyMon1MaxHP
+ ld bc, wPartyMon2 - wPartyMon1
+ call AddNTimes
+ ld de, wLevelUpOldStats
+ ld bc, 10
+ jp CopyData
+
+; The currently loaded party member has the newly calculated stats.
+PrintLevelUpStats:
+ coord hl, 0, 2
+ ld b, 10
+ ld c, 18
+ call TextBoxBorder
+ coord hl, 1, 3
+ ld de, LevelStatsHP
+ call PlaceString
+ coord hl, 1, 5
+ ld de, LevelStatsAttack
+ call PlaceString
+ coord hl, 1, 7
+ ld de, LevelStatsDefense
+ call PlaceString
+ coord hl, 1, 9
+ ld de, LevelStatsSpeed
+ call PlaceString
+ coord hl, 1, 11
+ ld de, LevelStatsSpecial
+ call PlaceString
+ coord hl, 9, 3
+ call LevelStatsArrow
+ coord hl, 9, 5
+ call LevelStatsArrow
+ coord hl, 9, 7
+ call LevelStatsArrow
+ coord hl, 9, 9
+ call LevelStatsArrow
+ coord hl, 9, 11
+ call LevelStatsArrow
+ coord hl, 5, 3
+ ld de, wLevelUpOldStats
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 12, 3
+ ld de, wLoadedMonMaxHP
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 5, 5
+ ld de, wLevelUpOldStats + 2
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 12, 5
+ ld de, wLoadedMonAttack
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 5, 7
+ ld de, wLevelUpOldStats + 4
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 12, 7
+ ld de, wLoadedMonDefense
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 5, 9
+ ld de, wLevelUpOldStats + 6
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 12, 9
+ ld de, wLoadedMonSpeed
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 5, 11
+ ld de, wLevelUpOldStats + 8
+ lb bc, 2, 3
+ call PrintNumber
+ coord hl, 12, 11
+ ld de, wLoadedMonSpecial
+ lb bc, 2, 3
+ jp PrintNumber
+LevelStatsArrow:
+ ld [hl], "-"
+ inc hl
+ ld [hl], "▷"
+ ret
+LevelStatsHP: db "HP@"
+LevelStatsAttack: db "ATK@"
+LevelStatsDefense: db "DEF@"
+LevelStatsSpeed: db "SPD@"
+LevelStatsSpecial: db "SPC@"

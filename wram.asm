@@ -3433,8 +3433,10 @@ wPressureEnemyTracked:: ds 1
 SECTION "Protect scratch", WRAM0[$df5c]
 wPlayerProtect:: ds 1
 wEnemyProtect:: ds 1
-SECTION "Stack", WRAM0[$df5e]
-	ds $a1
+SECTION "Level-up stats", WRAM0[$df5e]
+wLevelUpOldStats:: ds 10
+SECTION "Stack", WRAM0[$df68]
+	ds $97
 wStack:: ; dfff
 
 

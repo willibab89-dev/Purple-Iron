@@ -645,7 +645,7 @@ SendSGBPackets:
  jr z, .gray
  cp $a3
  jr c, .sendSGB
- cp $a7
+ cp $a5
  jr nc, .sendSGB
  sub $a3 - $29
  jr .makePacket

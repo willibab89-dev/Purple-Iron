@@ -225,6 +225,7 @@ GainExperience:
 	ld [wd0b5], a
 	ld [wd11e], a
 	call GetMonHeader
+	abilitycall CaptureLevelUpStats
 	ld bc, (wPartyMon1MaxHP + 1) - wPartyMon1Species
 	add hl, bc
 	push hl
@@ -307,8 +308,7 @@ GainExperience:
 	ld [wMonDataLocation], a
 	callba AnimateEXPBarAgain	;joenote - animate exp bar
 	call LoadMonData
-	ld d, $1
-	callab PrintStatsBox
+	callab PrintLevelUpStats
 	call WaitForTextScrollButtonPress
 	call LoadScreenTilesFromBuffer1
 	xor a ; PLAYER_PARTY_DATA

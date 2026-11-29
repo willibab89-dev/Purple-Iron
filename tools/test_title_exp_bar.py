@@ -41,7 +41,7 @@ def validate(version):
         cases=[(0,'GBCBasePalettes',12*8),(0xa0,'GBCBasePalettes',12*8),
                (0xa1,'ColorSchemeGray',0),(0xa2,'SuperPalettes',12*8),
                (0xa3,'ColorSchemeGreen',0),(0xa4,'ColorSchemeNight',0),
-               (0xa5,'ColorSchemeMononoke',0),(0xa6,'ColorSchemeHollow',0)]
+               (0xa5,'GBCBasePalettes',12*8),(0xa6,'GBCBasePalettes',12*8)]
         for setting,label,offset in cases:
             game.memory[addr('wColorScheme')]=setting;call('RefreshEXPBarPalette')
             assert bytes(game.memory[addr('wGBCPal'):addr('wGBCPal')+8])==data(label,8,offset),(version,setting)

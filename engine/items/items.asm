@@ -1430,6 +1430,7 @@ ItemUseMedicine:
 	ld b, 1
 	jp CalcStats ; recalculate stats
 .useRareCandy
+	abilitycall CaptureItemLevelUpStats
 	push hl
 	ld bc, wPartyMon1Level - wPartyMon1
 	add hl, bc ; hl now points to level
@@ -1501,6 +1502,7 @@ ItemUseMedicine:
 	jp .end_mgene
 ;joenote - added code for the M_GENE
 .useMGene
+	abilitycall CaptureItemLevelUpStats
 	push hl
 	ld bc, wPartyMon1DVs - wPartyMon1
 	add hl, bc ; hl now points to DVs
@@ -1557,8 +1559,7 @@ ItemUseMedicine:
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a
 	call LoadMonData
-	ld d, $01
-	callab PrintStatsBox ; display new stats text box
+	callab PrintLevelUpStats ; compare old and new values
 	call WaitForTextScrollButtonPress ; wait for button press
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a
