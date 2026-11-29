@@ -10,6 +10,8 @@ LoadSAV:
 	jr c, .badsum
 	call LoadSAV2
 	jr c, .badsum
+	callab ExtraLoad
+	jr c, .badsum
 	ld a, $2 ; good checksum
 	jr .goodsum
 .badsum
@@ -261,11 +263,14 @@ SaveSAVtoSRAM2:
 	ret
 
 SaveSAVtoSRAM:
+	extracall ExtraInvalidateSave
 	ld a, $2
 	ld [wSaveFileStatus], a
 	call SaveSAVtoSRAM0
 	call SaveSAVtoSRAM1
-	jp SaveSAVtoSRAM2
+	call SaveSAVtoSRAM2
+	callab ExtraSave
+	ret
 
 SAVCheckSum:
 ;Check Sum (result[1 byte] is complemented)
@@ -335,9 +340,6 @@ ChangeBox::
 	ld a, [wCurrentMenuItem]
 	and a
 	ret nz ; return if No was chosen
-	ld hl, wCurrentBoxNum
-	bit 7, [hl] ; is it the first time player is changing the box?
-	call z, EmptyAllSRAMBoxes ; if so, empty all boxes in SRAM
 	call DisplayChangeBoxMenu
 	call UpdateSprites
 	ld hl, hFlags_0xFFF6
@@ -347,6 +349,11 @@ ChangeBox::
 	res 1, [hl]
 	bit 1, a ; pressed b
 	ret nz
+	; Don't modify saved boxes until the player actually chooses a box.
+	ld hl, wCurrentBoxNum
+	bit 7, [hl]
+	call z, EmptyAllSRAMBoxes
+	extracall ExtraChangeBox
 	call GetBoxSRAMLocation
 	ld e, l
 	ld d, h
@@ -545,6 +552,16 @@ EmptySRAMBox:
 	ret
 
 GetMonCountsForAllBoxes:
+	ld a, [wCurrentBoxNum]
+	bit 7, a
+	jr nz, .readStoredCounts
+	ld hl, wBoxMonCounts
+	ld bc, NUM_BOXES
+	xor a
+	call FillMemory
+	ld hl, wBoxMonCounts
+	jr .copyCurrentCount
+.readStoredCounts
 	ld hl, wBoxMonCounts
 	push hl
 	ld a, SRAM_ENABLE
@@ -563,6 +580,7 @@ GetMonCountsForAllBoxes:
 	pop hl
 
 ; copy the count for the current box from WRAM
+.copyCurrentCount
 	ld a, [wCurrentBoxNum]
 	and $7f
 	ld c, a

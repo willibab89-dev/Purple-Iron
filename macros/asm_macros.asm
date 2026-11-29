@@ -35,6 +35,19 @@ callab: MACRO
 	call Bankswitch
 ENDM
 
+; Preserve the surrounding code's registers and flags across record hooks.
+extracall: MACRO
+	push af
+	push bc
+	push de
+	push hl
+	callab \1
+	pop hl
+	pop de
+	pop bc
+	pop af
+ENDM
+
 jpba: MACRO
 	ld b, BANK(\1)
 	ld hl, \1

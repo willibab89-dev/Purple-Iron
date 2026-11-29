@@ -50,6 +50,7 @@ OakSpeech:
 	jr z, .normalnewgame
 	call DoNewGamePlus
 	predef InitPlayerData2
+	extracall ExtraInitializeNewGamePlus
 	ld a, $FF
 	call PlaySound ; stop music
 	ld a, SFX_GET_ITEM_1
@@ -60,6 +61,7 @@ OakSpeech:
 .normalnewgame
 	call SetDefaultNames
 	predef InitPlayerData2
+	extracall ExtraInitialize
 .newgamedone
 	call RunDefaultPaletteCommand	;gbcnote - reinitialize the default palette in case the pointers got cleared
 ;joenote - give option to play as a female trainer here

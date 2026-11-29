@@ -43,3 +43,34 @@ sBox11:: ds wBoxDataEnd - wBoxDataStart ; b188
 sBox12:: ds wBoxDataEnd - wBoxDataStart ; b5ea
 sBank3AllBoxesChecksum:: ds 1 ; ba4c
 sBank3IndividualBoxChecksums:: ds 6 ; ba4d
+
+; Reserved layout only. No game logic reads or writes these records yet.
+; Records contain 31 move-history bytes, one held-item byte and eight bytes
+; reserved for later per-Pokemon features. Live records and committed save
+; records occupy separate banks so loading can discard unsaved changes.
+SECTION "Reserved Party and Active Box Extras", SRAM, BANK[4]
+sExtraParty:: ds 6 * MON_EXTRA_RECORD_SIZE
+sExtraActiveBox:: ds 20 * MON_EXTRA_RECORD_SIZE
+sExtraDayCare:: ds MON_EXTRA_RECORD_SIZE
+sExtraActiveChecksum:: ds 1
+
+SECTION "Reserved Box Extras 1", SRAM, BANK[5]
+sExtraBoxes1:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE
+
+SECTION "Reserved Box Extras 2", SRAM, BANK[6]
+sExtraBoxes2:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE
+
+SECTION "Reserved Saved Party and Active Box Extras", SRAM, BANK[7]
+sSavedExtraParty:: ds 6 * MON_EXTRA_RECORD_SIZE
+sSavedExtraActiveBox:: ds 20 * MON_EXTRA_RECORD_SIZE
+sSavedExtraDayCare:: ds MON_EXTRA_RECORD_SIZE
+sSavedExtraActiveChecksum:: ds 1
+sSavedExtraBoxChecksums:: ds 12
+sSavedExtraMagic:: ds 2
+sSavedExtraCoreChecksums:: ds 3
+
+SECTION "Reserved Saved Box Extras 1", SRAM, BANK[8]
+sSavedExtraBoxes1:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE
+
+SECTION "Reserved Saved Box Extras 2", SRAM, BANK[9]
+sSavedExtraBoxes2:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE

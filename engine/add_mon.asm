@@ -14,6 +14,7 @@ _AddPartyMon:
 	cp PARTY_LENGTH + 1
 	ret nc ; return if the party is already full
 	ld [de], a
+	extracall ExtraNewPartyMon
 	ld a, [de]
 	ld [hNewPartyLength], a
 	add e
@@ -346,7 +347,10 @@ _MoveMon:
 	jr z, .checkPartyMonSlots
 	cp PARTY_TO_DAYCARE
 	ld hl, wDayCareMon
-	jr z, .findMonDataSrc
+	jr nz, .notDaycareDeposit
+	extracall ExtraTransferMon
+	jr .findMonDataSrc
+.notDaycareDeposit
 	; else it's PARTY_TO_BOX
 	ld hl, wNumInBox
 	ld a, [hl]
@@ -375,6 +379,7 @@ _MoveMon:
 .copySpecies
 	ld [hli], a          ; write new mon ID
 	ld [hl], $ff         ; write new sentinel
+	extracall ExtraTransferMon
 .findMonDataDest
 	ld a, [wMoveMonType]
 	dec a

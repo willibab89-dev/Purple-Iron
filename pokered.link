@@ -185,3 +185,21 @@ SRAM 2
 SRAM 3
   "Saved Boxes 2"
 
+SRAM 4
+  "Reserved Party and Active Box Extras"
+
+SRAM 5
+  "Reserved Box Extras 1"
+
+SRAM 6
+  "Reserved Box Extras 2"
+
+SRAM 7
+  "Reserved Saved Party and Active Box Extras"
+
+SRAM 8
+  "Reserved Saved Box Extras 1"
+
+SRAM 9
+  "Reserved Saved Box Extras 2"
+

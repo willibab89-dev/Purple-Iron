@@ -21,6 +21,9 @@ rLCDC_DEFAULT EQU %11100011
 	di
 
 	xor a
+	; The existing far-call ABI carries an 8-bit ROM bank. Keep the ninth
+	; MBC5 bank bit clear even on a soft reset.
+	ld [MBC5RomBankHigh], a
 	ld [rIF], a
 	ld [rIE], a
 	ld [rSCX], a

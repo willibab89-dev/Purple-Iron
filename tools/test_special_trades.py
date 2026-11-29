@@ -72,8 +72,14 @@ def validate(version):
    g.memory[addr('wCompletedInGameTradeFlags'):addr('wCompletedInGameTradeFlags')+2]=[0,0]
    party('SPEAROW' if selected==0 else 'PIDGEY')
    put('wMonDataLocation',0x80);put('wCurEnemyLVL',17);put('wcf91',ids['PIDGEY' if selected==0 else 'SPEAROW']);call('AddPartyMon')
+   records=[bytes((17*i+j)&255 for j in range(40)) for i in (1,2)]
+   g.memory[0]=0x0a;g.memory[0x4000]=4;extra=addr('sExtraParty')
+   g.memory[extra:extra+80]=list(records[0]+records[1])
    state.update(choose=0,selected=selected,species=ids['SPEAROW'],menus=0,cancel=False);trade(10)
    assert get('wPartyCount')==2 and get('wPartyMon1Species')==ids['PIDGEY'] and get('wPartyMon2Species')==ids['MAREEP'] and get('wPartyMon2Type1')>>5==3,(version,'party slot',selected)
+   g.memory[0]=0x0a;g.memory[0x4000]=4
+   assert bytes(g.memory[extra:extra+40])==records[1-selected],(version,'untraded record',selected)
+   assert bytes(g.memory[extra+40:extra+80])==bytes(40),(version,'new trade record',selected)
   # The relocated engine still executes an original trade, with no forced slot.
   g.memory[addr('wCompletedInGameTradeFlags'):addr('wCompletedInGameTradeFlags')+2]=[0,0]
   party('ABRA');trade(1)

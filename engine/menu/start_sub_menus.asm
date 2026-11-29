@@ -822,6 +822,7 @@ SwitchPartyMon_InitVarOrSwapData:
 .swappingDifferentMons
 	ld a, b
 	ld [wMenuItemToSwap], a
+	extracall ExtraSwapPartyMons
 	push hl
 	push de
 	ld hl, wPartySpecies

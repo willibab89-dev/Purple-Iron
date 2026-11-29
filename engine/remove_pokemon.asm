@@ -1,4 +1,5 @@
 _RemovePokemon:
+	extracall ExtraRemoveMon
 	ld hl, wPartyCount
 	ld a, [wRemoveMonFromBox]
 	and a

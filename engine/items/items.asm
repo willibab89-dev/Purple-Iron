@@ -2904,6 +2904,7 @@ SendNewMonToBox:
 	ld a, [de]
 	inc a
 	ld [de], a
+	extracall ExtraNewBoxMon
 	ld a, [wcf91]
 	ld [wd0b5], a
 	ld c, a

@@ -2,16 +2,19 @@
 
 GBC EQU $11
 
-; MBC1
+; The original labels are retained throughout the engine. These registers
+; have the same addresses on MBC5, except the old banking-mode writes at
+; $6000, which are ignored by MBC5.
 MBC1SRamEnable      EQU $0000
 MBC1RomBank         EQU $2000
 MBC1SRamBank        EQU $4000
 MBC1SRamBankingMode EQU $6000
+MBC5RomBankHigh     EQU $3000
 
 SRAM_DISABLE EQU $00
 SRAM_ENABLE  EQU $0a
 
-NUM_SRAM_BANKS EQU 4
+NUM_SRAM_BANKS EQU 16
 
 ; interrupt flags
 VBLANK   EQU 0

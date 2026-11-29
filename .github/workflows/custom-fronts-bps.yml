@@ -49,6 +49,8 @@ jobs:
       - name: Test species, moves and battle mechanics in PyBoy
         run: |
           python3 -m pip install pyboy==2.9.0 Pillow==11.3.0
+          python3 tools/test_mbc5_sram.py
+          python3 tools/test_pokemon_extra.py
           python3 tools/test_unique_species.py
           python3 tools/test_unique_names.py
           python3 tools/test_pokedex_capacity.py
