@@ -52,6 +52,25 @@ def validate(version):
             put('wColorScheme', 0)
             call('LoadSAV0')
             assert game.memory[addr('wColorScheme')] == setting, (version, setting, 'save/load')
+        # Exercise the actual overworld palette command on GBC, not just its
+        # address resolver: switching to Super GB must update hardware colors.
+        game.memory[0xff40] = 0
+        game.memory[0xff47] = 0xe4
+        game.memory[0xfffe] = 1
+        put('wOnSGB', 1)
+        put('wDefaultPaletteCommand', 9)  # SET_PAL_OVERWORLD
+        put('wCurMap', 0)  # Pallet Town
+        put('wCurMapTileset', 0)
+        hardware = []
+        for setting in (0xa0, 0xa2):
+            put('wColorScheme', setting)
+            call('RunDefaultPaletteCommand')
+            colors = []
+            for i in range(8):
+                game.memory[0xff68] = i
+                colors.append(game.memory[0xff69])
+            hardware.append(bytes(colors))
+        assert hardware[0] != hardware[1], (version, 'Super GB matches Default in hardware', hardware)
         # Super Game Boy mode sends each fixed palette in all four slots.
         packets = []
         def packet_hook(_):
