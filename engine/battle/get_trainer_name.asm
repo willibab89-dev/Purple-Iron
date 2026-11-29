@@ -3,6 +3,18 @@ GetTrainerName_:
 	ld a, [wLinkState]
 	and a
 	jr nz, .foundName
+	ld a, [wCurMap]
+	cp VIRIDIAN_SCHOOL
+	jr nz, .ordinaryName
+	ld a, [wTrainerClass]
+	cp BUG_CATCHER
+	jr nz, .ordinaryName
+	ld a, [wTrainerNo]
+	cp 1
+	jr nz, .ordinaryName
+	ld hl, SchoolTrainerName
+	jr .foundName
+.ordinaryName
 	ld hl, wRivalName
 	ld a, [wTrainerClass]
 	cp SONY1
@@ -22,3 +34,7 @@ GetTrainerName_:
 	ld de, wTrainerName
 	ld bc, $d
 	jp CopyData
+
+SchoolTrainerName:
+	db "SCHOOLBOY@"
+	ds 3

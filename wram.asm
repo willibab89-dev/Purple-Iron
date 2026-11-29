@@ -2781,6 +2781,7 @@ wOaksLabCurScript:: ; d5f0
 	ds 1
 wPalletTownCurScript:: ; d5f1
 	ds 1
+wSchoolCurScript:: ; formerly unused map-script byte
 	ds 1
 wBluesHouseCurScript:: ; d5f3
 	ds 1

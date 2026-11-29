@@ -27,3 +27,12 @@ _SchoolText3::
 	cont "#MON moves"
 	cont "first."
 	done
+
+_SchoolTrainerBeforeText::
+	text "Want to practice"
+	line "what we learned?"
+	done
+
+_SchoolTrainerEndText::
+	text "Good battle!"
+	done

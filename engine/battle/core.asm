@@ -7053,6 +7053,14 @@ _InitBattleCommon:
 
 _LoadTrainerPic:
 ; wd033-wd034 contain pointer to pic
+	ld a, [wLinkState]
+	and a
+	jr nz, .originalSprite ; never replace a link opponent's portrait
+	callab FindNewTrainerPortrait
+	jr nc, .originalSprite
+	ld a, BANK(NewTrainerPortraits)
+	jr .loadSprite
+.originalSprite
 	ld a, [wTrainerPicPointer]
 	ld e, a
 	ld a, [wTrainerPicPointer + 1]

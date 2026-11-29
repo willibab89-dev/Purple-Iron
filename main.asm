@@ -2207,6 +2207,7 @@ INCLUDE "engine/battle/ability_text.asm"
 INCLUDE "engine/battle/ability_extra_text.asm"
 INCLUDE "engine/battle/ability_ooze.asm"
 INCLUDE "engine/battle/battle_intro_silhouettes.asm"
+INCLUDE "engine/battle/new_trainer_portraits.asm"
 
 SECTION "Nature definitions", ROMX, BANK[$3b]
 INCLUDE "data/natures.asm"
