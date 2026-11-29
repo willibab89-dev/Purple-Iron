@@ -10,7 +10,7 @@ AbilityDrawDescriptionBanked:
 	cp ABILITY_EXTENDED
 	jr nz, .ordinary
 	ld a, [wAbilityResolvedExtended]
-	cp AB_CONSERVATIVE - ABILITY_EXTENDED
+	cp AB_ICE_QUEEN - ABILITY_EXTENDED
 	jp nc, .extra
 	and a
 	jr z, .none
@@ -125,47 +125,35 @@ AbilityTextPointers:
 	dw AbilityText267, AbilityText268, AbilityText269, AbilityText270
 	dw AbilityText271, AbilityText272, AbilityText273
 	dw AbilityText274, AbilityText275, AbilityText276
-	dw AbilityText277, AbilityText278, AbilityText279, AbilityText280
-	dw AbilityText281, AbilityText282, AbilityText283, AbilityText284, AbilityText285
-	dw AbilityText286, AbilityText287, AbilityText288, AbilityText289
-	dw AbilityText290, AbilityText291, AbilityText292
-	dw AbilityText293, AbilityText294, AbilityText295
-	dw AbilityText296, AbilityText297, AbilityText298, AbilityText299
-	dw AbilityText300, AbilityText301, AbilityText302
-	dw AbilityText303, AbilityText304
-	dw AbilityText305, AbilityText306, AbilityText307, AbilityText308
-	dw AbilityText309, AbilityText310, AbilityText311, AbilityText312, AbilityText313
-	dw AbilityText314, AbilityText315, AbilityText316
-	dw AbilityText317, AbilityText318
-	dw AbilityText319, AbilityText320, AbilityText321
+	dw AbilityText277, AbilityText278, AbilityText279
 AbilityNone:
 	db "NO ABILITY",$4e,"No ability pool",$4e,"for this",$4e,"species.@"
 AbilityPoisonLeaf:
-	db "POISON LEAF",$4e,"Grass hits have",$4e,"a 25 pct poison",$4e,"odds.@"
+	db "POISON LEAF",$4e,"Grass attacks:",$4e,"25 pct chance",$4e,"to poison foe.@"
 AbilityChlorophyll:
 	db "CHLOROPHYLL",$4e,"Speed x1.5 while",$4e,"HP is below 1/3.@"
 AbilityOvergrowth:
 	db "OVERGROWTH",$4e,"Grass power",$4e,"x1.25 at full",$4e,"HP.@"
 AbilityPhotosynthesisText:
-	db "PHOTOSYNTHESIS",$4e,"Heal 1/16 HP",$4e,"each turn above",$4e,"1/2.@"
+	db "PHOTOSYNTHESIS",$4e,"Above half HP:",$4e,"heal 1/16 max HP",$4e,"each turn.@"
 AbilityVineGuard:
 	db "VINE GUARD",$4e,"Flying damage",$4e,"received x0.5.@"
 AbilityBlaze:
 	db "BLAZE",$4e,"Fire power x1.25",$4e,"below 1/3 HP.@"
 AbilityCombustion:
-	db "COMBUSTION",$4e,"Non-Fire hits:",$4e,"15 pct burn",$4e,"chance.@"
+	db "COMBUSTION",$4e,"Non-Fire hits:",$4e,"15 pct chance",$4e,"to burn foe.@"
 AbilityWildfire:
 	db "WILDFIRE",$4e,"Attack up 1 when",$4e,"it burns an",$4e,"opponent.@"
 AbilityHotTemper:
-	db "HOT TEMPER",$4e,"Physical hit:",$4e,"Special up 1",$4e,"once per battle.@"
+	db "HOT TEMPER",$4e,"When physically",$4e,"hit: Special up",$4e,"1 once per",$4e,"battle.@"
 AbilityConfident:
 	db "CONFIDENT",$4e,"After a miss:",$4e,"Accuracy up 1",$4e,"once per battle.@"
 
 AbilityText11:
-	db "WATER PRESSURE",$4e,"Water up 2 pct",$4e,"per PP left, cap",$4e,"up 50 pct.@"
+	db "WATER PRESSURE",$4e,"Water damage up",$4e,"2 pct per PP",$4e,"left, up to",$4e,"50 pct.@"
 
 AbilityText12:
-	db "SHELL GUARD",$4e,"After a crit:",$4e,"Defense up 1.@"
+	db "SHELL GUARD",$4e,"When hit by a",$4e,"critical:",$4e,"Defense",$4e,"up 1.@"
 
 AbilityText13:
 	db "ANCIENT",$4e,"Maximum HP x1.2.@"
@@ -180,7 +168,7 @@ AbilityText16:
 	db "RUN AWAY",$4e,"Always escape",$4e,"wild battles.@"
 
 AbilityText17:
-	db "REPULSIVE",$4e,"Damaging hits:",$4e,"10 pct flinch",$4e,"odds.@"
+	db "REPULSIVE",$4e,"Damaging hits:",$4e,"10 pct chance",$4e,"to flinch foe.@"
 
 AbilityText18:
 	db "SURVIVAL INST.",$4e,"Below 1/3 HP:",$4e,"Speed up 1 once",$4e,"per battle.@"
@@ -210,13 +198,13 @@ AbilityText26:
 	db "PSIONIC",$4e,"Psychic damage",$4e,"multiplied x1.2.@"
 
 AbilityText27:
-	db "DUST CLOUD",$4e,"Contact taken:",$4e,"25 pct lower foe",$4e,"Accuracy 1",$4e,"stage.@"
+	db "DUST CLOUD",$4e,"Contact hit",$4e,"taken: 25 pct",$4e,"chance to lower",$4e,"foe Accuracy 1.@"
 
 AbilityText28:
 	db "WONDER SKIN",$4e,"Incoming status",$4e,"move accuracy",$4e,"multiplied x0.5.@"
 
 AbilityText29:
-	db "POISON POINT",$4e,"Contact taken:",$4e,"25 pct poison",$4e,"odds.@"
+	db "POISON POINT",$4e,"Contact hit",$4e,"taken: 25 pct",$4e,"chance to poison",$4e,"attacker.@"
 
 AbilityText30:
 	db "VENOMOUS",$4e,"Damage x1.25 to",$4e,"poisoned foes.@"
@@ -225,10 +213,10 @@ AbilityText31:
 	db "PIERCING STING",$4e,"Poison hits Bug",$4e,"at double power.@"
 
 AbilityText32:
-	db "TOXIC SHELL",$4e,"Contact taken:",$4e,"25 pct poison",$4e,"odds.@"
+	db "TOXIC SHELL",$4e,"Contact hit",$4e,"taken: 25 pct",$4e,"chance to poison",$4e,"attacker.@"
 
 AbilityText33:
-	db "RUTHLESS",$4e,"Crit odds x2 vs",$4e,"foes with",$4e,"status.@"
+	db "RUTHLESS",$4e,"Critical chance",$4e,"x2 vs foes with",$4e,"major status.@"
 
 AbilityText34:
 	db "FRENZY",$4e,"Direct move KO:",$4e,"Attack up 1.@"
@@ -236,7 +224,7 @@ AbilityText34:
 AbilityText35:
 	db "STRONG JAW",$4e,"Physical damage",$4e,"x1.15.@"
 AbilityText36:
-	db "VOLTAGE",$4e,"Electric damage",$4e,"x1.2 vs",$4e,"paralysis.@"
+	db "VOLTAGE",$4e,"Electric damage",$4e,"x1.2 vs",$4e,"paralyzed foes.@"
 AbilityText37:
 	db "SNIPER",$4e,"Critical damage",$4e,"x1.5.@"
 AbilityText38:
@@ -244,7 +232,7 @@ AbilityText38:
 AbilityText39:
 	db "SHARP CLAWS",$4e,"Physical crit",$4e,"chance x1.5.@"
 AbilityText40:
-	db "CORNERED",$4e,"Below 1/3 HP:",$4e,"Attack up 1",$4e,"once.@"
+	db "CORNERED",$4e,"Below 1/3 HP:",$4e,"Attack up 1",$4e,"once per battle.@"
 AbilityText41:
 	db "PREDATOR",$4e,"Physical damage",$4e,"x1.2 vs slower",$4e,"foes.@"
 AbilityText42:
@@ -254,29 +242,29 @@ AbilityText43:
 AbilityText44:
 	db "GALE WINGS",$4e,"Flying priority",$4e,"up 1 at full HP.@"
 AbilityText45:
-	db "PIERCING BEAK",$4e,"Flying ignores",$4e,"25 pct of",$4e,"Defense.@"
+	db "PIERCING BEAK",$4e,"Flying attacks",$4e,"ignore 25 pct of",$4e,"foe Defense.@"
 AbilityText46:
 	db "SCAVENGER",$4e,"Direct KO heals",$4e,"1/4 max HP.@"
 AbilityText47:
-	db "HUSTLE",$4e,"Physical damage",$4e,"x1.25; accuracy",$4e,"-15 points.@"
+	db "HUSTLE",$4e,"Physical damage",$4e,"x1.25; physical",$4e,"accuracy down",$4e,"15 points.@"
 AbilityText48:
-	db "POISON HEAL",$4e,"Poison heals 1/8",$4e,"max HP.@"
+	db "POISON HEAL",$4e,"When poisoned,",$4e,"heal 1/8 max HP",$4e,"per turn instead",$4e,"of poison",$4e,"damage.@"
 AbilityText49:
 	db "SHORT TEMPER",$4e,"Attack up 1 when",$4e,"a move misses.@"
 AbilityText50:
-	db "RELENTLESS",$4e,"Each hit boosts",$4e,"next damage",$4e,"10 pct up to",$4e,"30 pct.@"
+	db "RELENTLESS",$4e,"Each damaging",$4e,"hit on same foe",$4e,"boosts next hit",$4e,"10 pct, up to",$4e,"30 pct. Resets",$4e,"on status moves",$4e,"or switching.@"
 AbilityText51:
-	db "INTIMIDATE",$4e,"Foe Speed -1 on",$4e,"entry, once.@"
+	db "INTIMIDATE",$4e,"Entry: foe Speed",$4e,"down 1 once per",$4e,"battle.@"
 AbilityText52:
-	db "SHED SKIN",$4e,"30 pct chance to",$4e,"cure status at",$4e,"turn end.@"
+	db "SHED SKIN",$4e,"30 pct chance to",$4e,"cure major",$4e,"status",$4e,"at turn end.@"
 AbilityText53:
-	db "CORROSIVE VENOM",$4e,"Poison is strong",$4e,"against Rock.@"
+	db "CORROSIVE VENOM",$4e,"Poison attacks",$4e,"are super",$4e,"effective",$4e,"against",$4e,"Rock types.@"
 AbilityText54:
 	db "STATIC",$4e,"Physical hits:",$4e,"20 pct paralyze",$4e,"attacker.@"
 AbilityText55:
 	db "OVERCHARGE",$4e,"Critical hit:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText56:
-	db "QUICK FEET",$4e,"Status raises",$4e,"Speed 1 stage.@"
+	db "QUICK FEET",$4e,"Major status:",$4e,"Speed up 1",$4e,"stage.@"
 AbilityText57:
 	db "ROLLING DEFENSE",$4e,"Normal move:",$4e,"Defense up 1",$4e,"once per battle.@"
 AbilityText58:
@@ -298,13 +286,13 @@ AbilityText65:
 AbilityText66:
 	db "PIERCING HORN",$4e,"Physical hits",$4e,"ignore 20 pct of",$4e,"Defense.@"
 AbilityText67:
-	db "SHEER FORCE",$4e,"Secondary moves",$4e,"x1.2 lose added",$4e,"effects.@"
+	db "SHEER FORCE",$4e,"Moves with extra",$4e,"effects deal",$4e,"x1.2 damage but",$4e,"lose effects.@"
 AbilityText68:
-	db "BLOODLUST",$4e,"Physical hits",$4e,"x1.25 if foe",$4e,"below 1/2.@"
+	db "BLOODLUST",$4e,"Physical damage",$4e,"x1.25 if foe is",$4e,"below half HP.@"
 AbilityText69:
-	db "RAMPAGE",$4e,"Physical hits",$4e,"x1.25 recoil",$4e,"10 pct damage.@"
+	db "RAMPAGE",$4e,"Physical damage",$4e,"x1.25; recoil is",$4e,"10 pct of damage",$4e,"dealt.@"
 AbilityText70:
-	db "LUCKY STAR",$4e,"10 pct chance to",$4e,"deal 50 pct more",$4e,"damage.@"
+	db "LUCKY STAR",$4e,"Attacks have a",$4e,"10 pct chance to",$4e,"deal x1.5",$4e,"damage.@"
 AbilityText71:
 	db "MAGIC GUARD",$4e,"Blocks indirect",$4e,"damage.@"
 AbilityText72:
@@ -312,17 +300,17 @@ AbilityText72:
 AbilityText73:
 	db "UNPREDICTABLE",$4e,"Metronome damage",$4e,"is boosted",$4e,"30 pct.@"
 AbilityText74:
-	db "AFTERMATH",$4e,"Curse the foe",$4e,"that knocks this",$4e,"out.@"
+	db "AFTERMATH",$4e,"When knocked out",$4e,"by a move, curse",$4e,"the attacker.@"
 AbilityText75:
-	db "FOXFIRE",$4e,"Inflict burn:",$4e,"Special up 1",$4e,"once.@"
+	db "FOXFIRE",$4e,"Burning foe:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText76:
-	db "NINE LIVES",$4e,"Survive a fatal",$4e,"hit once per",$4e,"battle.@"
+	db "NINE LIVES",$4e,"Survive a fatal",$4e,"attack at 1 HP",$4e,"once per battle.@"
 AbilityText77:
 	db "FOX'S CUNNING",$4e,"Ghost move:",$4e,"Evasion up 1",$4e,"once per battle.@"
 AbilityText78:
-	db "ILLUSION",$4e,"First attack",$4e,"taken is halved",$4e,"on entry.@"
+	db "ILLUSION",$4e,"First damaging",$4e,"hit taken each",$4e,"entry deals half",$4e,"damage.@"
 AbilityText79:
-	db "INFLATABLE",$4e,"Physical hit:",$4e,"Defense up 1.@"
+	db "INFLATABLE",$4e,"When physically",$4e,"hit: Defense up",$4e,"1 stage.@"
 AbilityText80:
 	db "PERFORMER",$4e,"Sound move",$4e,"accuracy is",$4e,"increased",$4e,"20 pct.@"
 AbilityText81:
@@ -336,7 +324,7 @@ AbilityText84:
 AbilityText85:
 	db "BLOODSUCKER",$4e,"Drain moves heal",$4e,"an extra 25 pct",$4e,"damage.@"
 AbilityText86:
-	db "INFILTRATOR",$4e,"Bypasses screens",$4e,"and Substitute.@"
+	db "INFILTRATOR",$4e,"Attacks bypass",$4e,"Reflect, Light",$4e,"Screen and",$4e,"Substitute.@"
 AbilityText87:
 	db "PERFUME",$4e,"Evasion up 1",$4e,"when entering",$4e,"battle.@"
 AbilityText88:
@@ -344,33 +332,33 @@ AbilityText88:
 AbilityText89:
 	db "POLLEN",$4e,"Powder accuracy",$4e,"gains 20 points.@"
 AbilityText90:
-	db "EFFECT SPORE",$4e,"Physical hits:",$4e,"20 pct poison,",$4e,"para or sleep.@"
+	db "EFFECT SPORE",$4e,"Physical hit",$4e,"taken: 20 pct to",$4e,"poison, paralyze",$4e,"or put attacker",$4e,"to sleep.@"
 AbilityText91:
 	db "STENCH",$4e,"Poisoned foes",$4e,"deal 25 pct less",$4e,"damage.@"
 AbilityText92:
-	db "TOXIC WASTE",$4e,"Heal 1/16 max HP",$4e,"if foe is",$4e,"poisoned.@"
+	db "TOXIC WASTE",$4e,"At turn end:",$4e,"heal 1/16 max HP",$4e,"if foe is",$4e,"poisoned.@"
 AbilityText93:
-	db "LEECHING",$4e,"Physical hits",$4e,"heal 10 pct of",$4e,"damage.@"
+	db "LEECHING",$4e,"Physical attacks",$4e,"heal 10 pct of",$4e,"damage dealt.@"
 AbilityText94:
-	db "PARASITE",$4e,"Contact spreads",$4e,"this ability.@"
+	db "PARASITE",$4e,"Contact hit",$4e,"taken: attacker",$4e,"gets Parasite.@"
 AbilityText95:
 	db "MYCELIUM",$4e,"Status moves",$4e,"bypass accuracy",$4e,"checks.@"
 AbilityText96:
 	db "REGROWTH",$4e,"Heal 1/16 max HP",$4e,"each turn.@"
 AbilityText97:
-	db "DEATH SPORE",$4e,"When knocked",$4e,"out: curse or",$4e,"poison foe.@"
+	db "DEATH SPORE",$4e,"When knocked out",$4e,"by an attack:",$4e,"curse or poison",$4e,"the attacker.@"
 AbilityText98:
-	db "TOXIC SCALES",$4e,"Physical hits:",$4e,"30 pct chance to",$4e,"poison.@"
+	db "TOXIC SCALES",$4e,"Physical hits:",$4e,"30 pct chance to",$4e,"poison the foe.@"
 AbilityText99:
 	db "TINTED LENS",$4e,"Resisted damage",$4e,"is doubled.@"
 AbilityText100:
-	db "POISON ABSORB",$4e,"Heal 1/8 max HP",$4e,"if foe is",$4e,"poisoned.@"
+	db "POISON ABSORB",$4e,"At turn end:",$4e,"heal 1/8 max HP",$4e,"if foe is",$4e,"poisoned.@"
 AbilityText101:
-	db "AMBUSH",$4e,"First attack",$4e,"after entry",$4e,"deals x1.25.@"
+	db "AMBUSH",$4e,"First damaging",$4e,"move each entry",$4e,"deals x1.25",$4e,"damage.@"
 AbilityText102:
 	db "SUBTERRANEAN",$4e,"Super-effective",$4e,"damage x0.75.@"
 AbilityText103:
-	db "ELUSIVE",$4e,"Evasion up 1",$4e,"until attacked.@"
+	db "ELUSIVE",$4e,"On entry:",$4e,"Evasion up 1",$4e,"until targeted",$4e,"by an attack.@"
 AbilityText104:
 	db "AFTERSHOCK",$4e,"Ground hits:",$4e,"20 pct chance to",$4e,"paralyze.@"
 AbilityText105:
@@ -385,31 +373,31 @@ AbilityText109:
 	db "TECHNICIAN",$4e,"Moves with power",$4e,"at most 60:",$4e,"x1.5.@"
 
 AbilityText110:
-	db "HEADACHE",$4e,"Special hit:",$4e,"Special up 1",$4e,"once.@"
+	db "HEADACHE",$4e,"When hit by a",$4e,"special attack:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText111:
-	db "DAMP",$4e,"Explosion",$4e,"immune; Fire",$4e,"damage halved.@"
+	db "DAMP",$4e,"Immune to",$4e,"Selfdestruct and",$4e,"Explosion; Fire",$4e,"damage halved.@"
 AbilityText112:
-	db "CONFOUNDING",$4e,"Psychic hits may",$4e,"confuse the foe.@"
+	db "CONFOUNDING",$4e,"Psychic hits:",$4e,"20 pct chance to",$4e,"confuse foe.@"
 AbilityText113:
-	db "UNSTABLE",$4e,"Below half HP:",$4e,"random stat up",$4e,"1.@"
+	db "UNSTABLE",$4e,"Below half HP:",$4e,"random stat up 1",$4e,"once per battle.@"
 AbilityText114:
-	db "CLOUD NINE",$4e,"Foe cannot lower",$4e,"your stats.@"
+	db "CLOUD NINE",$4e,"Foes cannot",$4e,"lower the user's",$4e,"stats.@"
 AbilityText115:
-	db "SWIFT SWIM",$4e,"Water hit raises",$4e,"Speed two",$4e,"stages.@"
+	db "SWIFT SWIM",$4e,"When hit by a",$4e,"Water attack:",$4e,"Speed up 2.@"
 AbilityText116:
 	db "MIND READER",$4e,"Accuracy cannot",$4e,"be lowered.@"
 
 AbilityText117:
-	db "DEFIANT",$4e,"Status",$4e,"conditions do",$4e,"not lower stats.@"
+	db "DEFIANT",$4e,"Major status",$4e,"conditions do",$4e,"not lower stats.@"
 AbilityText118:
 	db "SCRAPPY",$4e,"Normal and",$4e,"Fighting moves",$4e,"hit Ghosts.@"
 AbilityText119:
-	db "UNSOPHISTICATED",$4e,"100 pct moves:",$4e,"power x1.25;",$4e,"accuracy -10.@"
+	db "UNSOPHISTICATED",$4e,"Moves with 100",$4e,"accuracy deal",$4e,"x1.25 damage but",$4e,"lose 10",$4e,"accuracy.@"
 
 AbilityText120:
-	db "LOYALTY",$4e,"Heal 20 pct max",$4e,"HP after a",$4e,"knockout.@"
+	db "LOYALTY",$4e,"After a direct",$4e,"KO: heal 20 pct",$4e,"of maximum HP.@"
 AbilityText121:
-	db "LEGENDARY",$4e,"Moves with max",$4e,"PP 10 or less:",$4e,"x1.25.@"
+	db "LEGENDARY",$4e,"Moves with max",$4e,"PP of 10 or less",$4e,"deal x1.25",$4e,"damage.@"
 AbilityText122:
 	db "MOMENTUM",$4e,"Recoil move:",$4e,"Speed up 1 once",$4e,"per battle.@"
 AbilityText123:
@@ -420,9 +408,9 @@ AbilityText125:
 	db "INTIMIDATE",$4e,"Entry: foe Speed",$4e,"-1 once per",$4e,"battle.@"
 
 AbilityText126:
-	db "HYPNOTIC",$4e,"Sleep moves:",$4e,"accuracy up 15.@"
+	db "HYPNOTIC",$4e,"Sleep moves gain",$4e,"15 accuracy",$4e,"points.@"
 AbilityText127:
-	db "SLIPPERY",$4e,"Physical hit:",$4e,"Evasion up 1",$4e,"once.@"
+	db "SLIPPERY",$4e,"When physically",$4e,"hit: Evasion up",$4e,"1 once per",$4e,"battle.@"
 AbilityText128:
 	db "HYDRATION",$4e,"Water move heals",$4e,"1/8 maximum HP.@"
 AbilityText129:
@@ -435,42 +423,42 @@ AbilityText131:
 AbilityText132:
 	db "MENTAL SHIELD",$4e,"Special damage",$4e,"received x0.8.@"
 AbilityText133:
-	db "TELEPATHY",$4e,"Psychic move:",$4e,"Evasion up 1",$4e,"once.@"
+	db "TELEPATHY",$4e,"Psychic move:",$4e,"Evasion up 1",$4e,"once per battle.@"
 AbilityText134:
-	db "GENIUS",$4e,"Status moves:",$4e,"accuracy up 15.@"
+	db "GENIUS",$4e,"Status moves",$4e,"gain 15 accuracy",$4e,"points.@"
 AbilityText135:
-	db "MAGIC BOUNCE",$4e,"Reflects status",$4e,"moves at the",$4e,"foe.@"
+	db "MAGIC BOUNCE",$4e,"Reflects foe's",$4e,"targeted status",$4e,"moves back at",$4e,"the foe.@"
 AbilityText136:
 	db "SPOON BENDER",$4e,"Psychic hits",$4e,"ignore 20 pct of",$4e,"Special.@"
 
 AbilityText137:
 	db "NO GUARD",$4e,"Both sides'",$4e,"moves cannot",$4e,"miss.@"
 AbilityText138:
-	db "GUTS",$4e,"Status",$4e,"condition:",$4e,"Attack up 1.@"
+	db "GUTS",$4e,"Major status:",$4e,"Attack up 1",$4e,"until cured.@"
 AbilityText139:
-	db "IRON GRIP",$4e,"Physical damage",$4e,"x1.2 vs high",$4e,"Def.@"
+	db "IRON GRIP",$4e,"Physical damage",$4e,"x1.2 if foe",$4e,"Defense exceeds",$4e,"user Attack.@"
 AbilityText140:
 	db "FOUR ARMS",$4e,"Multi-hit moves",$4e,"always hit",$4e,"maximum.@"
 AbilityText141:
-	db "GRAPPLER",$4e,"Physical hit:",$4e,"10 pct foe",$4e,"Defense -1.@"
+	db "GRAPPLER",$4e,"Physical hits:",$4e,"10 pct chance to",$4e,"lower foe",$4e,"Defense 1.@"
 AbilityText142:
-	db "BODYBUILDER",$4e,"Fighting move:",$4e,"Defense up 1",$4e,"once.@"
+	db "BODYBUILDER",$4e,"Fighting move:",$4e,"Defense up 1",$4e,"once per battle.@"
 
 AbilityText143:
-	db "ACIDIC",$4e,"Poison hit:",$4e,"25 pct foe",$4e,"Defense -1.@"
+	db "ACIDIC",$4e,"Poison hits:",$4e,"25 pct chance to",$4e,"lower foe",$4e,"Defense 1.@"
 AbilityText144:
-	db "CARNIVOROUS",$4e,"Heal 20 pct max",$4e,"HP after a",$4e,"knockout.@"
+	db "CARNIVOROUS",$4e,"After a direct",$4e,"KO: heal 20 pct",$4e,"of maximum HP.@"
 AbilityText145:
-	db "STICKY TRAP",$4e,"Physical hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
+	db "STICKY TRAP",$4e,"Physical hits:",$4e,"20 pct chance to",$4e,"lower foe Speed",$4e,"1 stage.@"
 AbilityText146:
 	db "DIGESTIVE ACID",$4e,"Poison power",$4e,"x1.25 if foe Def",$4e,"above Spc.@"
 
 AbilityText147:
 	db "CLEAR BODY",$4e,"Foes cannot",$4e,"lower your",$4e,"stats.@"
 AbilityText148:
-	db "LIQUID OOZE",$4e,"Draining this",$4e,"mon hurts the",$4e,"attacker.@"
+	db "LIQUID OOZE",$4e,"Drain moves hurt",$4e,"their user",$4e,"instead of",$4e,"healing them.@"
 AbilityText149:
-	db "STINGING SKIN",$4e,"Physical hit:",$4e,"20 pct poisons",$4e,"attacker.@"
+	db "STINGING SKIN",$4e,"Physical hit",$4e,"taken: 20 pct",$4e,"chance to poison",$4e,"attacker.@"
 AbilityText150:
 	db "JELLY BODY",$4e,"Physical damage",$4e,"received x0.8.@"
 
@@ -479,53 +467,53 @@ AbilityText151:
 AbilityText152:
 	db "IMMUNITY",$4e,"Cannot be",$4e,"poisoned.@"
 AbilityText153:
-	db "STURDY",$4e,"Survive lethal",$4e,"hit at full HP",$4e,"with 1.@"
+	db "STURDY",$4e,"At full HP,",$4e,"survive a fatal",$4e,"hit with 1 HP.@"
 AbilityText154:
-	db "ROLLOUT",$4e,"Ground/Rock",$4e,"streak: power up",$4e,"10 pct each.@"
+	db "ROLLOUT",$4e,"Ground or Rock",$4e,"hit streak:",$4e,"damage up 10 pct",$4e,"each. Miss to",$4e,"reset.@"
 AbilityText155:
-	db "HEAVYWEIGHT",$4e,"Rock damage x1.2",$4e,"if Defense is",$4e,"higher.@"
+	db "HEAVYWEIGHT",$4e,"Rock damage x1.2",$4e,"if user Defense",$4e,"exceeds foe",$4e,"Defense.@"
 AbilityText156:
 	db "DIGGER",$4e,"Damage x1.25 vs",$4e,"Ground types.@"
 
 AbilityText157:
-	db "FLAME BODY",$4e,"Physical hit:",$4e,"20 pct burns",$4e,"attacker.@"
+	db "FLAME BODY",$4e,"Physical hit",$4e,"taken: 20 pct",$4e,"chance to burn",$4e,"attacker.@"
 AbilityText158:
-	db "COMPETITIVE",$4e,"Foe raises stat:",$4e,"Attack up 1",$4e,"once.@"
+	db "COMPETITIVE",$4e,"When foe raises",$4e,"a stat: Attack",$4e,"up 1 once per",$4e,"battle.@"
 AbilityText159:
 	db "BLAZING TRAIL",$4e,"Fire damage x1.2",$4e,"if faster than",$4e,"foe.@"
 AbilityText160:
-	db "WILD CHARGE",$4e,"Physical move:",$4e,"Speed up 1 once.@"
+	db "WILD CHARGE",$4e,"Physical move:",$4e,"Speed up 1 once",$4e,"per battle.@"
 AbilityText161:
 	db "STAMINA",$4e,"When hit by an",$4e,"attack: Defense",$4e,"up 1.@"
 
 AbilityText162:
 	db "OBLIVIOUS",$4e,"Cannot be",$4e,"confused or",$4e,"flinched.@"
 AbilityText163:
-	db "UNAWARE",$4e,"Ignores foe",$4e,"boosts when",$4e,"taking damage.@"
+	db "UNAWARE",$4e,"When defending,",$4e,"ignores foe stat",$4e,"boosts.@"
 AbilityText164:
 	db "PATIENT",$4e,"After foe acts:",$4e,"move damage",$4e,"x1.2.@"
 AbilityText165:
 	db "SIMPLE",$4e,"Stat changes are",$4e,"doubled.@"
 
 AbilityText166:
-	db "BATTERY",$4e,"Electric damage",$4e,"x1.2 above half",$4e,"max PP.@"
+	db "BATTERY",$4e,"Electric damage",$4e,"x1.2 when move",$4e,"has over half",$4e,"its PP left.@"
 AbilityText167:
 	db "OVERLOAD",$4e,"Special hit:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText168:
-	db "CHAIN REACTION",$4e,"Electric attack:",$4e,"next Electric",$4e,"x1.2.@"
+	db "CHAIN REACTION",$4e,"Electric attack:",$4e,"next Electric",$4e,"attack deals",$4e,"x1.2 damage.@"
 AbilityText169:
 	db "MAGNETIC FIELD",$4e,"Foe cannot raise",$4e,"Speed or",$4e,"Evasion.@"
 
 AbilityText170:
-	db "UNDERDOG",$4e,"Damage x1.2 if",$4e,"foe has higher",$4e,"base sum.@"
+	db "UNDERDOG",$4e,"Damage x1.2 if",$4e,"foe base stat",$4e,"total is higher.@"
 AbilityText171:
 	db "UNYIELDING",$4e,"Foe cannot lower",$4e,"Attack or",$4e,"Defense.@"
 AbilityText172:
 	db "TASTY LEEK",$4e,"Critical hits",$4e,"heal 1/10",$4e,"maximum HP.@"
 AbilityText173:
-	db "PRECISION",$4e,"95 accuracy",$4e,"moves: 100",$4e,"accuracy, x1.2.@"
+	db "PRECISION",$4e,"95 accuracy",$4e,"moves gain 5",$4e,"accuracy points",$4e,"and deal x1.2",$4e,"damage.@"
 AbilityText174:
-	db "RAZOR EDGE",$4e,"Cutting moves",$4e,"gain 15 pct",$4e,"critical chance.@"
+	db "RAZOR EDGE",$4e,"Cutting moves:",$4e,"critical chance",$4e,"up 15 points.@"
 
 AbilityText175:
 	db "TWIN BEAKS",$4e,"Move side",$4e,"effects odds are",$4e,"doubled.@"
@@ -534,9 +522,9 @@ AbilityText176:
 AbilityText177:
 	db "STAMPEDE",$4e,"Normal damage",$4e,"x1.2 when",$4e,"faster.@"
 AbilityText178:
-	db "HEADSTRONG",$4e,"No confusion;",$4e,"Psychic taken",$4e,"x.75.@"
+	db "HEADSTRONG",$4e,"Prevents",$4e,"confusion;",$4e,"Psychic damage",$4e,"taken x0.75.@"
 AbilityText179:
-	db "RELENTLESS",$4e,"Streak: up",$4e,"10 pct each up",$4e,"to up 30 pct.@"
+	db "RELENTLESS",$4e,"Consecutive",$4e,"damaging moves:",$4e,"damage up 10 pct",$4e,"each, up to",$4e,"30 pct.@"
 
 AbilityText180:
 	db "BLUBBER",$4e,"Fire damage",$4e,"x0.5; maximum HP",$4e,"x1.2.@"
@@ -550,11 +538,11 @@ AbilityText183:
 AbilityText184:
 	db "CONTAMINATION",$4e,"Ground hits:",$4e,"30 pct chance to",$4e,"poison.@"
 AbilityText185:
-	db "TOXIC WASTE",$4e,"Poison on field:",$4e,"heal 1/16 max",$4e,"HP.@"
+	db "TOXIC WASTE",$4e,"At turn end:",$4e,"heal 1/16 max HP",$4e,"if either side",$4e,"is poisoned.@"
 AbilityText186:
-	db "STICKY BODY",$4e,"Physical hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
+	db "STICKY BODY",$4e,"Physical hit",$4e,"taken: 20 pct",$4e,"chance to lower",$4e,"attacker Speed",$4e,"1.@"
 AbilityText187:
-	db "SOFT BODY",$4e,"Normal/Fighting",$4e,"damage taken",$4e,"x.75.@"
+	db "SOFT BODY",$4e,"Normal/Fighting",$4e,"damage taken",$4e,"x0.75.@"
 
 AbilityText188:
 	db "SKILL LINK",$4e,"Multi-hit moves:",$4e,"maximum times.@"
@@ -566,67 +554,67 @@ AbilityText191:
 	db "LIQUIDATE",$4e,"Normal attacks:",$4e,"Water; damage",$4e,"x1.2@"
 
 AbilityText192:
-	db "GAS BODY",$4e,"Physical hit:",$4e,"30 pct foe",$4e,"Accuracy -1.@"
+	db "GAS BODY",$4e,"When physically",$4e,"hit: 30 pct to",$4e,"lower attacker",$4e,"Accuracy 1.@"
 AbilityText193:
-	db "PRANKSTER",$4e,"Status moves",$4e,"gain up 1",$4e,"priority.@"
+	db "PRANKSTER",$4e,"Status moves",$4e,"gain 1 priority.@"
 AbilityText194:
 	db "NOCTURNAL",$4e,"Damage x1.2 vs",$4e,"sleeping foes.@"
 AbilityText195:
-	db "MIND GAMES",$4e,"Confuse foe:",$4e,"Special up 1",$4e,"once.@"
+	db "MIND GAMES",$4e,"Confuse foe:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText196:
-	db "CURSED TOUCH",$4e,"Physical hit:",$4e,"20 pct curses",$4e,"attacker.@"
+	db "CURSED TOUCH",$4e,"Physical hit",$4e,"taken: 20 pct",$4e,"chance to curse",$4e,"attacker.@"
 AbilityText197:
-	db "CURSED BODY",$4e,"When hit: 30 pct",$4e,"to disable foe",$4e,"move.@"
+	db "CURSED BODY",$4e,"When hit: 30 pct",$4e,"chance to",$4e,"disable",$4e,"the foe's move.@"
 
 AbilityText198:
-	db "CRUSHING WEIGHT",$4e,"Rock damage x1.2",$4e,"if Defense",$4e,"higher.@"
+	db "CRUSHING WEIGHT",$4e,"Rock damage x1.2",$4e,"if user Defense",$4e,"exceeds foe",$4e,"Defense.@"
 AbilityText199:
 	db "COLOSSAL SIZE",$4e,"Max HP x1.25;",$4e,"Speed x0.75.@"
 AbilityText200:
-	db "STURDY",$4e,"Survive full-HP",$4e,"KO at 1 HP,",$4e,"once.@"
+	db "STURDY",$4e,"At full HP,",$4e,"survive fatal",$4e,"hit at 1 HP once",$4e,"per battle.@"
 AbilityText201:
-	db "EARTHSHAKER",$4e,"Ground hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
+	db "EARTHSHAKER",$4e,"Ground hits:",$4e,"20 pct chance to",$4e,"lower foe Speed",$4e,"1 stage.@"
 AbilityText202:
 	db "EARTH EATER",$4e,"Ground attacks",$4e,"heal 1/4 maximum",$4e,"HP.@"
 
 AbilityText203:
-	db "NIGHTMARE",$4e,"Sleeping foe",$4e,"loses 1/16 HP",$4e,"per turn.@"
+	db "NIGHTMARE",$4e,"Sleeping foe",$4e,"loses 1/16 max",$4e,"HP per turn.@"
 AbilityText204:
-	db "SANDMAN",$4e,"Ground hit:",$4e,"20 pct puts foe",$4e,"to sleep.@"
+	db "SANDMAN",$4e,"Ground hits:",$4e,"20 pct chance to",$4e,"put foe to",$4e,"sleep.@"
 AbilityText205:
-	db "DEEP SLEEP",$4e,"Sleep inflicted",$4e,"lasts up 1 turn.@"
+	db "DEEP SLEEP",$4e,"Sleep inflicted",$4e,"lasts 1 extra",$4e,"turn.@"
 AbilityText206:
-	db "DREAMCATCHER",$4e,"Put foe to",$4e,"sleep: heal 1/8",$4e,"max HP.@"
+	db "DREAMCATCHER",$4e,"Put foe to",$4e,"sleep: heal 1/8",$4e,"maximum HP.@"
 
 AbilityText207:
-	db "CRUSHING CLAWS",$4e,"Physical hit:",$4e,"20 pct foe",$4e,"Defense -1.@"
+	db "CRUSHING CLAWS",$4e,"Physical hits:",$4e,"20 pct chance to",$4e,"lower foe",$4e,"Defense 1.@"
 AbilityText208:
-	db "BRUTE FORCE",$4e,"Physical moves",$4e,"at 60 or less:",$4e,"x1.3.@"
+	db "BRUTE FORCE",$4e,"Physical moves",$4e,"with power 60 or",$4e,"less deal x1.3",$4e,"damage.@"
 AbilityText209:
 	db "HYPER CUTTER",$4e,"Attack cannot",$4e,"fall; crit",$4e,"damage x1.25.@"
 
 AbilityText210:
 	db "HIGH VOLTAGE",$4e,"Electric damage",$4e,"x1.2 vs slower",$4e,"foes.@"
 AbilityText211:
-	db "SHORT CIRCUIT",$4e,"Electric hits:",$4e,"15 pct confuse",$4e,"foe.@"
+	db "SHORT CIRCUIT",$4e,"Electric hits:",$4e,"15 pct chance to",$4e,"confuse foe.@"
 AbilityText212:
-	db "VOLATILE",$4e,"Direct KO: foe",$4e,"loses 1/5 max",$4e,"HP.@"
+	db "VOLATILE",$4e,"When knocked out",$4e,"by a direct hit,",$4e,"foe loses 1/5 of",$4e,"its maximum HP.@"
 AbilityText213:
-	db "CHAIN REACTION",$4e,"Electric streak:",$4e,"up 20 pct, max",$4e,"up 40 pct.@"
+	db "CHAIN REACTION",$4e,"Consecutive",$4e,"Electric",$4e,"attacks:",$4e,"damage up 20 pct",$4e,"each, up to",$4e,"40 pct.@"
 
 AbilityText214:
-	db "COLLECTIVE MIND",$4e,"Psychic hits:",$4e,"20 pct confuse",$4e,"foe.@"
+	db "COLLECTIVE MIND",$4e,"Psychic hits:",$4e,"20 pct chance to",$4e,"confuse foe.@"
 AbilityText215:
-	db "EXECUTIONER",$4e,"Physical hits",$4e,"x1.25 vs foe",$4e,"below half.@"
+	db "EXECUTIONER",$4e,"Physical damage",$4e,"x1.25 vs foe",$4e,"below half HP.@"
 AbilityText216:
 	db "HARVEST",$4e,"Grass move: heal",$4e,"1/8 max HP.@"
 AbilityText217:
 	db "SOLAR POWER",$4e,"Grass damage",$4e,"x1.25 above half",$4e,"HP.@"
 AbilityText218:
-	db "THICK TRUNK",$4e,"Physical hits",$4e,"x0.8; blocks",$4e,"criticals.@"
+	db "THICK TRUNK",$4e,"Physical damage",$4e,"taken x0.8;",$4e,"prevents",$4e,"critical hits.@"
 
 AbilityText219:
-	db "LONELY",$4e,"Below 1/3 HP:",$4e,"Defense up 1",$4e,"once.@"
+	db "LONELY",$4e,"Below 1/3 HP:",$4e,"Defense up 1",$4e,"once per battle.@"
 AbilityText220:
 	db "THICK SKULL",$4e,"Physical damage",$4e,"received x0.8.@"
 AbilityText221:
@@ -636,25 +624,25 @@ AbilityText222:
 AbilityText223:
 	db "BONE BREAKER",$4e,"Physical hits",$4e,"ignore 20 pct of",$4e,"Defense.@"
 AbilityText224:
-	db "VENGEFUL",$4e,"Below 1/3 HP:",$4e,"Attack up 1",$4e,"once.@"
+	db "VENGEFUL",$4e,"Below 1/3 HP:",$4e,"Attack up 1 once",$4e,"per battle.@"
 
 AbilityText225:
 	db "RECKLESS",$4e,"Recoil and crash",$4e,"moves deal",$4e,"x1.25.@"
 AbilityText226:
-	db "RESILIENCE",$4e,"First super",$4e,"effect. attack",$4e,"damage x0.25.@"
+	db "RESILIENCE",$4e,"First super hit",$4e,"taken: damage",$4e,"x0.25 per",$4e,"battle.@"
 AbilityText227:
-	db "FOOTWORK",$4e,"Fighting move:",$4e,"Evasion up 1",$4e,"once.@"
+	db "FOOTWORK",$4e,"Fighting move:",$4e,"Evasion up 1",$4e,"once per battle.@"
 AbilityText228:
 	db "LONG LEGS",$4e,"Kicking moves",$4e,"deal x1.25",$4e,"damage.@"
 AbilityText229:
 	db "LIMBER",$4e,"No paralysis;",$4e,"Speed x1.2.@"
 
 AbilityText230:
-	db "SECOND WIND",$4e,"Below 1/3 HP:",$4e,"heal 1/4 max HP",$4e,"once.@"
+	db "SECOND WIND",$4e,"Below 1/3 HP:",$4e,"heal 1/4 max HP",$4e,"once per battle.@"
 AbilityText231:
-	db "COMBOS",$4e,"Punch streak up",$4e,"10 pct each, max",$4e,"up 30 pct.@"
+	db "COMBOS",$4e,"Consecutive",$4e,"punching hits:",$4e,"damage up 10 pct",$4e,"each, up to",$4e,"30 pct.@"
 AbilityText232:
-	db "COUNTERPUNCH",$4e,"Physical hit:",$4e,"Attack up 1",$4e,"once.@"
+	db "COUNTERPUNCH",$4e,"Physical hit",$4e,"taken: Attack up",$4e,"1 once per",$4e,"battle.@"
 AbilityText233:
 	db "GUARD UP",$4e,"Physical damage",$4e,"received x0.8.@"
 
@@ -668,11 +656,11 @@ AbilityText237:
 	db "BOTTOMLESS",$4e,"STOMACH",$4e,"Maximum HP x1.2.@"
 
 AbilityText238:
-	db "TOXIC FUMES",$4e,"Poison hits:",$4e,"20 pct badly",$4e,"poison foe.@"
+	db "TOXIC FUMES",$4e,"Poison hits:",$4e,"20 pct chance to",$4e,"badly poison",$4e,"foe.@"
 AbilityText239:
-	db "GAS LEAK",$4e,"Foe loses 1/16",$4e,"HP at turn end.@"
+	db "GAS LEAK",$4e,"Foe loses 1/16",$4e,"maximum HP at",$4e,"turn end.@"
 AbilityText240:
-	db "CHEMICAL",$4e,"REACTION",$4e,"Fire hit:",$4e,"Special up 1",$4e,"once.@"
+	db "CHEMICAL",$4e,"REACTION",$4e,"Fire hit taken:",$4e,"Special up 1",$4e,"once per battle.@"
 AbilityText241:
 	db "NEUTRALIZING GAS",$4e,"Suppresses foe",$4e,"ability while",$4e,"active.@"
 
@@ -692,35 +680,35 @@ AbilityText247:
 AbilityText248:
 	db "TRIAGE",$4e,"Healing moves:",$4e,"priority up 3.@"
 AbilityText249:
-	db "HEALER",$4e,"Switch out: heal",$4e,"next ally",$4e,"10 pct.@"
+	db "HEALER",$4e,"Switch out: heal",$4e,"next ally 10 pct",$4e,"of its max HP.@"
 AbilityText250:
 	db "LUCKY",$4e,"Critical damage",$4e,"received x0.5.@"
 
 AbilityText251:
-	db "ENTANGLE",$4e,"Grass hit:",$4e,"30 pct foe Speed",$4e,"-1.@"
+	db "ENTANGLE",$4e,"Grass hits:",$4e,"30 pct chance to",$4e,"lower foe Speed",$4e,"1 stage.@"
 AbilityText252:
 	db "THICK VINES",$4e,"Physical damage",$4e,"dealt x1.2.@"
 
 AbilityText257:
-	db "PARENTAL BOND",$4e,"Second hit deals",$4e,"1/4 first",$4e,"damage.@"
+	db "PARENTAL BOND",$4e,"Damaging moves",$4e,"gain an extra",$4e,"hit dealing 1/4",$4e,"damage.@"
 AbilityText258:
 	db "HEAVY HITTER",$4e,"Physical hits",$4e,"x1.2 when moving",$4e,"second.@"
 AbilityText259:
 	db "EARLY BIRD",$4e,"Sleep duration",$4e,"is halved.@"
 AbilityText260:
-	db "MATERNAL RAGE",$4e,"Below half HP:",$4e,"Attack up 1",$4e,"once.@"
+	db "MATERNAL RAGE",$4e,"Below half HP:",$4e,"Attack up 1 once",$4e,"per battle.@"
 
 AbilityText261:
-	db "INK CLOUD",$4e,"Physical hit:",$4e,"Evasion up 1",$4e,"once.@"
+	db "INK CLOUD",$4e,"When physically",$4e,"hit: Evasion up",$4e,"1 once per",$4e,"battle.@"
 AbilityText262:
-	db "WATER JET",$4e,"Water hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
+	db "WATER JET",$4e,"Water hits:",$4e,"20 pct chance to",$4e,"lower foe Speed",$4e,"1 stage.@"
 AbilityText263:
-	db "FOCUSED",$4e,"First move if",$4e,"attack: damage",$4e,"x1.2.@"
+	db "FOCUSED",$4e,"First move deals",$4e,"x1.2 damage if",$4e,"damaging; bonus",$4e,"otherwise lost.@"
 AbilityText264:
-	db "TOXIC SPINES",$4e,"Physical hit:",$4e,"25 pct poisons",$4e,"attacker.@"
+	db "TOXIC SPINES",$4e,"Physical hit",$4e,"taken: 25 pct",$4e,"chance to poison",$4e,"attacker.@"
 
 AbilityText265:
-	db "ROYAL HORN",$4e,"Horn moves: crit",$4e,"chance up 25",$4e,"points.@"
+	db "ROYAL HORN",$4e,"Horn moves:",$4e,"critical chance",$4e,"up 25 points.@"
 AbilityText266:
 	db "LIGHTNING ROD",$4e,"Immune to",$4e,"Electric moves.@"
 
@@ -734,7 +722,7 @@ AbilityText270:
 	db "EQUALIZER",$4e,"Resisted attacks",$4e,"deal neutral",$4e,"damage.@"
 
 AbilityText271:
-	db "COPYCAT",$4e,"Copies foe stat",$4e,"increases.@"
+	db "COPYCAT",$4e,"Copies stat",$4e,"increases gained",$4e,"by foe.@"
 AbilityText272:
 	db "STRONGMAN",$4e,"Physical moves",$4e,"use Special as",$4e,"Attack.@"
 AbilityText273:
@@ -744,94 +732,10 @@ AbilityText274:
 AbilityText275:
 	db "VANGUARD",$4e,"First attack",$4e,"each entry:",$4e,"priority up 1.@"
 AbilityText276:
-	db "DOUBLE SCYTHES",$4e,"Cutting moves:",$4e,"20 pct chance of",$4e,"half hit.@"
+	db "DOUBLE SCYTHES",$4e,"Cutting hits:",$4e,"20 pct chance of",$4e,"another hit at",$4e,"half damage.@"
 AbilityText277:
 	db "DANCER",$4e,"Status move:",$4e,"Speed up 1 once",$4e,"per battle.@"
 AbilityText278:
-	db "COLD TOUCH",$4e,"Physical hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
+	db "COLD TOUCH",$4e,"Physical hits:",$4e,"20 pct chance to",$4e,"lower foe Speed",$4e,"1 stage.@"
 AbilityText279:
-	db "ENCHANTRESS",$4e,"Psychic hit:",$4e,"20 pct confuses",$4e,"foe.@"
-AbilityText280:
-	db "ICE QUEEN",$4e,"Ice moves x1.25",$4e,"above half HP.@"
-AbilityText281:
-	db "POWER SURGE",$4e,"Electric moves",$4e,"x1.15 above half",$4e,"HP.@"
-AbilityText282:
-	db "ENERGY DRAIN",$4e,"Electric move:",$4e,"heal 1/8 max HP.@"
-AbilityText283:
-	db "THUNDERSTRUCK",$4e,"Electric hit:",$4e,"20 pct confuses",$4e,"foe.@"
-AbilityText284:
-	db "LIVE WIRE",$4e,"Electric move:",$4e,"Attack up 1",$4e,"once.@"
-AbilityText285:
-	db "GALVANIZE",$4e,"Normal moves",$4e,"become Electric",$4e,"type.@"
-AbilityText286:
-	db "FLAME BODY",$4e,"Physical hit:",$4e,"25 pct burns",$4e,"attacker.@"
-AbilityText287:
-	db "MAGMA ARMOR",$4e,"Prevents freeze;",$4e,"Ice damage x0.5.@"
-AbilityText288:
-	db "VITAL HEAT",$4e,"Fire move: heal",$4e,"1/8 max HP.@"
-AbilityText289:
-	db "BURNING RAGE",$4e,"Damage x1.25 vs",$4e,"burned foe.@"
-AbilityText290:
-	db "MOXIE",$4e,"Knock out a foe:",$4e,"Attack up 1.@"
-AbilityText291:
-	db "ARMOR CRUSHER",$4e,"Bug moves are",$4e,"strong against",$4e,"Rock.@"
-AbilityText292:
-	db "CRUSHING GRIP",$4e,"Physical hit:",$4e,"20 pct foe",$4e,"Defense -1.@"
-AbilityText293:
-	db "UNSTOPPABLE",$4e,"Prevents",$4e,"flinching and",$4e,"Attack drops.@"
-AbilityText294:
-	db "ANGER POINT",$4e,"Critical hit",$4e,"taken: Attack up",$4e,"2 once.@"
-AbilityText295:
-	db "SAP SIPPER",$4e,"Grass move hit:",$4e,"Attack up 1.@"
-AbilityText296:
-	db "PATHETIC",$4e,"Experience",$4e,"gained is",$4e,"reduced by",$4e,"25 pct.@"
-AbilityText297:
-	db "SPLASHING",$4e,"Splash: Evasion",$4e,"up 1 once per",$4e,"battle.@"
-AbilityText298:
-	db "DETERMINATION",$4e,"Full HP: survive",$4e,"fatal hit once.@"
-AbilityText299:
-	db "DESPERATION",$4e,"Physical moves",$4e,"x1.25 below 1/3",$4e,"HP.@"
-AbilityText300:
-	db "OVERWHELMING",$4e,"Crit and super",$4e,"hit damage x1.25",$4e,"each.@"
-AbilityText301:
-	db "WRATH",$4e,"Hit: next attack",$4e,"deals x1.2",$4e,"damage.@"
-AbilityText302:
-	db "SAVAGE JAWS",$4e,"Biting moves",$4e,"deal x1.3",$4e,"damage.@"
-AbilityText303:
-	db "ANCIENT SHELL",$4e,"Super-effective",$4e,"damage x0.75.@"
-AbilityText304:
-	db "GENTLE GIANT",$4e,"Status move:",$4e,"heal 1/8 max HP.@"
-AbilityText305:
-	db "PERFECT COPY",$4e,"Transform: heal",$4e,"1/4 max HP once.@"
-AbilityText306:
-	db "UNSTABLE DNA",$4e,"Transformed:",$4e,"heal 1/16 HP per",$4e,"turn.@"
-AbilityText307:
-	db "SHAPESHIFTER",$4e,"Transform: Speed",$4e,"up 1 once per",$4e,"battle.@"
-AbilityText308:
-	db "COPY MASTER",$4e,"Transformed",$4e,"moves have 10",$4e,"PP.@"
-AbilityText309:
-	db "VERSATILITY",$4e,"Off-type moves",$4e,"deal x1.2",$4e,"damage.@"
-AbilityText310:
-	db "ADAPTABLE",$4e,"Resisted hits",$4e,"deal x1.2",$4e,"damage.@"
-AbilityText311:
-	db "FLEXIBLE",$4e,"Super-effective",$4e,"damage x0.75.@"
-AbilityText312:
-	db "QUICK LEARNER",$4e,"Off-type move:",$4e,"Speed up 1 once.@"
-AbilityText313:
-	db "PROTEAN",$4e,"Changes type to",$4e,"the move used.@"
-AbilityText314:
-	db "LIQUID BODY",$4e,"Physical damage",$4e,"received x0.8.@"
-AbilityText315:
-	db "WATER ABSORB",$4e,"Water hits heal",$4e,"1/4 maximum HP.@"
-AbilityText316:
-	db "DEEP SEA",$4e,"PRESSURE",$4e,"Water hit:",$4e,"20 pct foe Speed",$4e,"-1.@"
-AbilityText317:
-	db "SPIKY FUR",$4e,"Physical",$4e,"attacker loses",$4e,"1/16 HP.@"
-AbilityText318:
-	db "VOLT ABSORB",$4e,"Electric hits",$4e,"heal 1/4 maximum",$4e,"HP.@"
-AbilityText319:
-	db "HEAT WAVE",$4e,"Foe loses 1/16",$4e,"HP unless Fire",$4e,"type.@"
-AbilityText320:
-	db "MAGMA COAT",$4e,"Super-effective",$4e,"damage x0.75.@"
-AbilityText321:
-	db "FLUFFY",$4e,"Physical x0.7;",$4e,"Fire damage x2.@"
+	db "ENCHANTRESS",$4e,"Psychic hits:",$4e,"20 pct chance to",$4e,"confuse foe.@"

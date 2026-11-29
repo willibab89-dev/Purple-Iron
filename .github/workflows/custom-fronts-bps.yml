@@ -118,6 +118,7 @@ jobs:
             ${{ runner.temp }}/patches/PLAYER-OVERVIEW.md
             ${{ runner.temp }}/patches/AVAILABILITY-CHECK-2026-11-28.md
             ${{ runner.temp }}/patches/AUDIT-2026-11-29.md
+            ${{ runner.temp }}/patches/ABILITY-AND-VERSION-AUDIT-2026-11-29.md
             ${{ runner.temp }}/patches/UNIQUE-SPECIES.md
             ${{ runner.temp }}/patches/MOVE-PATCH-1.md
             ${{ runner.temp }}/patches/MOVE-PATCH-2.md
