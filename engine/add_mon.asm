@@ -241,6 +241,9 @@ _AddPartyMon:
 	call CalcStats         ; calculate fresh set of stats
 .done
 	abilitycall AbilityAssignNewMon
+	di
+	extracall MoveMemoryNewParty
+	ei
 	scf
 	ret
 

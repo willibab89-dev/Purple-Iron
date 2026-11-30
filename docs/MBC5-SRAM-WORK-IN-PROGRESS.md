@@ -13,9 +13,10 @@ $6000 banking-mode register have no effect on MBC5.
 
 Each individual extension record is 40 bytes: bytes 0–30 are reserved for
 move-memory bits, byte 31 for a held-item ID, and bytes 32–39 for future
-features. A newly acquired Pokémon's record is all zero. The allocation
+features. A newly acquired Pokémon's record is cleared, then its current
+moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
-The move-memory and held-item gameplay systems are not implemented.
+The current move table ends at ID 246. Held-item gameplay is not implemented.
 
 | Bank | Contents |
 | --- | --- |
@@ -24,7 +25,9 @@ The move-memory and held-item gameplay systems are not implemented.
 | 5–6 | Working records for boxes 1–6 and 7–12, 20 records per box |
 | 7 | Saved copy of party, active box and daycare; checksum and commit metadata |
 | 8–9 | Saved copies of the twelve stored boxes |
-| 10–15 | Unallocated, reserving 48 KiB for future systems |
+| 10 | Temporary move-list scratch area; remaining space is unallocated |
+| 11 | Temporary sprite-state backup while the move list is open |
+| 12–15 | Unallocated, reserving 32 KiB for future systems |
 
 The unused portions of banks 4–9 remain available as well. The active box
 is authoritative in bank 4; its stored-box record area is cleared when the
@@ -32,6 +35,32 @@ box is selected, just as the existing core box code clears the corresponding
 SRAM box after copying it into the active cache. On box change the old cache
 is stored and the selected box becomes the new cache. PC capacity remains
 twelve boxes of twenty Pokémon.
+
+## Move memory
+
+New Pokémon remember the moves they have on acquisition. Successfully learned
+level-up, TM, HM, relearner and daycare moves are added to the individual
+record. Evolution, party rearrangement, PC transfers and daycare transfers
+preserve history; temporary Transform and Mimic moves are not recorded.
+Invalid IDs and the non-learnable fallback move Struggle are rejected.
+
+At any PC, **MANAGE MOVES** selects a party member and a move slot, then
+shows a scrollable list of remembered moves that are not currently active.
+Choosing a move shows its base type, power, PP and accuracy before confirmation.
+The first empty slot is available when there is room; slots remain compact.
+Recalling is free, replaces HMs when requested, and gives the recalled move its
+full base PP. PP Ups on a replaced move are lost after an explicit warning.
+Inactive PP and PP Ups are not stored. The existing paid relearner remains.
+
+On the second status page, **SELECT** opens move-position selection. Choose
+two occupied moves with A; B cancels. The moves and their complete PP bytes
+swap together. In battle the active Pokémon's battle moves, PP and disabled
+move index are synchronized. As in the battle move menu, swapping the active
+Pokémon's moves is blocked while it is transformed.
+
+The list is built in bank 10, then copied to a temporarily backed-up WRAM
+sprite page for the existing list menu. Bank 11 holds that page's transient
+backup; neither scratch region is included in the saved Pokémon records.
 
 ## Lifecycle and save behavior
 
@@ -70,7 +99,13 @@ same-species re-acquisition, snapshot corruption, new-game and New Game Plus
 initialization, repeated saves and emulator restart.
 `tools/test_umbreon_evolution.py` checks that a record survives the real
 evolution routine; `tools/test_special_trades.py` checks that NPC trades
-preserve the other party member's record and clear the received record.
+preserve the other party member's record and initialize the received record
+with its starting moves. `tools/test_move_memory.py` tests move acquisition,
+lookup, replacement, PP, daycare and the existing relearner. The PyBoy
+`tools/test_move_memory_ui.py` test uses button input through the PC and status
+menus, including scrolling, move details, cancellation, HM replacement,
+PP-Up confirmation, and save/restart persistence. Temporary Transform and
+Mimic moves are checked by `tools/test_early_abilities.py`.
 `tools/test_mbc5_sram.py` checks all sixteen banks
 and 128 KiB battery persistence. Tests run on PyBoy 2.9.0; physical hardware
 and independent emulators have not been verified. An emulator, flash cart

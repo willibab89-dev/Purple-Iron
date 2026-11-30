@@ -79,7 +79,10 @@ def validate(version):
    assert get('wPartyCount')==2 and get('wPartyMon1Species')==ids['PIDGEY'] and get('wPartyMon2Species')==ids['MAREEP'] and get('wPartyMon2Type1')>>5==3,(version,'party slot',selected)
    g.memory[0]=0x0a;g.memory[0x4000]=4
    assert bytes(g.memory[extra:extra+40])==records[1-selected],(version,'untraded record',selected)
-   assert bytes(g.memory[extra+40:extra+80])==bytes(40),(version,'new trade record',selected)
+   expected=bytearray(40)
+   for move in g.memory[addr('wPartyMon2Moves'):addr('wPartyMon2Moves')+4]:
+    if 1<=move<=246:expected[(move-1)//8] |= 1<<((move-1)%8)
+   assert bytes(g.memory[extra+40:extra+80])==bytes(expected),(version,'new trade record',selected)
   # The relocated engine still executes an original trade, with no forced slot.
   g.memory[addr('wCompletedInGameTradeFlags'):addr('wCompletedInGameTradeFlags')+2]=[0,0]
   party('ABRA');trade(1)

@@ -1481,15 +1481,12 @@ DisplayListMenuIDLoop::
 	ld a, [wListMenuID]
 	and a ; is it a PC pokemon list?
 	jr z, .pokemonList
+	cp MOVESLISTMENU
+	jr z, .skipStoringItemName ; move IDs are not shop items and have no price
 	push hl
 	call GetItemPrice
 	pop hl
 	ld a,[wListMenuID]
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;joenote - needed to make Mateo's move deleter/relearner work
-	cp a, MOVESLISTMENU
-	jr z, .skipStoringItemName
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	cp ITEMLISTMENU
 	jr nz, .skipGettingQuantity
 ; if it's an item menu

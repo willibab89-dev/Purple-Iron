@@ -53,6 +53,14 @@ def exercise(version):
         address = location(label, index)
         return bytes(game.memory[address:address + SIZE])
 
+    def initial_moves(label):
+        result = bytearray(SIZE)
+        start = syms[label][1]
+        for move in game.memory[start:start + 4]:
+            if 1 <= move <= 246:
+                result[(move - 1) // 8] |= 1 << ((move - 1) % 8)
+        return bytes(result)
+
     patterns = [bytes((i * 37 + j * 3) & 255 for j in range(SIZE)) for i in range(1, 25)]
     zero = bytes(SIZE)
     ids = constants(ROOT / 'constants/pokemon_constants.asm')
@@ -238,7 +246,7 @@ def exercise(version):
         put('wMonDataLocation', 0x80)
         put('wcf91', ids['BULBASAUR'])
         call('AddPartyMon')
-        assert read('sExtraParty', 1) == zero
+        assert read('sExtraParty', 1) == initial_moves('wPartyMon2Moves')
         write('sExtraParty', 1, patterns[5])
         # The real direct-to-box capture path inserts at the front.
         bank, address = syms['AskName']
@@ -253,7 +261,7 @@ def exercise(version):
         put('wCurEnemyLVL', 5)
         put('wEnemyMonLevel', 5)
         call('SendNewMonToBox')
-        assert read('sExtraActiveBox', 0) == zero
+        assert read('sExtraActiveBox', 0) == initial_moves('wBoxMon1Moves')
         assert read('sExtraActiveBox', 1) == patterns[7]
         assert read('sExtraActiveBox', 2) == patterns[8]
         call('SaveSAVtoSRAM')

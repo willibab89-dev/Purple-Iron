@@ -362,6 +362,7 @@ StatsText:
 StatusScreen2:
 	ld a, [hTilesetType]
 	push af
+StatusScreen2_Redraw:
 	xor a
 	ld [hTilesetType], a
 	ld [H_AUTOBGTRANSFERENABLED], a
@@ -491,7 +492,21 @@ StatusScreen2:
 	ld a, $1
 	ld [H_AUTOBGTRANSFERENABLED], a
 	call Delay3
-	call WaitForTextScrollButtonPress ; wait for button
+	ld a, [wMonDataLocation]
+	and a
+	jr nz, .ordinaryWait
+	coord hl, 0, 7
+	ld de, StatusScreenMoveHint
+	call PlaceString
+	callab MoveMemoryStatusWait
+	jr nc, .doneWait
+	; The page consumes wLoadedMonExp while calculating EXP to the next level.
+	; Reload the Pokémon before redrawing after a swap or cancellation.
+	call LoadMonData
+	jp StatusScreen2_Redraw
+.ordinaryWait
+	call WaitForTextScrollButtonPress
+.doneWait
 	pop af
 	ld [hTilesetType], a
 	ld hl, wd72c
@@ -500,6 +515,8 @@ StatusScreen2:
 	ld [rNR50], a
 	call GBPalWhiteOut
 	jp ClearScreen
+
+StatusScreenMoveHint: db "SEL:MOVE@"
 
 CalcExpToLevelUp:
 	ld a, [wLoadedMonLevel]

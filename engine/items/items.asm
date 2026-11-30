@@ -3065,6 +3065,9 @@ SendNewMonToBox:
 	dec b
 	jr nz, .asm_e8b1
 	abilitycall NatureInitializeCapturedBox
+	di
+	extracall MoveMemoryNewBox
+	ei
 	ret
 
 	

@@ -74,3 +74,10 @@ sSavedExtraBoxes1:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE
 
 SECTION "Reserved Saved Box Extras 2", SRAM, BANK[9]
 sSavedExtraBoxes2:: ds 6 * 20 * MON_EXTRA_RECORD_SIZE
+
+; Transient menu list. This bank is outside the persistent record snapshots.
+SECTION "Move Memory Menu Scratch", SRAM, BANK[10]
+sMoveMemoryList:: ds MAX_MOVE_ID + 2
+
+SECTION "Move Memory Sprite Backup", SRAM, BANK[11]
+sMoveMemorySpriteBackup:: ds $100

@@ -17,6 +17,13 @@ PCMainMenu:
 	bit 1, a              ;if player pressed B
 	jp nz, LogOff
 	ld a, [wMaxMenuItem]
+	dec a
+	ld b, a
+	ld a, [wCurrentMenuItem]
+	cp b
+	jr z, .manageMoves
+	ld a, [wMaxMenuItem]
+	dec a
 	cp 2
 	jr nz, .next ;if not 2 menu items (not counting log off) (2 occurs before you get the pokedex)
 	ld a, [wCurrentMenuItem]
@@ -47,6 +54,9 @@ PCMainMenu:
 	cp 3
 	jp z, PKMNLeague ;if current menu item id is 3, it's pkmnleague
 	jp LogOff        ;otherwise, it's 4, and you're logging off
+.manageMoves
+	callab MoveMemoryManagePC
+	jp ReloadMainMenu
 .playersPC
 	ld hl, wFlags_0xcd60
 	res 5, [hl]

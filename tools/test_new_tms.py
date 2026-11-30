@@ -248,6 +248,10 @@ def validate(version):
             call('UseItem_')
             assert get('wPartyMon1Moves') == d['move_id'], d['number']
             assert get('wPartyMon1PP') == data('Moves', 219 * 6)[(d['move_id'] - 1) * 6 + 5]
+            game.memory[0] = 0x0a; game.memory[0x4000] = 4
+            bit = d['move_id'] - 1
+            assert game.memory[addr('sExtraParty') + bit // 8] & (1 << (bit % 8)), (version, 'TM history', d['number'])
+            game.memory[0] = 0
             assert game.memory[addr('wBagItems') + i * 2 + 1] == 1, d['number']
             # Already-known and incompatible choices do not consume another TM.
             for incompatible in (False, True):
@@ -275,6 +279,20 @@ def validate(version):
             call('UseItem_')
             assert get('wPartyMon1Moves') == MOVES[move], (item, move)
             assert get('wNumBagItems') == 0, item
+        # HMs keep their existing non-consumption rule and enter move history.
+        index = order.index(151) + 1  # Mew is eligible for Cut.
+        put('wNumBagItems', 1)
+        game.memory[addr('wBagItems'):addr('wBagItems') + 3] = [0xc4, 1, 255]
+        put('wPartyCount', 1); put('wPartySpecies', index)
+        game.memory[addr('wPartyMon1Moves'):addr('wPartyMon1Moves') + 4] = [0] * 4
+        selection.update(species=index, calls=0, cancel_after=99)
+        put('wcf91', 0xc4); put('wWhichPokemon', 0); put('wCurrentMenuItem', 0)
+        call('UseItem_')
+        assert get('wPartyMon1Moves') == MOVES['CUT'] and get('wNumBagItems') == 1
+        game.memory[0] = 0x0a; game.memory[0x4000] = 4
+        bit = MOVES['CUT'] - 1
+        assert game.memory[addr('sExtraParty') + bit // 8] & (1 << (bit % 8)), (version, 'HM history')
+        game.memory[0] = 0
         print(f'{version}: {len(PLAN['entries']) * len(PLAN['new_tms'])} eligibility cases; all 68 machine mappings; new names/prices/key flags; shop limits; bag saves; thirteen real teaching/consumption and refusal paths passed')
     finally:
         game.stop(save=False)

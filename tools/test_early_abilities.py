@@ -89,6 +89,34 @@ def validate(version):
         for name in ('TACKLE','KARATE_CHOP','BRICK_BREAK'):
             call('AbilityMoveFlags',A=MOVES[name]);assert not(game.register_file.A&128),name
         # Omanyte: accuracy, Ghost immunity and one-time four-stat boost.
+        # Temporary Transform and Mimic moves must never enter permanent
+        # player move history.
+        game.memory[0]=10;game.memory[0x4000]=4
+        history_start=addr('sExtraParty')
+        history_before=bytes(game.memory[history_start:history_start+31])
+        game.memory[0]=0
+        presentation=('DelayFrames','MoveHitTest','PlayCurrentMoveAnimation')
+        originals=[(syms[n],game.memory[syms[n][0],syms[n][1]]) for n in presentation]
+        for n in presentation:patch(n,[0xc9])
+        ap,tp=init(0);move(0,'TRANSFORM');aid(0,None)
+        game.memory[addr(tp+'Moves'):addr(tp+'Moves')+4]=[MOVES['TACKLE'],0,0,0]
+        call('TransformEffect_')
+        game.memory[0]=10;game.memory[0x4000]=4
+        assert bytes(game.memory[history_start:history_start+31])==history_before,(version,'transform memory')
+        game.memory[0]=0
+        init(1);aid(0,None);aid(1,None);put('wLinkState',0);put('wMoveMissed',0)
+        game.memory[addr('wBattleMonMoves'):addr('wBattleMonMoves')+4]=[MOVES['TACKLE'],0,0,0]
+        put('wEnemyMoveListIndex',0);rng(0);call('MimicEffect')
+        assert get('wEnemyMonMoves')==MOVES['TACKLE']
+        init(0);aid(0,None);aid(1,None);put('wLinkState',4);put('wMoveMissed',0)
+        game.memory[addr('wEnemyMonMoves'):addr('wEnemyMonMoves')+4]=[MOVES['TACKLE'],0,0,0]
+        put('wPlayerMoveListIndex',0);rng(0);call('MimicEffect')
+        assert get('wBattleMonMoves')==MOVES['TACKLE']
+        put('wLinkState',0)
+        game.memory[0]=10;game.memory[0x4000]=4
+        assert bytes(game.memory[history_start:history_start+31])==history_before,(version,'mimic memory')
+        game.memory[0]=0
+        for (bank,address),value in originals:game.memory[bank,address]=value
         for turn in (0,1):
             actor='w'+('Enemy' if turn else 'Player'); target='w'+('Player' if turn else 'Enemy')
             for evasion in (1,7,13):

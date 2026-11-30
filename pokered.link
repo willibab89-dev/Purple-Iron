@@ -203,3 +203,9 @@ SRAM 8
 SRAM 9
   "Reserved Saved Box Extras 2"
 
+SRAM 10
+  "Move Memory Menu Scratch"
+
+SRAM 11
+  "Move Memory Sprite Backup"
+

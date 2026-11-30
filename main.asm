@@ -2257,5 +2257,7 @@ INCLUDE "engine/pokedex_expand_save.asm"
 
 INCLUDE "engine/pokemon_extra.asm"
 
+INCLUDE "engine/move_memory.asm"
+
 SECTION "Expanded species base stats", ROMX, BANK[$3d]
 BaseStats: INCLUDE "data/base_stats.asm"

@@ -589,6 +589,16 @@ WriteMonMoves:
 	ld a, [wLearningMovesFromDayCare]
 	and a
 	jr z, .nextMove
+	; The daycare has actually written this move to the party Pokémon.
+	ld a, [wMoveNum]
+	push af
+	ld a, [hl]
+	ld [wMoveNum], a
+	di
+	extracall MoveMemoryDaycareLearned
+	ei
+	pop af
+	ld [wMoveNum], a
 
 ; write move PP value if learning moves from day care
 	push hl

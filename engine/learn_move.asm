@@ -38,6 +38,9 @@ DontAbandonLearning:
 .next
 	ld a, [wMoveNum]
 	ld [hl], a
+	di
+	extracall MoveMemoryLearned
+	ei
 	ld bc, wPartyMon1PP - wPartyMon1Moves
 	add hl, bc
 	push hl
