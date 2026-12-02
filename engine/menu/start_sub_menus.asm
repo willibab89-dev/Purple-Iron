@@ -560,6 +560,11 @@ UsableItems_PartyMenu:
 	db SPELL_TAG
 	db DRAGON_FANG
 	db SILK_SCARF
+	db ORAN_BERRY
+	db LUM_BERRY
+	db POWER_SEED
+	db MYSTIC_SEED
+	db SWIFT_SEED
 	db $ff
 
 ; items which close the item menu when used

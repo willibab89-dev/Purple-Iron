@@ -1,6 +1,6 @@
 InitBattleVariables:
 	abilitycall AbilityResetBattle
-	callab ResidualClearAll
+	callab HeldItemResetResidual
 	callab ClearCounterRecord
 	ld a, [hTilesetType]
 	ld [wSavedTilesetType], a

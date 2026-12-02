@@ -74,6 +74,13 @@ in the Game Corner prize room. A second seller there carries Twisted Spoon,
 Black Belt, Poison Barb, Soft Sand, Hard Stone, Sharp Beak, Silver Powder,
 Spell Tag, Dragon Fang and Silk Scarf. Hunter Whistle appears as
 HUNTER WHISTL so its name fits in the existing item window.
+A Viridian Forest merchant sells Oran Berry, Lum Berry, Power Seed, Mystic
+Seed and Swift Seed. These items are not consumed and each holder can activate
+its item once per battle. Oran restores 1/4 maximum HP below half HP; Lum cures
+a major status condition and confusion; Power, Mystic and Swift raise Attack,
+Special and Speed respectively by one stage below 1/4 HP. The seeds wait until
+the stat can actually rise. A battle-local party bitfield follows party swaps
+and resets at battle start.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

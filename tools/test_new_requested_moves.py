@@ -214,6 +214,16 @@ def validate(version):
         call('AbilityResetBattle'); put('wEnemyMonType1', 8); put('wEnemyMonType2', 8)
         before = readword('wEnemyMonHP'); execute(0)
         assert readword('wEnemyMonHP') == before, (version, 'type immunity')
+        # Real enemy actions trigger berries at the point of damage/status.
+        init('SONICBOOM', 1); put('wPartyCount', 1); put('wBattleType', 0)
+        held_item(item_ids['ORAN_BERRY']); call('HeldItemResetResidual'); call('AbilityResetBattle')
+        word('wBattleMonHP', 100); word('wBattleMonMaxHP', 200); word('wPartyMon1HP', 100)
+        execute(1)
+        assert readword('wBattleMonHP') == 130 and readword('wPartyMon1HP') == 130, (version, 'real Oran hit', readword('wBattleMonHP'))
+        init('THUNDER_WAVE', 1); put('wPartyCount', 1); put('wBattleType', 0)
+        held_item(item_ids['LUM_BERRY']); call('HeldItemResetResidual'); call('AbilityResetBattle')
+        rng(0); execute(1)
+        assert get('wBattleMonStatus') == 0 and get('wHeldItemBattleUsed') & 1, (version, 'real Lum status', get('wBattleMonStatus'), get('wHeldItemBattleUsed'))
         print(f'{version}: new move effects, recoil, accuracy, stat caps and TM mappings passed')
     finally:game.stop(save=False)
 

@@ -116,8 +116,7 @@ ViridianForestAfterBattleText3:
 	db "@"
 
 ViridianForestText8:
-	TX_FAR _ViridianForestText8
-	db "@"
+	TX_MART ORAN_BERRY, LUM_BERRY, POWER_SEED, MYSTIC_SEED, SWIFT_SEED
 
 ViridianForestText9:
 	TX_FAR _ViridianForestText9

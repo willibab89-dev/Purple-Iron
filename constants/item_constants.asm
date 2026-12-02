@@ -150,6 +150,11 @@ SAFARI_ROCK           EQU $16 ; overload
 	const SPELL_TAG      ; $8E
 	const DRAGON_FANG    ; $8F
 	const SILK_SCARF     ; $90
+	const ORAN_BERRY     ; $91
+	const LUM_BERRY      ; $92
+	const POWER_SEED     ; $93
+	const MYSTIC_SEED    ; $94
+	const SWIFT_SEED     ; $95
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

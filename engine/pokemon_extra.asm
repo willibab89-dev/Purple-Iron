@@ -235,7 +235,8 @@ ExtraSwapPartyMons::
 	inc de
 	dec b
 	jr nz, .swap
-	jp ExtraClose
+	call ExtraClose
+	jp HeldItemSwapBattleFlags
 
 ; Working copy initialization does not alter the last committed save.
 ExtraInitialize::
@@ -1420,3 +1421,243 @@ HeldItemApplyTypeDamage:
 .types
 	db FIRE, WATER, GRASS, ELECTRIC, ICE, PSYCHIC, FIGHTING, POISON, GROUND, ROCK
 	db FLYING, BUG, GHOST, DRAGON, NORMAL
+
+HeldItemResetResidual::
+	callab ResidualClearAll
+	xor a
+	ld [wHeldItemBattleUsed], a
+	ret
+HeldItemAfterHit::
+	callab AbilityAfterHit
+	jp HeldItemCheckBerry
+HeldItemAfterAction::
+	callab AbilityAfterAction
+	jp HeldItemCheckBerry
+HeldItemEntrySpeed::
+	callab AbilityEntrySpeed
+	jp HeldItemCheckBerry
+HeldItemLowHPBoth::
+	callab AbilityLowHPBoth
+	jp HeldItemCheckBerry
+
+; A compact party-index bitset follows party swaps during battle.
+HeldItemSwapBattleFlags:
+	ld a, [wIsInBattle]
+	and a
+	ret z
+	ld a, [wMenuItemToSwap]
+	call HeldItemIndexMask
+	ld d, a
+	ld a, [wCurrentMenuItem]
+	call HeldItemIndexMask
+	ld e, a
+	ld a, [wHeldItemBattleUsed]
+	and d
+	jr z, .firstClear
+	ld a, [wHeldItemBattleUsed]
+	and e
+	ret nz
+	jr .swap
+.firstClear
+	ld a, [wHeldItemBattleUsed]
+	and e
+	ret z
+.swap
+	ld a, d
+	or e
+	ld b, a
+	ld a, [wHeldItemBattleUsed]
+	xor b
+	ld [wHeldItemBattleUsed], a
+	ret
+
+; A = index 0..5; A = bit mask.
+HeldItemIndexMask:
+	ld b, a
+	ld a, 1
+	inc b
+.loop
+	dec b
+	ret z
+	add a
+	jr .loop
+
+HeldItemCheckBerry::
+	ld a, [wIsInBattle]
+	and a
+	ret z
+	ld a, [wBattleType]
+	cp BATTLE_TYPE_SAFARI
+	ret z
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret z
+	ret c
+	ld a, [wBattleMonHP]
+	ld b, a
+	ld a, [wBattleMonHP + 1]
+	or b
+	ret z
+	ld a, [wPlayerMonNumber]
+	call HeldItemIndexMask
+	ld e, a
+	ld a, [wHeldItemBattleUsed]
+	and e
+	ret nz
+	push de
+	ld a, [wPlayerMonNumber]
+	di
+	call HeldItemPartyAddress
+	ld a, [hl]
+	push af
+	call ExtraClose
+	pop af
+	ei
+	pop de
+	cp ORAN_BERRY
+	jr z, .oran
+	cp LUM_BERRY
+	jr z, .lum
+	cp POWER_SEED
+	jr z, .power
+	cp MYSTIC_SEED
+	jr z, .mystic
+	cp SWIFT_SEED
+	ret nz
+	ld a, 2 ; Speed
+	jr .seed
+.power
+	xor a ; Attack
+	jr .seed
+.mystic
+	ld a, 3 ; Special
+.seed
+	push af
+	push de
+	ld b, 2
+	call HeldItemBelowFraction
+	pop de
+	jr nc, .seedNo
+	pop af
+	ld c, a
+	ld b, 0
+	ld hl, wPlayerMonAttackMod
+	add hl, bc
+	ld a, [hl]
+	cp 13
+	ret nc
+	ld a, c
+	ld [wCustomStat], a
+	call HeldItemMarkUsed
+	xor a
+	ld [wCustomSide], a
+	inc a
+	ld [wCustomDelta], a
+	jpab CustomChangeStage
+.seedNo
+	pop af
+	ret
+.oran
+	push de
+	ld b, 1
+	call HeldItemBelowFraction
+	pop de
+	ret nc
+	call HeldItemMarkUsed
+	jp HeldItemBerryHealQuarter
+.lum
+	ld a, [wBattleMonStatus]
+	and a
+	jr nz, .cure
+	ld hl, wPlayerBattleStatus1
+	bit CONFUSED, [hl]
+	ret z
+.cure
+	call HeldItemMarkUsed
+	xor a
+	ld [wBattleMonStatus], a
+	ld [wPlayerConfusedCounter], a
+	ld [wPlayerToxicCounter], a
+	ld [wCustomSide], a
+	ld hl, wPlayerBattleStatus1
+	res CONFUSED, [hl]
+	ld hl, wPlayerBattleStatus3
+	res BADLY_POISONED, [hl]
+	callab CustomRecalculate
+	jpab UtilitySyncParty
+
+HeldItemMarkUsed:
+	ld a, [wHeldItemBattleUsed]
+	or e
+	ld [wHeldItemBattleUsed], a
+	ret
+
+; Carry if current HP is strictly below max HP / (2 ** B).
+HeldItemBelowFraction:
+	ld a, [wBattleMonHP]
+	ld h, a
+	ld a, [wBattleMonHP + 1]
+	ld l, a
+.shift
+	add hl, hl
+	jr c, .no
+	dec b
+	jr nz, .shift
+	ld a, [wBattleMonMaxHP]
+	ld d, a
+	ld a, [wBattleMonMaxHP + 1]
+	ld e, a
+	ld a, h
+	cp d
+	ret c
+	ret nz
+	ld a, l
+	cp e
+	ret
+.no
+	and a
+	ret
+
+HeldItemBerryHealQuarter:
+	ld a, [wBattleMonMaxHP]
+	ld b, a
+	ld a, [wBattleMonMaxHP + 1]
+	ld c, a
+	srl b
+	rr c
+	srl b
+	rr c
+	ld a, b
+	or c
+	jr nz, .amountReady
+	inc c
+.amountReady
+	ld a, [wBattleMonHP + 1]
+	add c
+	ld l, a
+	ld a, [wBattleMonHP]
+	adc b
+	ld h, a
+	jr c, .cap
+	ld a, [wBattleMonMaxHP]
+	cp h
+	jr c, .cap
+	jr nz, .store
+	ld a, [wBattleMonMaxHP + 1]
+	cp l
+	jr nc, .store
+.cap
+	ld a, [wBattleMonMaxHP]
+	ld h, a
+	ld a, [wBattleMonMaxHP + 1]
+	ld l, a
+.store
+	ld a, h
+	ld [wBattleMonHP], a
+	ld a, l
+	ld [wBattleMonHP + 1], a
+	xor a
+	ld [wCustomSide], a
+	jpab UtilitySyncParty

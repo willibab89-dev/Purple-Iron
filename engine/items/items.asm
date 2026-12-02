@@ -163,6 +163,11 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; SPELL_TAG
 	dw ItemUseHeldItem ; DRAGON_FANG
 	dw ItemUseHeldItem ; SILK_SCARF
+	dw ItemUseHeldItem ; ORAN_BERRY
+	dw ItemUseHeldItem ; LUM_BERRY
+	dw ItemUseHeldItem ; POWER_SEED
+	dw ItemUseHeldItem ; MYSTIC_SEED
+	dw ItemUseHeldItem ; SWIFT_SEED
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

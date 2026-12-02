@@ -522,7 +522,7 @@ ResidualRoundComplete:
 	jp MainInBattleLoop
 
 CheckLowHPAbilities:
-	abilitycall AbilityLowHPBoth
+	abilitycall HeldItemLowHPBoth
 	ret
 
 HandlePoisonBurnLeechSeed:
@@ -1760,7 +1760,7 @@ LoadBattleMonFromParty:
 	jr nz, .statModLoop
 	xor a
 	ld [wAbilitySide], a
-	abilitycall AbilityEntrySpeed
+	abilitycall HeldItemEntrySpeed
 	ret
 
 ; copies from enemy party data to current enemy mon data when sending out a new enemy mon
@@ -3180,7 +3180,7 @@ ExecutePlayerMove:
 	set 7, [hl]
 	pop hl
 	call ExecutePlayerMoveBody
-	abilitycall AbilityAfterAction
+	abilitycall HeldItemAfterAction
 	push hl
 	ld hl, wStatAbilityGuard
 	res 7, [hl]
@@ -3374,7 +3374,7 @@ MirrorMoveCheck:
 	callab CaptureCustomTargetSubstitute
 	call ApplyAttackToEnemyPokemon
 	callab RecordCounterHit
-	abilitycall AbilityAfterHit
+	abilitycall HeldItemAfterHit
 	call PrintCriticalOHKOText
 	callab DisplayEffectiveness
 	ld a, 1
@@ -5494,7 +5494,7 @@ ExecuteEnemyMove:
 	set 7, [hl]
 	pop hl
 	call ExecuteEnemyMoveBody
-	abilitycall AbilityAfterAction
+	abilitycall HeldItemAfterAction
 	push hl
 	ld hl, wStatAbilityGuard
 	res 7, [hl]
@@ -5704,7 +5704,7 @@ EnemyCheckIfMirrorMoveEffect:
 	callab CaptureCustomTargetSubstitute
 	call ApplyAttackToPlayerPokemon
 	callab RecordCounterHit
-	abilitycall AbilityAfterHit
+	abilitycall HeldItemAfterHit
 	call PrintCriticalOHKOText
 	callab DisplayEffectiveness
 	callab PlayerBideAccum
@@ -6428,7 +6428,7 @@ LoadEnemyMonData:
 	push af
 	ld a, 1
 	ld [wAbilitySide], a
-	abilitycall AbilityEntrySpeed
+	abilitycall HeldItemEntrySpeed
 	pop af
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ret

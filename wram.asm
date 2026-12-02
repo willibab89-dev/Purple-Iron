@@ -3292,7 +3292,9 @@ wCurMapScript:: ; da39
 	ds 1
 
 ; Four of the former seven unused bytes accommodate the expanded dex fields.
-wPokedexExtensionPadding:: ds 3
+wPokedexExtensionPadding::
+wHeldItemBattleUsed:: ; per-party once-per-battle item flags; reset at battle start
+	ds 3
 
 wPlayTimeHours:: ; da41
 	ds 1

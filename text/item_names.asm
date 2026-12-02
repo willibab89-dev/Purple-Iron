@@ -145,3 +145,8 @@ ItemNames:
 	db "SPELL TAG@"
 	db "DRAGON FANG@"
 	db "SILK SCARF@"
+	db "ORAN BERRY@"
+	db "LUM BERRY@"
+	db "POWER SEED@"
+	db "MYSTIC SEED@"
+	db "SWIFT SEED@"

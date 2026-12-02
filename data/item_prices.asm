@@ -145,3 +145,8 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 5000 ; SPELL_TAG
 	money 5000 ; DRAGON_FANG
 	money 5000 ; SILK_SCARF
+	money 1000 ; ORAN_BERRY
+	money 1500 ; LUM_BERRY
+	money 2000 ; POWER_SEED
+	money 2000 ; MYSTIC_SEED
+	money 2000 ; SWIFT_SEED
