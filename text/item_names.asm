@@ -155,3 +155,4 @@ ItemNames:
 	db "MIRACLE SEED@"
 	db "GENTLE GLOVE@"
 	db "WILD CHARM@"
+	db "REGEN STONE@"

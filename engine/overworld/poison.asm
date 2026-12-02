@@ -6,6 +6,7 @@ ApplyOutOfBattlePoisonDamage:
 	and a
 	jp z, .noBlackOut
 	call IncrementDayCareMonExp
+	callab HeldItemRegenStep
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;joenote - every interval of steps, have a chance to respawn both 1 missible and 1 hidden item if E4 have been beaten
 ;	push bc

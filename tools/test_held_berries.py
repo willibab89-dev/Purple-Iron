@@ -146,6 +146,24 @@ def validate(version, cgb):
             game.memory[random_bank, random_addr:random_addr+3] = [0x3e, 5, 0xc9]
             held(0, 0); put('wHeldItemBattleUsed', 0); call('HeldItemWildCharm')
             assert get('wHeldItemBattleUsed') == 0
+            # Regen Stone heals each living holder on every tenth overworld step.
+            put('wPartyCount', 6); put('wRegenStoneSteps', 0)
+            for i, (hp, maximum, item) in enumerate(((4, 10, 1), (10, 10, 1), (0, 10, 1), (255, 300, 1), (4, 10, 0), (998, 999, 1)), 1):
+                word(f'wPartyMon{i}HP', hp); word(f'wPartyMon{i}MaxHP', maximum)
+                held(i-1, items['REGEN_STONE'] if item else 0)
+            for step in range(9): call('HeldItemRegenStep')
+            assert read('wPartyMon1HP') == 4 and get('wRegenStoneSteps') == 9
+            call('HeldItemRegenStep')
+            assert [read(f'wPartyMon{i}HP') for i in range(1, 7)] == [5,10,0,256,4,999]
+            assert get('wRegenStoneSteps') == 0
+            for step in range(10): call('HeldItemRegenStep')
+            assert [read(f'wPartyMon{i}HP') for i in range(1, 7)] == [6,10,0,257,4,999]
+            # Test the overworld step hook itself, including simulated-step exclusion.
+            patch('IncrementDayCareMonExp'); put('wRegenStoneSteps', 9); put('wStepCounter', 1)
+            put('wd730', 0); call('ApplyOutOfBattlePoisonDamage')
+            assert read('wPartyMon1HP') == 7 and get('wRegenStoneSteps') == 0
+            put('wRegenStoneSteps', 9); put('wd730', 128); call('ApplyOutOfBattlePoisonDamage')
+            assert read('wPartyMon1HP') == 7 and get('wRegenStoneSteps') == 9
             print(f'{version} {"CGB" if cgb else "DMG"}: reusable berries and seeds passed')
         finally: game.stop(save=False)
 

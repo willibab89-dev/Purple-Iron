@@ -155,3 +155,4 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 10000 ; MIRACLE_SEED
 	money 10000 ; GENTLE_GLOVE
 	money 12000 ; WILD_CHARM
+	money 10000 ; REGEN_STONE

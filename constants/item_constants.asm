@@ -160,6 +160,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const MIRACLE_SEED   ; $98
 	const GENTLE_GLOVE   ; $99
 	const WILD_CHARM     ; $9A
+	const REGEN_STONE    ; $9B
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

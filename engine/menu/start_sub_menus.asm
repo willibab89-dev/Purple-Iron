@@ -570,6 +570,7 @@ UsableItems_PartyMenu:
 	db MIRACLE_SEED
 	db GENTLE_GLOVE
 	db WILD_CHARM
+	db REGEN_STONE
 	db $ff
 
 ; items which close the item menu when used

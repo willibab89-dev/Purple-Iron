@@ -1863,3 +1863,68 @@ HeldItemWildCharm::
 	inc a
 	ld [wCustomDelta], a
 	jpab CustomChangeStage
+
+; Called once per real overworld step, including while cycling or surfing.
+; All party holders share a ten-step clock; HP is never raised from zero.
+HeldItemRegenStep::
+	ld a, [wRegenStoneSteps]
+	inc a
+	cp 10
+	jr nc, .heal
+	ld [wRegenStoneSteps], a
+	ret
+.heal
+	xor a
+	ld [wRegenStoneSteps], a
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	ld c, 0
+.loop
+	push bc
+	ld a, c
+	ld c, REGEN_STONE
+	call HeldItemCompare
+	pop bc
+	jr nc, .next
+	push bc
+	ld a, c
+	ld hl, wPartyMon1HP
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	push hl
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	ld c, a
+	or b
+	jr z, .doneMon
+	ld de, wPartyMon1MaxHP - (wPartyMon1HP + 1)
+	add hl, de
+	ld a, [hli]
+	cp b
+	jr c, .doneMon
+	jr nz, .increment
+	ld a, [hl]
+	cp c
+	jr z, .doneMon
+	jr c, .doneMon
+.increment
+	pop hl
+	inc hl
+	inc [hl]
+	jr nz, .incremented
+	dec hl
+	inc [hl]
+.incremented
+	pop bc
+	jr .next
+.doneMon
+	pop hl
+	pop bc
+.next
+	inc c
+	dec b
+	jr nz, .loop
+	ret

@@ -173,6 +173,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; MIRACLE_SEED
 	dw ItemUseHeldItem ; GENTLE_GLOVE
 	dw ItemUseHeldItem ; WILD_CHARM
+	dw ItemUseHeldItem ; REGEN_STONE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag
