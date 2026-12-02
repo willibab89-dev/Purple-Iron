@@ -140,6 +140,11 @@ SAFARI_ROCK           EQU $16 ; overload
 	const MIRACLE_LEAF   ; $84
 	const MAGNET         ; $85
 	const NEVER_MELT_ICE ; $86
+	const TWISTED_SPOON  ; $87
+	const BLACK_BELT     ; $88
+	const POISON_BARB    ; $89
+	const SOFT_SAND      ; $8A
+	const HARD_STONE     ; $8B
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

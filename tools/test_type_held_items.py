@@ -37,7 +37,7 @@ def validate(version, cgb):
         try:
             call('ExtraInitialize'); put('wPartyCount', 2); put('wPlayerMonNumber', 1)
             game.memory[0xfff3] = 0
-            for item, type_id in (('CHARCOAL',20), ('MYSTIC_WATER',21), ('MIRACLE_LEAF',22), ('MAGNET',23), ('NEVER_MELT_ICE',25)):
+            for item, type_id in (('CHARCOAL',20), ('MYSTIC_WATER',21), ('MIRACLE_LEAF',22), ('MAGNET',23), ('NEVER_MELT_ICE',25), ('TWISTED_SPOON',24), ('BLACK_BELT',1), ('POISON_BARB',3), ('SOFT_SAND',4), ('HARD_STONE',5)):
                 held(0, 0); held(1, items[item])
                 for move_type, factor in ((type_id, 120), (0, 90), (20 if type_id != 20 else 21, 90)):
                     put('wPlayerMoveType', move_type)
@@ -69,7 +69,7 @@ def validate(version, cgb):
             for move in ('COUNTER', 'BIDE'):
                 put('wUnusedC000', 0); put('wMoveMissed', 0); put('wPlayerMoveNum', MOVES[move])
                 word('wDamage', 100); call('HeldItemFixedDamageModifiers'); assert read('wDamage') == 120
-            print(f'{version} {"CGB" if cgb else "DMG"}: five type items, immunities, fixed damage and non-stacking passed')
+            print(f'{version} {"CGB" if cgb else "DMG"}: ten type items, immunities, fixed damage and non-stacking passed')
         finally: game.stop(save=False)
 
 if __name__ == '__main__':

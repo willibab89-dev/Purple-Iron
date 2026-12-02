@@ -50,9 +50,11 @@ def validate(version, cgb):
                 return image[location+offset:location+offset+count]
             expected_shop = bytes([254, 12, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], items['REPELLENT_TAG'], items['HUNTER_WHISTLE'], items['GRAVITY_CHARM'], items['CHARCOAL'], items['MYSTIC_WATER'], items['MIRACLE_LEAF'], items['MAGNET'], items['NEVER_MELT_ICE'], 255])
             assert rom_bytes('CeladonPrizeRoomText2', len(expected_shop)) == expected_shop
+            new_shop = bytes([254, 5, items['TWISTED_SPOON'], items['BLACK_BELT'], items['POISON_BARB'], items['SOFT_SAND'], items['HARD_STONE'], 255])
+            assert rom_bytes('CeladonPrizeRoomText1', len(new_shop)) == new_shop
             assert rom_bytes('PokemonTower1Text5', 4) == bytes([254, 1, items['DREAM_DUST'], 255])
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
-            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000), ('CHARCOAL', 5000), ('MYSTIC_WATER', 5000), ('MIRACLE_LEAF', 5000), ('MAGNET', 5000), ('NEVER_MELT_ICE', 5000)):
+            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000), ('CHARCOAL', 5000), ('MYSTIC_WATER', 5000), ('MIRACLE_LEAF', 5000), ('MAGNET', 5000), ('NEVER_MELT_ICE', 5000), ('TWISTED_SPOON', 5000), ('BLACK_BELT', 5000), ('POISON_BARB', 5000), ('SOFT_SAND', 5000), ('HARD_STONE', 5000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler
                 assert rom_bytes('ItemPrices', 3, 3 * (items[item] - 1)) == bytes.fromhex(f'{price:06d}')
                 put('wd11e', items[item]); put('wNameListType', 2)
@@ -74,6 +76,12 @@ def validate(version, cgb):
             name = 'HUNTER WHISTL'
             assert bytes(game.memory[tilemap + 4*20 + 6:tilemap + 4*20 + 6 + len(name)]) == bytes(CHARMAP[c] for c in name)
             assert game.memory[right_border] == 0x7d, (version, 'item name overwrote menu border')
+            for item in ('TWISTED_SPOON', 'BLACK_BELT', 'POISON_BARB', 'SOFT_SAND', 'HARD_STONE'):
+                game.memory[bag + 1] = items[item]; game.memory[right_border] = 0x7d
+                call('PrintListMenuEntries')
+                name = item.replace('_', ' ')
+                assert bytes(game.memory[tilemap + 4*20 + 6:tilemap + 4*20 + 6 + len(name)]) == bytes(CHARMAP[c] for c in name)
+                assert game.memory[right_border] == 0x7d, (version, item, 'menu border')
             call('ExtraInitialize')
             put('wPartyCount', 2); put('wWhichPokemon', 0)
             held(0, items['LUCKY_EGG']); held(1, 0)

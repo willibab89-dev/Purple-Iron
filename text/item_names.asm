@@ -135,3 +135,8 @@ ItemNames:
 	db "MIRACLE LEAF@"
 	db "MAGNET@"
 	db "NEVERMELT ICE@"
+	db "TWISTED SPOON@"
+	db "BLACK BELT@"
+	db "POISON BARB@"
+	db "SOFT SAND@"
+	db "HARD STONE@"

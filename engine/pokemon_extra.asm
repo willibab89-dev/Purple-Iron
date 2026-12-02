@@ -1380,7 +1380,7 @@ HeldItemApplyTypeDamage:
 	pop af
 	ei
 	sub CHARCOAL
-	cp 5
+	cp 10
 	ret nc
 	ld e, a
 	ld d, 0
@@ -1418,4 +1418,4 @@ HeldItemApplyTypeDamage:
 	ld [wDamage + 1], a
 	ret
 .types
-	db FIRE, WATER, GRASS, ELECTRIC, ICE
+	db FIRE, WATER, GRASS, ELECTRIC, ICE, PSYCHIC, FIGHTING, POISON, GROUND, ROCK

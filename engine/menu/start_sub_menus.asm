@@ -550,6 +550,11 @@ UsableItems_PartyMenu:
 	db MIRACLE_LEAF
 	db MAGNET
 	db NEVER_MELT_ICE
+	db TWISTED_SPOON
+	db BLACK_BELT
+	db POISON_BARB
+	db SOFT_SAND
+	db HARD_STONE
 	db $ff
 
 ; items which close the item menu when used

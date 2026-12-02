@@ -200,6 +200,10 @@ def validate(version):
         boosted = dealt('EMBER', item_ids['CHARCOAL'])
         penalized = dealt('EMBER', item_ids['MYSTIC_WATER'])
         assert 0 < penalized < normal < boosted, (version, 'type item actual attack', penalized, normal, boosted)
+        normal_psychic = dealt('CONFUSION', 0)
+        boosted_psychic = dealt('CONFUSION', item_ids['TWISTED_SPOON'])
+        penalized_psychic = dealt('CONFUSION', item_ids['BLACK_BELT'])
+        assert 0 < penalized_psychic < normal_psychic < boosted_psychic, (version, 'Psychic items', penalized_psychic, normal_psychic, boosted_psychic)
         assert dealt('SONICBOOM', 0) == 20
         assert dealt('SONICBOOM', item_ids['CHARCOAL']) == 18
         init('TACKLE', 0); put('wPartyCount', 1); held_item(item_ids['CHARCOAL'])

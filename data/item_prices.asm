@@ -135,3 +135,8 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 5000 ; MIRACLE_LEAF
 	money 5000 ; MAGNET
 	money 5000 ; NEVER_MELT_ICE
+	money 5000 ; TWISTED_SPOON
+	money 5000 ; BLACK_BELT
+	money 5000 ; POISON_BARB
+	money 5000 ; SOFT_SAND
+	money 5000 ; HARD_STONE

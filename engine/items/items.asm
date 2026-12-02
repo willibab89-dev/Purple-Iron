@@ -153,6 +153,11 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; MIRACLE_LEAF
 	dw ItemUseHeldItem ; MAGNET
 	dw ItemUseHeldItem ; NEVER_MELT_ICE
+	dw ItemUseHeldItem ; TWISTED_SPOON
+	dw ItemUseHeldItem ; BLACK_BELT
+	dw ItemUseHeldItem ; POISON_BARB
+	dw ItemUseHeldItem ; SOFT_SAND
+	dw ItemUseHeldItem ; HARD_STONE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag
