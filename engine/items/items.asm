@@ -145,6 +145,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; DREAM_DUST
 	dw ItemUseHeldItem ; MEDIC_BADGE
 	dw ItemUseHeldItem ; REPELLENT_TAG
+	dw ItemUseHeldItem ; HUNTER_WHISTLE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

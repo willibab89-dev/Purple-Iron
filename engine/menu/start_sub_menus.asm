@@ -543,6 +543,7 @@ UsableItems_PartyMenu:
 	db DREAM_DUST
 	db MEDIC_BADGE
 	db REPELLENT_TAG
+	db HUNTER_WHISTLE
 	db $ff
 
 ; items which close the item menu when used

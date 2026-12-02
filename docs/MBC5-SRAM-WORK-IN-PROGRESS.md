@@ -17,8 +17,8 @@ features. A newly acquired Pokémon's record is cleared, then its current
 moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
 The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg,
-Amulet Coin, Leftovers, Eviolite, Dream Dust, Medic Badge and Repellent Tag
-use the held-item byte.
+Amulet Coin, Leftovers, Eviolite, Dream Dust, Medic Badge, Repellent Tag and
+Hunter Whistle use the held-item byte.
 
 | Bank | Contents |
 | --- | --- |
@@ -67,8 +67,9 @@ backup; neither scratch region is included in the saved Pokémon records.
 ## Held items
 
 Everstone and Smoke Ball are sold at Celadon Department Store 4F. Lucky Egg,
-Amulet Coin, Leftovers, Medic Badge and Repellent Tag are sold in the Game
-Corner prize room.
+Amulet Coin, Leftovers, Medic Badge, Repellent Tag and Hunter Whistle are sold
+in the Game Corner prize room. Hunter Whistle appears as HUNTER WHISTL so its
+name fits in the existing item window.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.
@@ -99,7 +100,10 @@ recalculates the party member; stat recalculation after levels, PC or daycare
 transfers uses the same held record. Records transfer and save through the
 same extension infrastructure as move memory. A Repellent Tag held anywhere
 in the party halves the normal grass, water and cave encounter threshold,
-rounded down; multiple tags do not stack and normal Repel filtering remains.
+rounded down. A Hunter Whistle held anywhere in the party adds 50% to that
+threshold, rounded down and capped at 255. Multiple copies of either item do
+not stack. When both are present, the tag applies first and the whistle
+second; normal Repel filtering remains.
 
 `HeldItemPartyAddress` opens the working-record SRAM bank and locates byte 31;
 callers disable interrupts before opening it and close SRAM before re-enabling
@@ -153,8 +157,9 @@ Mimic moves are checked by `tools/test_early_abilities.py`.
 `tools/test_held_items.py` exercises the party and PC controls, full-bag
 handling, evolution, wild and trainer escape, save/load and emulator restart
 in both DMG and CGB modes.
-`tools/test_repellent_tag.py` exhaustively checks encounter-roll thresholds,
-party slots, grass, water, caves, stacking and normal Repel filtering.
+`tools/test_repellent_tag.py` exhaustively checks both encounter items, roll
+thresholds, party slots, grass, water, caves, stacking, their combined effect,
+the rate cap and normal Repel filtering.
 `tools/test_medic_badge.py` verifies trainer-victory healing, fainted holders,
 HP caps, active battle synchronization and wild/link exclusions.
 `tools/test_eviolite.py` verifies eligibility, museum gift, stat recalculation,

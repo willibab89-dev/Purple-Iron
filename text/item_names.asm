@@ -128,3 +128,4 @@ ItemNames:
 	db "DREAM DUST@"
 	db "MEDIC BADGE@"
 	db "REPELLENT TAG@"
+	db "HUNTER WHISTL@"

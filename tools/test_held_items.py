@@ -135,7 +135,7 @@ def validate(version, cgb, item_name):
             assert game.memory[record(1) + 31] == 0
             assert game.memory[bag + 2] == 2
             if item_name == 'EVIOLITE': assert item_stats() == unboosted
-            if item_name in ('DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG'):
+            if item_name in ('DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE'):
                 print(f'{version} {"CGB" if cgb else "DMG"}: {item_name} giving and retrieval passed')
                 return
             # Restore it for effect and persistence checks.
@@ -177,4 +177,4 @@ def validate(version, cgb, item_name):
 if __name__ == '__main__':
     for version in ('pokered', 'pokeblue'):
         for cgb in (False, True):
-            for item_name in ('EVERSTONE', 'EVIOLITE', 'DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG'): validate(version, cgb, item_name)
+            for item_name in ('EVERSTONE', 'EVIOLITE', 'DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE'): validate(version, cgb, item_name)

@@ -56,6 +56,20 @@ TryDoWildEncounter:
 .noRepellentTag
 	pop af
 .encounterThresholdReady
+; The whistle adds half of the current threshold, saturating at 255.
+	push af
+	callab HeldItemAnyHunterWhistle
+	jr nc, .noHunterWhistle
+	pop af
+	ld b, a
+	srl a
+	add b
+	jr nc, .whistleThresholdReady
+	ld a, $ff
+	jr .whistleThresholdReady
+.noHunterWhistle
+	pop af
+.whistleThresholdReady
 ; compare encounter chance with a random number to determine if there will be an encounter
 	ld b, a
 	ld a, [hRandomAdd]

@@ -48,21 +48,32 @@ def validate(version, cgb):
                 bank, a = syms[label]
                 location = bank * 0x4000 + a - 0x4000 if bank else a
                 return image[location+offset:location+offset+count]
-            expected_shop = bytes([254, 5, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], items['REPELLENT_TAG'], 255])
+            expected_shop = bytes([254, 6, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], items['REPELLENT_TAG'], items['HUNTER_WHISTLE'], 255])
             assert rom_bytes('CeladonPrizeRoomText2', len(expected_shop)) == expected_shop
             assert rom_bytes('PokemonTower1Text5', 4) == bytes([254, 1, items['DREAM_DUST'], 255])
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
-            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000)):
+            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler
                 assert rom_bytes('ItemPrices', 3, 3 * (items[item] - 1)) == bytes.fromhex(f'{price:06d}')
                 put('wd11e', items[item]); put('wNameListType', 2)
                 call('GetItemName')
-                name = item.replace('_', ' ') + '@'
+                name = ('HUNTER WHISTL' if item == 'HUNTER_WHISTLE' else item.replace('_', ' ')) + '@'
                 assert bytes(game.memory[addr('wcd6d'):addr('wcd6d')+len(name)]) == bytes(CHARMAP[c] for c in name)
                 put('wcf91', items[item]); put('wListMenuID', 0)
                 game.memory[addr('wItemPrices'):addr('wItemPrices')+2] = [addr('ItemPrices') & 255, addr('ItemPrices') >> 8]
                 call('GetItemPrice')
                 assert bytes(game.memory[0xff8b:0xff8e]) == bytes.fromhex(f'{price:06d}')
+            # The item name must fit before the Bag's right-hand border.
+            bag = addr('wNumBagItems')
+            game.memory[bag:bag+4] = [1, items['HUNTER_WHISTLE'], 1, 255]
+            game.memory[addr('wListPointer'):addr('wListPointer')+2] = [bag & 255, bag >> 8]
+            put('wListMenuID', 3); put('wListScrollOffset', 0); put('wPrintItemPrices', 0)
+            tilemap = addr('wTileMap'); right_border = tilemap + 4 * 20 + 19
+            game.memory[right_border] = 0x7d
+            call('PrintListMenuEntries')
+            name = 'HUNTER WHISTL'
+            assert bytes(game.memory[tilemap + 4*20 + 6:tilemap + 4*20 + 6 + len(name)]) == bytes(CHARMAP[c] for c in name)
+            assert game.memory[right_border] == 0x7d, (version, 'item name overwrote menu border')
             call('ExtraInitialize')
             put('wPartyCount', 2); put('wWhichPokemon', 0)
             held(0, items['LUCKY_EGG']); held(1, 0)

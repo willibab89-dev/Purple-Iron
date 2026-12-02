@@ -133,6 +133,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const DREAM_DUST     ; $7D
 	const MEDIC_BADGE    ; $7E
 	const REPELLENT_TAG  ; $7F
+	const HUNTER_WHISTLE ; $80
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

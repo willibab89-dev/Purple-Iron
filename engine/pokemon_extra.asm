@@ -1262,9 +1262,14 @@ HeldItemMedicBadge::
 	jr nz, .loop
 	ret
 
-; Carry if any party member holds a Repellent Tag; multiple tags do not stack.
-; This is called from overworld code with SRAM closed.
+; Carry if any party member holds the requested encounter item. Multiple
+; copies do not stack. These are called from overworld code with SRAM closed.
 HeldItemAnyRepellentTag::
+	ld c, REPELLENT_TAG
+	jr HeldItemAnyEncounterItem
+HeldItemAnyHunterWhistle::
+	ld c, HUNTER_WHISTLE
+HeldItemAnyEncounterItem:
 	ld a, [wPartyCount]
 	and a
 	ret z
@@ -1275,7 +1280,7 @@ HeldItemAnyRepellentTag::
 	ld de, MON_EXTRA_RECORD_SIZE
 .loop
 	ld a, [hl]
-	cp REPELLENT_TAG
+	cp c
 	jr z, .found
 	add hl, de
 	dec b

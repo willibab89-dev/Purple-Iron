@@ -71,12 +71,37 @@ def validate(version, cgb):
             held(0, 0); held(1, 0); held(5, items['REPELLENT_TAG'])
             put('wPartyCount', 6); assert sum(encounter(i) for i in range(256)) == 50
             put('wPartyCount', 5); assert sum(encounter(i) for i in range(256)) == 100
+            # Whistles add 50% to the rate, saturating at 255. Multiple
+            # whistles do not stack, and both items multiply in that order.
+            held(0, 0); held(1, items['HUNTER_WHISTLE']); held(5, 0)
+            put('wPartyCount', 2); put('wGrassRate', 100)
+            assert sum(encounter(i) for i in range(256)) == 150
+            game.memory[tile] = 0; put('wCurMap', maps.index('MT_MOON_1')); put('wCurMapTileset', 0)
+            assert sum(encounter(i) for i in range(256)) == 150
+            game.memory[tile] = 1; put('wCurMap', maps.index('ROUTE_1'))
+            held(0, items['HUNTER_WHISTLE'])
+            assert sum(encounter(i) for i in range(256)) == 150
+            put('wGrassRate', 25); assert sum(encounter(i) for i in range(256)) == 37
+            put('wGrassRate', 200); assert sum(encounter(i) for i in range(256)) == 255
+            put('wGrassRate', 100); held(0, items['REPELLENT_TAG'])
+            assert sum(encounter(i) for i in range(256)) == 75
+            put('wGrassRate', 25); assert sum(encounter(i) for i in range(256)) == 18
+            put('wGrassRate', 100)
+            game.memory[tile] = 0x14
+            assert sum(encounter(i) for i in range(256)) == 60
+            # A whistle in the last active slot works; stale slots do not.
+            game.memory[tile] = 1; held(0, 0); held(1, 0); held(5, items['HUNTER_WHISTLE'])
+            put('wPartyCount', 6); assert sum(encounter(i) for i in range(256)) == 150
+            put('wPartyCount', 5); assert sum(encounter(i) for i in range(256)) == 100
+            held(5, 0)
             put('wPartyCount', 2); held(1, items['REPELLENT_TAG'])
             # Normal Repel still filters low-level encounters after the roll.
             game.memory[tile] = 1; put('wPartyMon1Level', 50); put('wRepelRemainingSteps', 2)
             assert not encounter(0)
             assert game.memory[addr('wRepelRemainingSteps')] == 1
-            print(f'{version} {"CGB" if cgb else "DMG"}: Repellent Tag grass, water, no stacking and Repel passed')
+            held(1, items['HUNTER_WHISTLE']); put('wRepelRemainingSteps', 2)
+            assert not encounter(0) and game.memory[addr('wRepelRemainingSteps')] == 1
+            print(f'{version} {"CGB" if cgb else "DMG"}: encounter items, combinations, rate caps and Repel passed')
         finally: game.stop(save=False)
 
 if __name__ == '__main__':
