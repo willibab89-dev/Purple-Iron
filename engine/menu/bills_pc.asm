@@ -11,22 +11,22 @@ DisplayPCMainMenu::
 	and a
 	jr nz, .leaguePCAvailable
 	coord hl, 0, 0
-	ld b, 10
+	ld b, 12
 	ld c, 14
 	jr .next
 .noOaksPC
 	coord hl, 0, 0
-	ld b, 8
+	ld b, 10
 	ld c, 14
 	jr .next
 .leaguePCAvailable
 	coord hl, 0, 0
-	ld b, 12
+	ld b, 14
 	ld c, 14
 .next
 	call TextBoxBorder
 	call UpdateSprites
-	ld a, 4
+	ld a, 5
 	ld [wMaxMenuItem], a
 	CheckEvent EVENT_MET_BILL
 	jr nz, .metBill
@@ -53,7 +53,7 @@ DisplayPCMainMenu::
 	ld a, [wNumHoFTeams]
 	and a
 	jr z, .noLeaguePC
-	ld a, 5
+	ld a, 6
 	ld [wMaxMenuItem], a
 	coord hl, 2, 8
 	ld de, PKMNLeaguePCText
@@ -62,6 +62,9 @@ DisplayPCMainMenu::
 	ld de, ManageMovesPCText
 	call PlaceString
 	coord hl, 2, 12
+	ld de, TakeItemPCText
+	call PlaceString
+	coord hl, 2, 14
 	ld de, LogOffPCText
 	jr .next3
 .noLeaguePC
@@ -69,15 +72,21 @@ DisplayPCMainMenu::
 	ld de, ManageMovesPCText
 	call PlaceString
 	coord hl, 2, 10
+	ld de, TakeItemPCText
+	call PlaceString
+	coord hl, 2, 12
 	ld de, LogOffPCText
 	jr .next3
 .noOaksPC2
-	ld a, $3
+	ld a, $4
 	ld [wMaxMenuItem], a
 	coord hl, 2, 6
 	ld de, ManageMovesPCText
 	call PlaceString
 	coord hl, 2, 8
+	ld de, TakeItemPCText
+	call PlaceString
+	coord hl, 2, 10
 	ld de, LogOffPCText
 .next3
 	call PlaceString
@@ -100,6 +109,7 @@ PlayersPCText:    db "'s PC@"
 OaksPCText:       db "PROF.OAK's PC@"
 PKMNLeaguePCText: db $4a, "LEAGUE@"
 ManageMovesPCText: db "MANAGE MOVES@"
+TakeItemPCText:   db "TAKE ITEM@"
 LogOffPCText:     db "LOG OFF@"
 
 BillsPC_::

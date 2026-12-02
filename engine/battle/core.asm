@@ -1575,6 +1575,12 @@ TryRunningFromBattle:
 	ld a, [wIsInBattle]
 	dec a
 	jp nz, .trainerBattle ; jump if it's a trainer battle
+	push hl
+	push de
+	callab HeldItemAllowsEscape
+	pop de
+	pop hl
+	jp c, .canEscape
 	ld a, [wPlayerResidual]
 	bit 4, a
 	jp nz, .meanLookBlocksEscape
@@ -1815,7 +1821,7 @@ SendOutMon:
 	ld hl, wEnemyMonHP
 	ld a, [hli]
 	or [hl] ; is enemy mon HP zero?
-	jp z, .skipDrawingEnemyHUDAndHPBar; if HP is zero, skip drawing the HUD and HP bar
+	jr z, .skipDrawingEnemyHUDAndHPBar; if HP is zero, skip drawing the HUD and HP bar
 	call DrawEnemyHUDAndHPBar
 .skipDrawingEnemyHUDAndHPBar
 	call DrawPlayerHUDAndHPBar
@@ -3261,7 +3267,7 @@ PlayerCalcMoveDamage:
 ;joenote - if there is a static damage effect like superfang or seismic toss, make it obey type immunities
 	ld a, [wUnusedC000] ; get ready to set or clear static damage flag
 	;jp c, .moveHitTest ; SetDamageEffects moves (e.g. Seismic Toss and Super Fang) skip damage calculation	;joenote - not needed anymore
-	jp nc, .not_static	;skip all this if not a static damage move
+	jr nc, .not_static	;skip all this if not a static damage move
 	set 4, a
 	ld [wUnusedC000], a	;a static move, so set the flag
 	ld a, $1	;set wDamage to 1 point. just need a non-zero value otherwise it counts as a miss later on.
@@ -3547,7 +3553,7 @@ CheckPlayerStatusConditions:
 .HeldInPlaceCheck
 	ld a, [wEnemyBattleStatus1]
 	bit USING_TRAPPING_MOVE, a ; is enemy using a mult-turn move like wrap?
-	jp z, .FlinchedCheck
+	jr z, .FlinchedCheck
 	ld hl, CantMoveText
 	call PrintText
 	ld hl, ExecutePlayerMoveDone ; player can't move this turn
@@ -3556,7 +3562,7 @@ CheckPlayerStatusConditions:
 .FlinchedCheck
 	ld hl, wPlayerBattleStatus1
 	bit FLINCHED, [hl]
-	jp z, .HyperBeamCheck
+	jr z, .HyperBeamCheck
 	res FLINCHED, [hl] ; reset player's flinch status
 	callab SequenceCancelCharge
 	ld hl, FlinchedText
@@ -3757,15 +3763,15 @@ CheckPlayerStatusConditions:
 	ld a, [wBattleMonSpecies]
 	call CryFunc
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	jp .returnToHL
+	jr .returnToHL
 
 .RageCheck
 	ld a, [wPlayerBattleStatus2]
 	bit USING_RAGE, a
-	jp z, .checkPlayerStatusConditionsDone
+	jr z, .checkPlayerStatusConditionsDone
 	callab SequenceReloadPlayerRage
 	ld hl, PlayerCanExecuteMove
-	jp .returnToHL
+	jr .returnToHL
 
 .returnToHL
 	xor a
@@ -5582,7 +5588,7 @@ EnemyCalcMoveDamage:
 ;joenote - if there is a static damage effect like superfang or seismic toss, make it obey type immunities
 ;	jp c, EnemyMoveHitTest	;joenote - don't need this anymore
 	ld a, [wUnusedC000]	;get ready to set or reset static move flag
-	jp nc, .not_static	;skip all this if not a static damage move
+	jr nc, .not_static	;skip all this if not a static damage move
 	set 4, a
 	ld [wUnusedC000], a	;static move so set the flag
 	ld a, $1	;set wDamage to 1 point. just need a non-zero value otherwise it counts as a miss later on.
@@ -5823,7 +5829,7 @@ CheckEnemyStatusConditions:
 .checkIfTrapped
 	ld a, [wPlayerBattleStatus1]
 	bit USING_TRAPPING_MOVE, a ; is the player using a multi-turn attack like warp
-	jp z, .checkIfFlinched
+	jr z, .checkIfFlinched
 	ld hl, CantMoveText
 	call PrintText
 	ld hl, ExecuteEnemyMoveDone ; enemy can't move this turn
@@ -5831,7 +5837,7 @@ CheckEnemyStatusConditions:
 .checkIfFlinched
 	ld hl, wEnemyBattleStatus1
 	bit FLINCHED, [hl] ; check if enemy mon flinched
-	jp z, .checkIfMustRecharge
+	jr z, .checkIfMustRecharge
 	res FLINCHED, [hl]
 	callab SequenceCancelCharge
 	ld hl, FlinchedText
@@ -6066,14 +6072,14 @@ CheckEnemyStatusConditions:
 	ld a, [wEnemyMonSpecies]
 	call CryFunc
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 .checkIfUsingRage
 	ld a, [wEnemyBattleStatus2]
 	bit USING_RAGE, a
-	jp z, .checkEnemyStatusConditionsDone
+	jr z, .checkEnemyStatusConditionsDone
 	callab SequenceReloadEnemyRage
 	ld hl, EnemyCanExecuteMove
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 
 .enemyReturnToHL
 	xor a ; set Z flag
@@ -6086,7 +6092,7 @@ CheckEnemyStatusConditions:
 GetCurrentMove:
 	ld a, [H_WHOSETURN]
 	and a
-	jp z, .player
+	jr z, .player
 	ld de, wEnemyMoveNum
 	ld a, [wEnemySelectedMove]
 	jr .selected
@@ -6648,7 +6654,7 @@ CalculateModifiedStat:
 	sub 999 % $100
 	ld a, [H_DIVIDEND + 2]
 	sbc 999 / $100
-	jp c, .storeNewStatValue
+	jr c, .storeNewStatValue
 ; cap the stat at 999
 	ld a, 999 / $100
 	ld [H_DIVIDEND + 2], a
@@ -7223,7 +7229,7 @@ SleepEffect:
 	ld bc, wEnemyBattleStatus2
 	ld a, [H_WHOSETURN]
 	and a
-	jp z, .sleepEffect
+	jr z, .sleepEffect
 	ld de, wBattleMonStatus
 	ld bc, wPlayerBattleStatus2	
 .sleepEffect

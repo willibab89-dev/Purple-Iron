@@ -16,7 +16,7 @@ move-memory bits, byte 31 for a held-item ID, and bytes 32–39 for future
 features. A newly acquired Pokémon's record is cleared, then its current
 moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
-The current move table ends at ID 246. Held-item gameplay is not implemented.
+The current move table ends at ID 246. Everstone and Smoke Ball use the held-item byte.
 
 | Bank | Contents |
 | --- | --- |
@@ -62,6 +62,24 @@ The list is built in bank 10, then copied to a temporarily backed-up WRAM
 sprite page for the existing list menu. Bank 11 holds that page's transient
 backup; neither scratch region is included in the saved Pokémon records.
 
+## Held items
+
+Everstone and Smoke Ball are sold at Celadon Department Store 4F. Use an
+item from the Bag and choose a party Pokémon to give it to; an existing held
+item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
+removal without changing the held item. Each Pokémon can hold one item.
+
+Everstone prevents the holder's evolution, including stone evolutions. Smoke
+Ball guarantees escape from wild battles, including when Mean Look is active;
+it does not permit escape from trainer battles. Neither item is consumed by
+its effect. No other held-item effects are implemented yet. Records transfer
+and save through the same extension infrastructure as move memory.
+
+`HeldItemPartyAddress` opens the working-record SRAM bank and locates byte 31;
+callers disable interrupts before opening it and close SRAM before re-enabling
+them. The evolution and escape checks validate their party index. The Bag and
+PC handlers use the normal inventory and party-selection routines.
+
 ## Lifecycle and save behavior
 
 `engine/pokemon_extra.asm` contains the common address, copy, clear, swap,
@@ -106,6 +124,9 @@ lookup, replacement, PP, daycare and the existing relearner. The PyBoy
 menus, including scrolling, move details, cancellation, HM replacement,
 PP-Up confirmation, and save/restart persistence. Temporary Transform and
 Mimic moves are checked by `tools/test_early_abilities.py`.
+`tools/test_held_items.py` exercises the party and PC controls, full-bag
+handling, evolution, wild and trainer escape, save/load and emulator restart
+in both DMG and CGB modes.
 `tools/test_mbc5_sram.py` checks all sixteen banks
 and 128 KiB battery persistence. Tests run on PyBoy 2.9.0; physical hardware
 and independent emulators have not been verified. An emulator, flash cart

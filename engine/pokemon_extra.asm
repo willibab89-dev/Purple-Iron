@@ -546,3 +546,198 @@ ExtraLoad::
 	extra_pop_scratch
 	scf
 	ret
+
+; Held items occupy byte 31 of the existing per-Pokemon extension record.
+; Call with interrupts disabled, A = party index; leaves SRAM open and HL
+; pointing at the held item. The caller closes SRAM before enabling interrupts.
+HeldItemPartyAddress:
+	push af
+	call ExtraOpen
+	pop af
+	ld hl, sExtraParty
+	call ExtraAtIndex
+	ld bc, MON_EXTRA_HELD_ITEM
+	add hl, bc
+	ret
+
+; Return carry if the selected party Pokemon holds an Everstone.
+HeldItemBlocksEvolution::
+	ld a, [wWhichPokemon]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr z, .no
+	jr c, .no
+	ld a, b
+	ld c, EVERSTONE
+	jr HeldItemCompare
+.no
+	and a
+	ret
+
+; Return carry if the active player Pokemon holds a Smoke Ball.
+HeldItemAllowsEscape::
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr z, .no
+	jr c, .no
+	ld a, b
+	ld c, SMOKE_BALL
+	jr HeldItemCompare
+.no
+	and a
+	ret
+
+HeldItemCompare:
+	; ExtraAtIndex uses BC, so keep the item to compare on the stack.
+	push bc
+	di
+	call HeldItemPartyAddress
+	pop bc
+	ld a, [hl]
+	cp c
+	push af
+	call ExtraClose
+	pop af
+	ei
+	jr nz, .no
+	scf
+	ret
+.no
+	and a
+	ret
+
+HeldItemGiveFromBag::
+	ld a, [wIsInBattle]
+	and a
+	jp nz, .notTime
+	ld a, [wPartyCount]
+	and a
+	jp z, .noEffect
+	ld a, [wWhichPokemon]
+	push af
+	ld a, [wcf91]
+	push af
+	ld a, USE_ITEM_PARTY_MENU
+	ld [wPartyMenuTypeOrMessageID], a
+	ld a, $ff
+	ld [wUpdateSpritesEnabled], a
+	call DisplayPartyMenu
+	jr c, .cancel
+	ld a, [wWhichPokemon]
+	di
+	call HeldItemPartyAddress
+	ld a, [hl]
+	and a
+	jr nz, .occupied
+	; Item ID is on the stack, but must remain there for restoring the bag.
+	pop bc
+	ld a, b
+	ld [hl], a
+	push bc
+	call ExtraClose
+	ei
+	pop af
+	ld [wcf91], a
+	pop af
+	ld [wWhichPokemon], a
+	ld hl, .givenText
+	call PrintText
+	jpab RemoveUsedItem
+.occupied
+	call ExtraClose
+	ei
+	pop af
+	ld [wcf91], a
+	pop af
+	ld [wWhichPokemon], a
+	ld hl, .occupiedText
+	call PrintText
+	xor a
+	ld [wActionResultOrTookBattleTurn], a
+	ret
+.cancel
+	pop af
+	ld [wcf91], a
+	pop af
+	ld [wWhichPokemon], a
+	xor a
+	ld [wActionResultOrTookBattleTurn], a
+	ret
+.noEffect
+	jpab ItemUseNoEffect
+.notTime
+	jpab ItemUseNotTime
+.givenText
+	text "The #MON is"
+	line "holding the item."
+	prompt
+.occupiedText
+	text "Already holding"
+	line "an item!"
+	prompt
+
+HeldItemTakePC::
+	ld a, [wPartyCount]
+	and a
+	ret z
+	call SaveScreenTilesToBuffer2
+	xor a
+	ld [wListScrollOffset], a
+	ld [wPartyMenuTypeOrMessageID], a
+	ld [wUpdateSpritesEnabled], a
+	ld [wMenuItemToSwap], a
+	call DisplayPartyMenu
+	push af
+	call GBPalWhiteOutWithDelay3
+	call RestoreScreenTilesAndReloadTilePatterns
+	call LoadGBPal
+	pop af
+	ret c
+	ld a, [wWhichPokemon]
+	push af
+	di
+	call HeldItemPartyAddress
+	ld a, [hl]
+	push af
+	call ExtraClose
+	pop af
+	ei
+	and a
+	jr z, .nothing
+	ld [wcf91], a
+	ld a, 1
+	ld [wItemQuantity], a
+	ld hl, wNumBagItems
+	call AddItemToInventory
+	jr nc, .full
+	pop af
+	di
+	call HeldItemPartyAddress
+	xor a
+	ld [hl], a
+	call ExtraClose
+	ei
+	ld hl, .takenText
+	jp PrintText
+.nothing
+	pop af
+	ld hl, .nothingText
+	jp PrintText
+.full
+	pop af
+	ld hl, .fullText
+	jp PrintText
+.takenText
+	text "Item returned to"
+	line "the BAG."
+	prompt
+.nothingText
+	text "It isn't holding"
+	line "an item."
+	prompt
+.fullText
+	text "Your BAG is full."
+	prompt

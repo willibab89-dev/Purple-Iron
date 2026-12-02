@@ -118,3 +118,6 @@ ItemNames:
 	db "TM66 MEANLK@"
 	db "TM67 ICEPNCH@"
 	db "TM68 PROTECT@"
+
+	db "EVERSTONE@"
+	db "SMOKE BALL@"

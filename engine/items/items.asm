@@ -136,6 +136,11 @@ ItemUsePtrTable:
 	dw ItemUseTMHM ; TM_66
 	dw ItemUseTMHM ; TM_67
 	dw ItemUseTMHM ; TM_68
+	dw ItemUseHeldItem ; EVERSTONE
+	dw ItemUseHeldItem ; SMOKE_BALL
+
+ItemUseHeldItem:
+	jpab HeldItemGiveFromBag
 
 ItemUseCuratedSupply:
 	jpab UseCuratedSupplyItem

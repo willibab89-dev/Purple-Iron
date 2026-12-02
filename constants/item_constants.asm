@@ -124,6 +124,8 @@ SAFARI_ROCK           EQU $16 ; overload
 	const TM_66          ; $74
 	const TM_67          ; $75
 	const TM_68          ; $76
+	const EVERSTONE      ; $77
+	const SMOKE_BALL     ; $78
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

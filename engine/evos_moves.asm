@@ -105,6 +105,8 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, c
 	and a ; is the mon's bit set?
 	jp z, Evolution_PartyMonLoop ; if not, go to the next mon
+	callab HeldItemBlocksEvolution
+	jp c, Evolution_PartyMonLoop
 	ld a, [wEvoOldSpecies]
 	dec a
 	ld b, 0

@@ -111,6 +111,7 @@ def validate(version):
         if label == 'CeladonMart2Clerk2Text': new += ['TM_64', 'TM_65', 'TM_67']
         if label == 'PewterCashierText': new += ['TM_66', 'TM_68']
         if label == 'CeladonMart3ClerkText': new += ['ABILITY_CAPSULE', 'NATURE_CAPSULE', 'FIRST_AID']
+        if label == 'CeladonMart4ClerkText': new += ['EVERSTONE', 'SMOKE_BALL']
         raw = data(label, 2 + len(old) + len(new) + 1)
         assert raw[0] == 254 and raw[1] == len(old) + len(new) <= 14, label
         assert raw[-1] == 255

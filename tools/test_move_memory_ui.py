@@ -97,7 +97,7 @@ def validate(version, cgb):
             game.hook_register(0, 0x104, lambda _: events.append('returned'), None)
             wait('DisplayPCMainMenu')
             game.tick(60, False)
-            assert game.memory[addr('wMaxMenuItem')] == 3
+            assert game.memory[addr('wMaxMenuItem')] == 4
             manage_label = bytes(0x7f if char == ' ' else 0x80 + ord(char) - ord('A') for char in 'MANAGE MOVES')
             menu_row = addr('wTileMap') + 6 * 20 + 2
             assert bytes(game.memory[menu_row:menu_row + len(manage_label)]) == manage_label
@@ -307,7 +307,7 @@ def validate(version, cgb):
             game.tick(60, False)
             press('b')
             wait('returned')
-            for league, max_item, row in ((0, 4, 8), (1, 5, 10)):
+            for league, max_item, row in ((0, 5, 8), (1, 6, 10)):
                 game.hook_deregister(0, 0x104)
                 game.memory[addr('wEventFlags') + 0x25 // 8] |= 1 << (0x25 % 8)
                 put('wNumHoFTeams', league)

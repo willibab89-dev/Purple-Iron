@@ -118,3 +118,6 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 8000 ; TM_66
 	money 8000 ; TM_67
 	money 10000 ; TM_68
+
+	money 3000 ; EVERSTONE
+	money 2000 ; SMOKE_BALL
