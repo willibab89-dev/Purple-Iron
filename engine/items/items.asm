@@ -143,6 +143,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; LEFTOVERS
 	dw ItemUseHeldItem ; EVIOLITE
 	dw ItemUseHeldItem ; DREAM_DUST
+	dw ItemUseHeldItem ; MEDIC_BADGE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

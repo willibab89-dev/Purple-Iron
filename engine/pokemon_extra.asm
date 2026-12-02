@@ -798,7 +798,8 @@ HeldItemBoostExperience::
 
 AbilityGreedyAndHeldPrize::
 	callab AbilityGreedyPrize
-	jp HeldItemBoostPrize
+	call HeldItemBoostPrize
+	jp HeldItemMedicBadge
 
 ; An Amulet Coin anywhere in the player's party increases trainer winnings
 ; once, even with multiple holders. Greedy is applied before this bonus.
@@ -1155,4 +1156,108 @@ HeldItemRecalculateParty:
 	ld [hld], a
 	pop af
 	ld [hl], a
+	ret
+
+; Called only from the trainer-victory reward path. Each living party holder
+; recovers floor(max HP / 10), minimum 1, and the active battle HP is synced.
+HeldItemMedicBadge::
+	ld a, [wIsInBattle]
+	cp 2
+	ret nz
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	ret z
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	ld c, 0
+.loop
+	push bc
+	ld a, c
+	ld c, MEDIC_BADGE
+	call HeldItemCompare
+	pop bc
+	jr nc, .next
+	push bc
+	ld a, c
+	ld hl, wPartyMon1HP
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	ld a, [hli]
+	ld d, a
+	ld a, [hld]
+	or d
+	jr z, .fainted
+	push hl
+	ld bc, wPartyMon1MaxHP - wPartyMon1HP
+	add hl, bc
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	push de
+	ld bc, 0
+.divide
+	ld a, d
+	and a
+	jr nz, .subtract
+	ld a, e
+	cp 10
+	jr c, .amount
+.subtract
+	ld a, e
+	sub 10
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	inc bc
+	jr .divide
+.amount
+	ld a, b
+	or c
+	jr nz, .nonzero
+	inc c
+.nonzero
+	pop de
+	pop hl
+	inc hl
+	ld a, [hl]
+	add c
+	ld c, a
+	dec hl
+	ld a, [hl]
+	adc b
+	ld b, a
+	jr c, .cap
+	cp d
+	jr c, .store
+	jr nz, .cap
+	ld a, c
+	cp e
+	jr c, .store
+	jr z, .store
+.cap
+	ld b, d
+	ld c, e
+.store
+	ld a, b
+	ld [hli], a
+	ld a, c
+	ld [hld], a
+	pop bc
+	ld a, [wPlayerMonNumber]
+	cp c
+	jr nz, .next
+	ld a, [hli]
+	ld [wBattleMonHP], a
+	ld a, [hl]
+	ld [wBattleMonHP + 1], a
+	jr .next
+.fainted
+	pop bc
+.next
+	inc c
+	dec b
+	jr nz, .loop
 	ret

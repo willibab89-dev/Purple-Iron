@@ -17,7 +17,8 @@ features. A newly acquired Pokémon's record is cleared, then its current
 moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
 The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg,
-Amulet Coin, Leftovers, Eviolite and Dream Dust use the held-item byte.
+Amulet Coin, Leftovers, Eviolite, Dream Dust and Medic Badge use the
+held-item byte.
 
 | Bank | Contents |
 | --- | --- |
@@ -66,9 +67,9 @@ backup; neither scratch region is included in the saved Pokémon records.
 ## Held items
 
 Everstone and Smoke Ball are sold at Celadon Department Store 4F. Lucky Egg,
-Amulet Coin and Leftovers are sold in the Game Corner prize room. Use an
-item from the Bag and choose a party Pokémon to give it to; an existing held
-item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
+Amulet Coin, Leftovers and Medic Badge are sold in the Game Corner prize room.
+Use an item from the Bag and choose a party Pokémon to give it to; an existing
+held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.
 
 Everstone prevents the holder's evolution, including stone evolutions. Smoke
@@ -78,7 +79,9 @@ its effect. Lucky Egg adds floor(20% of the holder’s final experience),
 after splitting and other bonuses. Amulet Coin adds floor(25% of trainer
 prize money) once when any party Pokémon holds one, even if it did not enter
 battle; multiple Coins do not stack. The bonus applies after Greedy and prize
-money remains capped at 999,999. Neither item is consumed. Leftovers restores
+money remains capped at 999,999. Neither item is consumed. Medic Badge heals
+each living holder by 10% of maximum HP after a trainer victory, rounded down
+with a minimum of 1 HP; it does not revive fainted Pokémon. Leftovers restores
 1/16 of the active holder’s maximum HP at the end of each round, rounded down
 with a minimum of 1 HP; it never revives a fainted Pokémon. A museum aide on
 the second floor of the Pewter Museum gives one Eviolite; a Pokémon Tower
@@ -147,6 +150,8 @@ Mimic moves are checked by `tools/test_early_abilities.py`.
 `tools/test_held_items.py` exercises the party and PC controls, full-bag
 handling, evolution, wild and trainer escape, save/load and emulator restart
 in both DMG and CGB modes.
+`tools/test_medic_badge.py` verifies trainer-victory healing, fainted holders,
+HP caps, active battle synchronization and wild/link exclusions.
 `tools/test_eviolite.py` verifies eligibility, museum gift, stat recalculation,
 PC/daycare transfers and evolution blocking. `tools/test_held_items.py` tests
 giving and taking Eviolite with real menu input.

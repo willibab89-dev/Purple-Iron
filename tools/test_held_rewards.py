@@ -48,11 +48,11 @@ def validate(version, cgb):
                 bank, a = syms[label]
                 location = bank * 0x4000 + a - 0x4000 if bank else a
                 return image[location+offset:location+offset+count]
-            expected_shop = bytes([254, 3, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], 255])
+            expected_shop = bytes([254, 4, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], 255])
             assert rom_bytes('CeladonPrizeRoomText2', len(expected_shop)) == expected_shop
             assert rom_bytes('PokemonTower1Text5', 4) == bytes([254, 1, items['DREAM_DUST'], 255])
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
-            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000)):
+            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler
                 assert rom_bytes('ItemPrices', 3, 3 * (items[item] - 1)) == bytes.fromhex(f'{price:06d}')
                 put('wd11e', items[item]); put('wNameListType', 2)

@@ -126,3 +126,4 @@ ItemNames:
 	db "LEFTOVERS@"
 	db "EVIOLITE@"
 	db "DREAM DUST@"
+	db "MEDIC BADGE@"
