@@ -204,6 +204,10 @@ def validate(version):
         boosted_psychic = dealt('CONFUSION', item_ids['TWISTED_SPOON'])
         penalized_psychic = dealt('CONFUSION', item_ids['BLACK_BELT'])
         assert 0 < penalized_psychic < normal_psychic < boosted_psychic, (version, 'Psychic items', penalized_psychic, normal_psychic, boosted_psychic)
+        normal_normal = dealt('TACKLE', 0)
+        boosted_normal = dealt('TACKLE', item_ids['SILK_SCARF'])
+        penalized_normal = dealt('TACKLE', item_ids['SPELL_TAG'])
+        assert 0 < penalized_normal < normal_normal < boosted_normal, (version, 'Normal items', penalized_normal, normal_normal, boosted_normal)
         assert dealt('SONICBOOM', 0) == 20
         assert dealt('SONICBOOM', item_ids['CHARCOAL']) == 18
         init('TACKLE', 0); put('wPartyCount', 1); held_item(item_ids['CHARCOAL'])

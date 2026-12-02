@@ -555,6 +555,11 @@ UsableItems_PartyMenu:
 	db POISON_BARB
 	db SOFT_SAND
 	db HARD_STONE
+	db SHARP_BEAK
+	db SILVER_POWDER
+	db SPELL_TAG
+	db DRAGON_FANG
+	db SILK_SCARF
 	db $ff
 
 ; items which close the item menu when used

@@ -140,3 +140,8 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 5000 ; POISON_BARB
 	money 5000 ; SOFT_SAND
 	money 5000 ; HARD_STONE
+	money 5000 ; SHARP_BEAK
+	money 5000 ; SILVER_POWDER
+	money 5000 ; SPELL_TAG
+	money 5000 ; DRAGON_FANG
+	money 5000 ; SILK_SCARF

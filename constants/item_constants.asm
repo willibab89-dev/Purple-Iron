@@ -145,6 +145,11 @@ SAFARI_ROCK           EQU $16 ; overload
 	const POISON_BARB    ; $89
 	const SOFT_SAND      ; $8A
 	const HARD_STONE     ; $8B
+	const SHARP_BEAK     ; $8C
+	const SILVER_POWDER  ; $8D
+	const SPELL_TAG      ; $8E
+	const DRAGON_FANG    ; $8F
+	const SILK_SCARF     ; $90
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

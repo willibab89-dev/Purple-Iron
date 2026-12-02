@@ -140,3 +140,8 @@ ItemNames:
 	db "POISON BARB@"
 	db "SOFT SAND@"
 	db "HARD STONE@"
+	db "SHARP BEAK@"
+	db "SILVER POWDER@"
+	db "SPELL TAG@"
+	db "DRAGON FANG@"
+	db "SILK SCARF@"

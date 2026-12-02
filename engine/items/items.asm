@@ -158,6 +158,11 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; POISON_BARB
 	dw ItemUseHeldItem ; SOFT_SAND
 	dw ItemUseHeldItem ; HARD_STONE
+	dw ItemUseHeldItem ; SHARP_BEAK
+	dw ItemUseHeldItem ; SILVER_POWDER
+	dw ItemUseHeldItem ; SPELL_TAG
+	dw ItemUseHeldItem ; DRAGON_FANG
+	dw ItemUseHeldItem ; SILK_SCARF
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

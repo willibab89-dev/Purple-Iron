@@ -18,7 +18,7 @@ moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
 The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg,
 Amulet Coin, Leftovers, Eviolite, Dream Dust, Medic Badge, Repellent Tag,
-Hunter Whistle, Gravity Charm and the ten elemental items use the held-item
+Hunter Whistle, Gravity Charm and the fifteen elemental items use the held-item
 byte.
 
 | Bank | Contents |
@@ -71,7 +71,8 @@ Everstone and Smoke Ball are sold at Celadon Department Store 4F. Lucky Egg,
 Amulet Coin, Leftovers, Medic Badge, Repellent Tag, Hunter Whistle, Gravity
 Charm, Charcoal, Mystic Water, Miracle Leaf, Magnet and Never-Melt Ice are sold
 in the Game Corner prize room. A second seller there carries Twisted Spoon,
-Black Belt, Poison Barb, Soft Sand and Hard Stone. Hunter Whistle appears as
+Black Belt, Poison Barb, Soft Sand, Hard Stone, Sharp Beak, Silver Powder,
+Spell Tag, Dragon Fang and Silk Scarf. Hunter Whistle appears as
 HUNTER WHISTL so its name fits in the existing item window.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
@@ -107,8 +108,9 @@ rounded down. A Hunter Whistle held anywhere in the party adds 50% to that
 threshold, rounded down and capped at 255. Multiple copies of either item do
 not stack. When both are present, the tag applies first and the whistle
 second; normal Repel filtering remains. Charcoal, Mystic Water, Miracle Leaf,
-Magnet, Never-Melt Ice, Twisted Spoon, Black Belt, Poison Barb, Soft Sand and
-Hard Stone multiply the holder’s matching-type move damage by
+Magnet, Never-Melt Ice, Twisted Spoon, Black Belt, Poison Barb, Soft Sand,
+Hard Stone, Sharp Beak, Silver Powder, Spell Tag, Dragon Fang and Silk Scarf
+multiply the holder’s matching-type move damage by
 1.2 and other move damage by 0.9, rounded down with a 1-damage minimum. This
 also applies to fixed-damage moves without overriding type immunity.
 Never-Melt Ice appears as NEVERMELT ICE to fit the item menu. Gravity Charm
@@ -170,7 +172,7 @@ in both DMG and CGB modes.
 `tools/test_repellent_tag.py` exhaustively checks both encounter items, roll
 thresholds, party slots, grass, water, caves, stacking, their combined effect,
 the rate cap and normal Repel filtering.
-`tools/test_type_held_items.py` checks the ten type multipliers, rounding,
+`tools/test_type_held_items.py` checks the fifteen type multipliers, rounding,
 immunities and the fixed-damage path. `tools/test_new_requested_moves.py` also
 checks actual normal and fixed-damage battle moves with these items.
 `tools/test_gravity_charm.py` checks wild Teleport and the Safari flee branch.

@@ -37,9 +37,9 @@ def validate(version, cgb):
         try:
             call('ExtraInitialize'); put('wPartyCount', 2); put('wPlayerMonNumber', 1)
             game.memory[0xfff3] = 0
-            for item, type_id in (('CHARCOAL',20), ('MYSTIC_WATER',21), ('MIRACLE_LEAF',22), ('MAGNET',23), ('NEVER_MELT_ICE',25), ('TWISTED_SPOON',24), ('BLACK_BELT',1), ('POISON_BARB',3), ('SOFT_SAND',4), ('HARD_STONE',5)):
+            for item, type_id in (('CHARCOAL',20), ('MYSTIC_WATER',21), ('MIRACLE_LEAF',22), ('MAGNET',23), ('NEVER_MELT_ICE',25), ('TWISTED_SPOON',24), ('BLACK_BELT',1), ('POISON_BARB',3), ('SOFT_SAND',4), ('HARD_STONE',5), ('SHARP_BEAK',2), ('SILVER_POWDER',7), ('SPELL_TAG',8), ('DRAGON_FANG',26), ('SILK_SCARF',0)):
                 held(0, 0); held(1, items[item])
-                for move_type, factor in ((type_id, 120), (0, 90), (20 if type_id != 20 else 21, 90)):
+                for move_type, factor in ((type_id, 120), (0 if type_id != 0 else 1, 90), (20 if type_id != 20 else 21, 90)):
                     put('wPlayerMoveType', move_type)
                     for amount in (0, 1, 9, 10, 100, 997):
                         word('wDamage', amount); call('HeldItemApplyTypeDamage')
@@ -69,7 +69,7 @@ def validate(version, cgb):
             for move in ('COUNTER', 'BIDE'):
                 put('wUnusedC000', 0); put('wMoveMissed', 0); put('wPlayerMoveNum', MOVES[move])
                 word('wDamage', 100); call('HeldItemFixedDamageModifiers'); assert read('wDamage') == 120
-            print(f'{version} {"CGB" if cgb else "DMG"}: ten type items, immunities, fixed damage and non-stacking passed')
+            print(f'{version} {"CGB" if cgb else "DMG"}: fifteen type items, immunities, fixed damage and non-stacking passed')
         finally: game.stop(save=False)
 
 if __name__ == '__main__':
