@@ -569,6 +569,7 @@ UsableItems_PartyMenu:
 	db SAFETY_HELM
 	db MIRACLE_SEED
 	db GENTLE_GLOVE
+	db WILD_CHARM
 	db $ff
 
 ; items which close the item menu when used

@@ -122,6 +122,30 @@ def validate(version, cgb):
                 put('wIsInBattle', battle); put('wCustomTargetHadSub', sub); put('wAbilityHit', direct)
                 word('wEnemyMonHP', hp); word('wDamage', damage); call('HeldItemGentleGlove')
                 assert read('wDamage') == expected, (battle, sub, direct, hp, damage, read('wDamage'))
+            # Wild Charm chooses each of the six battle stages and only once.
+            put('wPlayerMonNumber', 0); put('wIsInBattle', 2); put('wBattleType', 0)
+            held(0, items['WILD_CHARM']); word('wBattleMonHP', 100)
+            random_bank, random_addr = syms['BattleRandom']
+            for stat in range(6):
+                game.memory[random_bank, random_addr:random_addr+3] = [0x3e, stat, 0xc9]
+                game.memory[addr('wPlayerMonStatMods'):addr('wPlayerMonStatMods')+6] = [7]*6
+                put('wHeldItemBattleUsed', 0); call('HeldItemWildCharm')
+                stages = list(game.memory[addr('wPlayerMonStatMods'):addr('wPlayerMonStatMods')+6])
+                assert stages == [8 if i == stat else 7 for i in range(6)], (version, stat, stages)
+                assert get('wHeldItemBattleUsed') == 1
+                call('HeldItemWildCharm')
+                assert list(game.memory[addr('wPlayerMonStatMods'):addr('wPlayerMonStatMods')+6]) == stages
+            # The entry hook fires for the player, not for the opponent.
+            patch('AbilityEntrySpeed'); put('wHeldItemBattleUsed', 0)
+            game.memory[addr('wPlayerMonStatMods'):addr('wPlayerMonStatMods')+6] = [7]*6
+            put('wAbilitySide', 1); call('HeldItemEntrySpeed')
+            assert get('wHeldItemBattleUsed') == 0
+            put('wAbilitySide', 0); call('HeldItemEntrySpeed')
+            assert get('wHeldItemBattleUsed') == 1 and game.memory[addr('wPlayerMonStatMods')+5] == 8
+            # No holder means no trigger.
+            game.memory[random_bank, random_addr:random_addr+3] = [0x3e, 5, 0xc9]
+            held(0, 0); put('wHeldItemBattleUsed', 0); call('HeldItemWildCharm')
+            assert get('wHeldItemBattleUsed') == 0
             print(f'{version} {"CGB" if cgb else "DMG"}: reusable berries and seeds passed')
         finally: game.stop(save=False)
 

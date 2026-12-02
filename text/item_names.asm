@@ -154,3 +154,4 @@ ItemNames:
 	db "SAFETY HELM@"
 	db "MIRACLE SEED@"
 	db "GENTLE GLOVE@"
+	db "WILD CHARM@"

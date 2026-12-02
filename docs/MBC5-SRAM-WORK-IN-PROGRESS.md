@@ -87,7 +87,10 @@ consume the item. Crash damage from missed kicks is unaffected. The merchant
 also sells Miracle Seed, which lets a holder at full HP survive one lethal
 direct hit per battle at 1 HP, and Gentle Glove, which limits direct damage to
 wild Pokémon so they retain 1 HP. Neither item is consumed. Substitute hits
-are unaffected, and Gentle Glove does not protect trainer Pokémon.
+are unaffected, and Gentle Glove does not protect trainer Pokémon. Wild Charm,
+sold in the Celadon prize room, raises one randomly selected stage among Attack,
+Defense, Speed, Special, Accuracy and Evasion when its holder first enters
+battle. It can activate once per holder per battle and is not consumed.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

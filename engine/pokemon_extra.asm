@@ -1445,7 +1445,12 @@ HeldItemAfterAction::
 	callab AbilityAfterAction
 	jp HeldItemCheckBerry
 HeldItemEntrySpeed::
+	ld a, [wAbilitySide]
+	push af
 	callab AbilityEntrySpeed
+	pop af
+	and a
+	call z, HeldItemWildCharm
 	jp HeldItemCheckBerry
 HeldItemLowHPBoth::
 	callab AbilityLowHPBoth
@@ -1821,3 +1826,40 @@ HeldItemGentleGlove::
 	xor a
 	ld [wCriticalHitOrOHKO], a
 	ret
+
+; The first time a holder enters each battle, choose one of the six
+; standard battle stages uniformly; the held item is not consumed.
+HeldItemWildCharm::
+	ld a, [wIsInBattle]
+	and a
+	ret z
+	ld a, [wBattleType]
+	cp BATTLE_TYPE_SAFARI
+	ret z
+	ld c, WILD_CHARM
+	call HeldItemActiveCompare
+	ret nc
+	ld a, [wBattleMonHP]
+	ld b, a
+	ld a, [wBattleMonHP + 1]
+	or b
+	ret z
+	ld a, [wPlayerMonNumber]
+	call HeldItemIndexMask
+	ld e, a
+	ld a, [wHeldItemBattleUsed]
+	and e
+	ret nz
+	call HeldItemMarkUsed
+.roll
+	callab CustomRandomInBattleBank
+	ld a, [wCustomRandomValue]
+	and 7
+	cp 6
+	jr nc, .roll
+	ld [wCustomStat], a
+	xor a
+	ld [wCustomSide], a
+	inc a
+	ld [wCustomDelta], a
+	jpab CustomChangeStage
