@@ -124,3 +124,4 @@ ItemNames:
 	db "LUCKY EGG@"
 	db "AMULET COIN@"
 	db "LEFTOVERS@"
+	db "EVIOLITE@"

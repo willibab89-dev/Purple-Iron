@@ -19,8 +19,41 @@ Museum2FText2:
 	db "@"
 
 Museum2FText3:
-	TX_FAR _Museum2FText3
-	db "@"
+	TX_ASM
+	CheckEvent EVENT_GOT_MUSEUM_EVIOLITE
+	jr nz, .alreadyGiven
+	ld hl, .offer
+	call PrintText
+	lb bc, EVIOLITE, 1
+	call GiveItem
+	jr nc, .bagFull
+	SetEvent EVENT_GOT_MUSEUM_EVIOLITE
+	ld hl, .received
+	jr .print
+.bagFull
+	ld hl, .full
+	jr .print
+.alreadyGiven
+	ld hl, .after
+.print
+	call PrintText
+	jp TextScriptEnd
+.offer
+	text "This ancient stone"
+	line "helps young #MON."
+	para "Please take it!"
+	prompt
+.received
+	text "Received EVIOLITE!"
+	prompt
+.full
+	text "Your BAG is full."
+	prompt
+.after
+	text "EVIOLITE helps"
+	line "#MON that can"
+	cont "still evolve."
+	done
 
 Museum2FText4:
 	TX_FAR _Museum2FText4

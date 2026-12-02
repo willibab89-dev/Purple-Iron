@@ -8,7 +8,7 @@ from test_unique_species import ROOT, symbols
 from test_move_patch_3 import constants
 
 
-def validate(version, cgb):
+def validate(version, cgb, item_name):
     syms = symbols(ROOT / (version + '.sym'))
     mons = constants(ROOT / 'constants/pokemon_constants.asm')
     items = constants(ROOT / 'constants/item_constants.asm')
@@ -68,12 +68,18 @@ def validate(version, cgb):
             put('wCurEnemyLVL', 25)
             for _ in range(2):
                 put('wcf91', mons['EEVEE']); call('AddPartyMon')
+            if item_name == 'EVIOLITE':
+                def item_stats():
+                    base = addr('wPartyMon2MaxHP')
+                    raw = bytes(game.memory[base:base+10])
+                    return [int.from_bytes(raw[i:i+2], 'big') for i in range(0, 10, 2)]
+                unboosted = item_stats()
             # Stub presentation only; menu inputs and inventory operations are real.
             patch('PrintText', [0xc9])
             put('wNumBagItems', 1)
             bag = addr('wNumBagItems')
-            game.memory[bag + 1:bag + 4] = [items['EVERSTONE'], 2, 0xff]
-            put('wcf91', items['EVERSTONE']); put('wWhichPokemon', 0)
+            game.memory[bag + 1:bag + 4] = [items[item_name], 2, 0xff]
+            put('wcf91', items[item_name]); put('wWhichPokemon', 0)
             for n in ('wJoyIgnore', 'wPartyAndBillsPCSavedMenuItem', 'wForcePlayerToChooseMon', 'wMenuItemToSwap'):
                 put(n, 0)
             game.memory[0xfff9] = 0
@@ -86,17 +92,19 @@ def validate(version, cgb):
             game.tick(90, False); press('down'); game.tick(60, False); press('a'); wait_done()
             game.hook_deregister(0, 0x104)
             assert game.memory[record(0) + 31] == 0
-            assert game.memory[record(1) + 31] == items['EVERSTONE']
+            assert game.memory[record(1) + 31] == items[item_name]
             assert game.memory[bag + 2] == 1
+            if item_name == 'EVIOLITE':
+                assert item_stats() == [unboosted[0]] + [v + v // 10 for v in unboosted[1:]]
             # Cannot overwrite another item or consume it on a failed give.
-            put('wcf91', items['EVERSTONE']); put('wWhichPokemon', 0)
+            put('wcf91', items[item_name]); put('wWhichPokemon', 0)
             count = events.count('HandlePartyMenuInput')
             start('UseItem_', True)
             game.hook_register(0, 0x104, lambda _: events.append('returned'), None)
             wait('HandlePartyMenuInput', count)
             game.tick(90, False); press('a'); wait_done()
             game.hook_deregister(0, 0x104)
-            assert game.memory[record(1) + 31] == items['EVERSTONE'] and game.memory[bag + 2] == 1
+            assert game.memory[record(1) + 31] == items[item_name] and game.memory[bag + 2] == 1
             # A full bag must not destroy the held item.
             saved_bag = bytes(game.memory[bag:bag + 42])
             game.memory[bag] = 20
@@ -109,7 +117,7 @@ def validate(version, cgb):
             game.hook_register(0, 0x104, lambda _: events.append('returned'), None)
             wait('HandlePartyMenuInput'); game.tick(90, False); press('a'); wait_done()
             game.hook_deregister(0, 0x104)
-            assert game.memory[record(1) + 31] == items['EVERSTONE']
+            assert game.memory[record(1) + 31] == items[item_name]
             assert game.memory[bag] == 20
             game.memory[bag:bag + 42] = list(saved_bag)
             # Use the actual PC menu and party selector to retrieve the item.
@@ -126,8 +134,9 @@ def validate(version, cgb):
             wait('DisplayPCMainMenu', 1)
             assert game.memory[record(1) + 31] == 0
             assert game.memory[bag + 2] == 2
+            if item_name == 'EVIOLITE': assert item_stats() == unboosted
             # Restore it for effect and persistence checks.
-            game.memory[record(1) + 31] = items['EVERSTONE']
+            game.memory[record(1) + 31] = items[item_name]
             # The item blocks a real stone evolution and is preserved on failure.
             for n in ('PlaySound','PrintText_NoCreatingTextBox','DelayFrames','ClearScreenArea','ClearSprites','PlaySoundWaitForCurrent','WaitForSoundToFinish','ClearScreen','RenameEvolvedMon','GBPalWhiteOutWithDelay3','LoadScreenTilesFromBuffer1'):
                 patch(n, [0xc9])
@@ -150,18 +159,19 @@ def validate(version, cgb):
             call('SaveSAVtoSRAM')
             game.memory[record(0) + 31] = 0; game.memory[record(1) + 31] = 0
             call('LoadSAV0'); call('LoadSAV2'); call('ExtraLoad')
-            assert [game.memory[record(i) + 31] for i in range(2)] == [items['SMOKE_BALL'], items['EVERSTONE']]
+            assert [game.memory[record(i) + 31] for i in range(2)] == [items['SMOKE_BALL'], items[item_name]]
             game.stop(save=True)
             game = PyBoy(str(rom), window='null', sound_emulated=False, cgb=cgb)
             game.set_emulation_speed(0); game.tick(90, False)
             for name in ('LoadSAV0', 'LoadSAV1', 'LoadSAV2', 'ExtraLoad'):
                 call(name)
                 assert not game.register_file.F & 16, (version, 'restart', name)
-            assert [game.memory[record(i) + 31] for i in range(2)] == [items['SMOKE_BALL'], items['EVERSTONE']]
-            print(f'{version} {"CGB" if cgb else "DMG"}: item giving, retrieval, full bag, evolution, escape, save/load and restart passed')
+            assert [game.memory[record(i) + 31] for i in range(2)] == [items['SMOKE_BALL'], items[item_name]]
+            print(f'{version} {"CGB" if cgb else "DMG"}: {item_name} giving, retrieval, full bag, evolution, escape, save/load and restart passed')
         finally:
             game.stop(save=False)
 
 if __name__ == '__main__':
     for version in ('pokered', 'pokeblue'):
-        for cgb in (False, True): validate(version, cgb)
+        for cgb in (False, True):
+            for item_name in ('EVERSTONE', 'EVIOLITE'): validate(version, cgb, item_name)

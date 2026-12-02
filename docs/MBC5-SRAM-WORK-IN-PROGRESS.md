@@ -16,7 +16,8 @@ move-memory bits, byte 31 for a held-item ID, and bytes 32–39 for future
 features. A newly acquired Pokémon's record is cleared, then its current
 moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
-The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg, Amulet Coin and Leftovers use the held-item byte.
+The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg,
+Amulet Coin, Leftovers and Eviolite use the held-item byte.
 
 | Bank | Contents |
 | --- | --- |
@@ -79,12 +80,16 @@ prize money) once when any party Pokémon holds one, even if it did not enter
 battle; multiple Coins do not stack. The bonus applies after Greedy and prize
 money remains capped at 999,999. Neither item is consumed. Leftovers restores
 1/16 of the active holder’s maximum HP at the end of each round, rounded down
-with a minimum of 1 HP; it
-never revives a fainted Pokémon. Eviolite is not yet implemented: its planned
-HP bonus needs consistent recalculation when equipment, levels, storage or
-daycare changes, and the unique-species eligibility exception must be applied.
-Records transfer and save through the same extension infrastructure as move
-memory.
+with a minimum of 1 HP; it never revives a fainted Pokémon. A museum aide on the second floor of the
+Pewter Museum gives one Eviolite. It prevents the holder from evolving and
+raises Attack, Defense, Speed and Special by 10%, rounded down and capped at
+999, without changing HP. The bonus applies to Pokémon with an available
+Kantwo evolution, including unique forms whose ordinary counterpart can evolve
+in Kantwo. `data/eviolite_eligible.asm` enumerates those forms and a regression
+test checks it against the evolution table. Giving and taking Eviolite
+recalculates the party member; stat recalculation after levels, PC or daycare
+transfers uses the same held record. Records transfer and save through the
+same extension infrastructure as move memory.
 
 `HeldItemPartyAddress` opens the working-record SRAM bank and locates byte 31;
 callers disable interrupts before opening it and close SRAM before re-enabling
@@ -138,6 +143,9 @@ Mimic moves are checked by `tools/test_early_abilities.py`.
 `tools/test_held_items.py` exercises the party and PC controls, full-bag
 handling, evolution, wild and trainer escape, save/load and emulator restart
 in both DMG and CGB modes.
+`tools/test_eviolite.py` verifies eligibility, museum gift, stat recalculation,
+PC/daycare transfers and evolution blocking. `tools/test_held_items.py` tests
+giving and taking Eviolite with real menu input.
 `tools/test_leftovers.py` verifies healing, capping, fainting, active-holder
 selection and party HP synchronization in both DMG and CGB modes.
 `tools/test_held_rewards.py` verifies the new items, shop stock, experience

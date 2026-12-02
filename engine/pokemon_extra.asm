@@ -569,8 +569,17 @@ HeldItemBlocksEvolution::
 	jr z, .no
 	jr c, .no
 	ld a, b
+	push af
 	ld c, EVERSTONE
+	call HeldItemCompare
+	jr c, .blocked
+	pop af
+	ld c, EVIOLITE
 	jr HeldItemCompare
+.blocked
+	pop af
+	scf
+	ret
 .no
 	and a
 	ret
@@ -627,6 +636,7 @@ HeldItemGiveFromBag::
 	call DisplayPartyMenu
 	jr c, .cancel
 	ld a, [wWhichPokemon]
+	ld [wNatureIndex], a
 	di
 	call HeldItemPartyAddress
 	ld a, [hl]
@@ -643,6 +653,9 @@ HeldItemGiveFromBag::
 	ld [wcf91], a
 	pop af
 	ld [wWhichPokemon], a
+	ld a, [wcf91]
+	cp EVIOLITE
+	call z, HeldItemRecalculateParty
 	ld hl, .givenText
 	call PrintText
 	jpab RemoveUsedItem
@@ -714,12 +727,16 @@ HeldItemTakePC::
 	call AddItemToInventory
 	jr nc, .full
 	pop af
+	ld [wNatureIndex], a
 	di
 	call HeldItemPartyAddress
 	xor a
 	ld [hl], a
 	call ExtraClose
 	ei
+	ld a, [wcf91]
+	cp EVIOLITE
+	call z, HeldItemRecalculateParty
 	ld hl, .takenText
 	jp PrintText
 .nothing
@@ -932,3 +949,192 @@ HeldItemLeftovers::
 	xor a
 	ld [wCustomSide], a
 	jpab UtilitySyncParty
+
+; CalcStats' ROM0 trampoline saved the original BC and HL below the far-call
+; return and bank values. DE still points at the destination stat block.
+HeldItemCalcStats::
+	ld hl, sp + 6
+	ld a, [hli] ; original C
+	ld c, a
+	ld a, [hli] ; original B
+	ld b, a
+	ld a, [hli] ; original L
+	ld h, [hl]
+	ld l, a
+	ld c, 0
+.loop
+	inc c
+	call CalcStat
+	ld a, [H_MULTIPLICAND + 1]
+	ld [de], a
+	inc de
+	ld a, [H_MULTIPLICAND + 2]
+	ld [de], a
+	inc de
+	ld a, c
+	cp NUM_STATS
+	jr nz, .loop
+	push hl
+	push de
+	push bc
+	call HeldItemApplyCalculatedStats
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; DE is immediately after the five calculated stats. Only real party stats
+; are modified; enemy data and the temporary boxed status screen are untouched.
+HeldItemApplyCalculatedStats:
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	ld c, 0
+	ld hl, wPartyMon1MaxHP + NUM_STATS * 2
+.findParty
+	ld a, h
+	cp d
+	jr nz, .nextParty
+	ld a, l
+	cp e
+	jr z, .foundParty
+.nextParty
+	push bc
+	ld bc, wPartyMon2 - wPartyMon1
+	add hl, bc
+	pop bc
+	inc c
+	dec b
+	jr nz, .findParty
+	ret
+.foundParty
+	push bc
+	ld a, c
+	ld c, EVIOLITE
+	call HeldItemCompare
+	pop bc
+	ret nc
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+	push bc
+	ld hl, EvioliteEligibleSpecies
+	ld de, 1
+	call IsInArray
+	pop bc
+	ret nc
+	ld a, c
+	ld hl, wPartyMon1Attack
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	ld b, 4
+.nextStat
+	push bc
+	push hl
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	ld bc, 0
+.divideTen
+	ld a, d
+	and a
+	jr nz, .subtractTen
+	ld a, e
+	cp 10
+	jr c, .quotientReady
+.subtractTen
+	ld a, e
+	sub 10
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	inc bc
+	jr .divideTen
+.quotientReady
+	pop hl
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	ld a, e
+	add c
+	ld e, a
+	ld a, d
+	adc b
+	ld d, a
+	; Match the battle engine's 999 stat cap.
+	cp HIGH(999)
+	jr c, .storeStat
+	jr nz, .capStat
+	ld a, e
+	cp LOW(999)
+	jr c, .storeStat
+.capStat
+	ld de, 999
+.storeStat
+	ld [hl], e
+	dec hl
+	ld [hl], d
+	inc hl
+	inc hl
+	pop bc
+	dec b
+	jr nz, .nextStat
+	ret
+
+EvioliteEligibleSpecies:
+INCLUDE "data/eviolite_eligible.asm"
+
+; Recompute the selected party member immediately after giving or taking.
+HeldItemRecalculateParty:
+	ld a, [wNatureIndex]
+	ld c, a
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+	ld hl, EvioliteEligibleSpecies
+	ld de, 1
+	call IsInArray
+	ret nc
+	ld a, [wNatureIndex]
+	ld hl, wPartyMon1
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	ld a, h
+	ld [wNatureMonPtr], a
+	ld a, l
+	ld [wNatureMonPtr + 1], a
+	; NatureMigrateOne normally adjusts HP for changing maximum HP. The
+	; item never changes either HP field, even for previously stale stats.
+	inc hl
+	ld a, [hli]
+	push af
+	ld a, [hl]
+	push af
+	ld bc, wPartyMon1MaxHP - (wPartyMon1HP + 1)
+	add hl, bc
+	ld a, [hli]
+	push af
+	ld a, [hl]
+	push af
+	callab NatureMigrateOne
+	ld a, [wNatureMonPtr]
+	ld h, a
+	ld a, [wNatureMonPtr + 1]
+	ld l, a
+	ld bc, wPartyMon1MaxHP + 1 - wPartyMon1
+	add hl, bc
+	pop af
+	ld [hld], a
+	pop af
+	ld [hl], a
+	ld bc, (wPartyMon1HP + 1) - wPartyMon1MaxHP
+	add hl, bc
+	pop af
+	ld [hld], a
+	pop af
+	ld [hl], a
+	ret

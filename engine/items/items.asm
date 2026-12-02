@@ -141,6 +141,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; LUCKY_EGG
 	dw ItemUseHeldItem ; AMULET_COIN
 	dw ItemUseHeldItem ; LEFTOVERS
+	dw ItemUseHeldItem ; EVIOLITE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

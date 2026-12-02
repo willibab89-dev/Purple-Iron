@@ -3698,19 +3698,15 @@ AddPartyMon::
 
 ; calculates all 5 stats of current mon and writes them to [de]
 CalcStats::
-	ld c, $0
-.statsLoop
-	inc c
-	call CalcStat
-	ld a, [H_MULTIPLICAND+1]
-	ld [de], a
-	inc de
-	ld a, [H_MULTIPLICAND+2]
-	ld [de], a
-	inc de
+	; The banked implementation recovers HL and B from these saved inputs.
+	push hl
+	push bc
+	callab HeldItemCalcStats
+	pop bc
+	pop hl
+	ld c, NUM_STATS
 	ld a, c
 	cp NUM_STATS
-	jr nz, .statsLoop
 	ret
 
 ; calculates stat c of current mon
