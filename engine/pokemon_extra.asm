@@ -1340,6 +1340,7 @@ HeldItemSafariFleeCheck::
 ; same paths used by the existing damage-modifying abilities.
 HeldItemDamageBoost::
 	callab AbilityDamageBoost
+	call HeldItemRubberBoots
 	jp HeldItemApplyTypeDamage
 
 HeldItemFixedDamageModifiers::
@@ -1661,3 +1662,52 @@ HeldItemBerryHealQuarter:
 	xor a
 	ld [wCustomSide], a
 	jpab UtilitySyncParty
+
+; Return carry only for an active player holder, never an enemy attacker.
+HeldItemSafetyHelm::
+	ld a, [H_WHOSETURN]
+	and a
+	ret nz
+	ld c, SAFETY_HELM
+	jr HeldItemActiveCompare
+
+HeldItemRubberBoots::
+	ld a, [H_WHOSETURN]
+	and a
+	ret z
+	ld a, [wEnemyMoveType]
+	cp ELECTRIC
+	ret nz
+	ld c, RUBBER_BOOTS
+	call HeldItemActiveCompare
+	ret nc
+	ld a, [wDamage]
+	ld b, a
+	ld a, [wDamage + 1]
+	ld c, a
+	or b
+	ret z
+	srl b
+	rr c
+	ld a, b
+	ld [wDamage], a
+	or c
+	jr nz, .store
+	inc c
+.store
+	ld a, c
+	ld [wDamage + 1], a
+	ret
+
+HeldItemActiveCompare:
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr z, .no
+	jr c, .no
+	ld a, b
+	jp HeldItemCompare
+.no
+	and a
+	ret

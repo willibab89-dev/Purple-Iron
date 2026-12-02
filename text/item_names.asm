@@ -150,3 +150,5 @@ ItemNames:
 	db "POWER SEED@"
 	db "MYSTIC SEED@"
 	db "SWIFT SEED@"
+	db "RUBBER BOOTS@"
+	db "SAFETY HELM@"

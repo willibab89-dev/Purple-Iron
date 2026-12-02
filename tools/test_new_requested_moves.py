@@ -68,6 +68,19 @@ def validate(version):
                 word(ap+'HP',1000);word(ap+'MaxHP',1000);word('wDamage',damage)
                 call('RecoilEffect_')
                 assert readword(ap+'HP')==1000-max(1,damage//3),(turn,damage,readword(ap+'HP'))
+            if turn == 0:
+                from test_move_patch_3 import constants as item_constants
+                item_ids = item_constants(ROOT / 'constants/item_constants.asm')
+                game.memory[0] = 10; game.memory[0x4000] = 4
+                game.memory[addr('sExtraParty') + 31] = item_ids['SAFETY_HELM']
+                game.memory[0x4000] = 0; game.memory[0] = 0
+                put('wPartyCount', 1); put('wPlayerMonNumber', 0)
+                for damage in (1, 3, 12, 100, 600):
+                    word(ap+'HP', 1000); word('wDamage', damage); call('RecoilEffect_')
+                    assert readword(ap+'HP') == 1000-max(1,(damage//3)//2), ('safety helm', damage, readword(ap+'HP'))
+                game.memory[0] = 10; game.memory[0x4000] = 4
+                game.memory[addr('sExtraParty') + 31] = 0
+                game.memory[0x4000] = 0; game.memory[0] = 0
             for stage in (7,11,12):
                 actor,target,ap,tp=init('COTTON_GUARD',turn)
                 put(f'w{actor}MonDefenseMod',stage);call('StatModifierUpEffect')
@@ -214,6 +227,15 @@ def validate(version):
         call('AbilityResetBattle'); put('wEnemyMonType1', 8); put('wEnemyMonType2', 8)
         before = readword('wEnemyMonHP'); execute(0)
         assert readword('wEnemyMonHP') == before, (version, 'type immunity')
+        # Compare real incoming Electric and non-Electric attacks.
+        def incoming(move, item):
+            init(move, 1); put('wPartyCount', 1); held_item(item); call('AbilityResetBattle')
+            before = readword('wBattleMonHP'); execute(1)
+            return before - readword('wBattleMonHP')
+        ordinary = incoming('THUNDERBOLT', 0)
+        protected = incoming('THUNDERBOLT', item_ids['RUBBER_BOOTS'])
+        assert protected == max(1, ordinary // 2), (version, 'Rubber Boots live', ordinary, protected)
+        assert incoming('EMBER', 0) == incoming('EMBER', item_ids['RUBBER_BOOTS'])
         # Real enemy actions trigger berries at the point of damage/status.
         init('SONICBOOM', 1); put('wPartyCount', 1); put('wBattleType', 0)
         held_item(item_ids['ORAN_BERRY']); call('HeldItemResetResidual'); call('AbilityResetBattle')

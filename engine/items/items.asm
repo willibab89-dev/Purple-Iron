@@ -168,6 +168,8 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; POWER_SEED
 	dw ItemUseHeldItem ; MYSTIC_SEED
 	dw ItemUseHeldItem ; SWIFT_SEED
+	dw ItemUseHeldItem ; RUBBER_BOOTS
+	dw ItemUseHeldItem ; SAFETY_HELM
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

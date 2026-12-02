@@ -69,6 +69,14 @@ def validate(version, cgb):
             for move in ('COUNTER', 'BIDE'):
                 put('wUnusedC000', 0); put('wMoveMissed', 0); put('wPlayerMoveNum', MOVES[move])
                 word('wDamage', 100); call('HeldItemFixedDamageModifiers'); assert read('wDamage') == 120
+            # Rubber Boots halve incoming Electric damage, with a minimum of one.
+            held(1, items['RUBBER_BOOTS']); put('wPlayerMonNumber', 1)
+            for turn, move_type, damage, expected in ((1, 23, 100, 50), (1, 23, 1, 1), (1, 23, 0, 0), (1, 20, 100, 100), (0, 23, 100, 100)):
+                game.memory[0xfff3] = turn; put('wEnemyMoveType', move_type); word('wDamage', damage)
+                call('HeldItemRubberBoots'); assert read('wDamage') == expected, (turn, move_type, damage, read('wDamage'))
+            # No effect if the item belongs to a different party member.
+            game.memory[0xfff3] = 1; put('wPlayerMonNumber', 0); word('wDamage', 100)
+            call('HeldItemRubberBoots'); assert read('wDamage') == 100
             print(f'{version} {"CGB" if cgb else "DMG"}: fifteen type items, immunities, fixed damage and non-stacking passed')
         finally: game.stop(save=False)
 

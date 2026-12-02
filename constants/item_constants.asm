@@ -155,6 +155,8 @@ SAFARI_ROCK           EQU $16 ; overload
 	const POWER_SEED     ; $93
 	const MYSTIC_SEED    ; $94
 	const SWIFT_SEED     ; $95
+	const RUBBER_BOOTS   ; $96
+	const SAFETY_HELM    ; $97
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

@@ -80,7 +80,10 @@ its item once per battle. Oran restores 1/4 maximum HP below half HP; Lum cures
 a major status condition and confusion; Power, Mystic and Swift raise Attack,
 Special and Speed respectively by one stage below 1/4 HP. The seeds wait until
 the stat can actually rise. A battle-local party bitfield follows party swaps
-and resets at battle start.
+and resets at battle start. The same merchant sells Rubber Boots, which halve
+incoming Electric move damage, and Safety Helm, which halves recoil from
+recoil moves. Both effects round down with a minimum of 1 damage and do not
+consume the item. Crash damage from missed kicks is unaffected.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

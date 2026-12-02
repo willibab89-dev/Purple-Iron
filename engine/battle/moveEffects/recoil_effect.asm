@@ -45,6 +45,15 @@ RecoilEffect_:
 	srl b
 	rr c
 .gotRecoilDamage
+	push bc
+	push hl
+	callab HeldItemSafetyHelm
+	pop hl
+	pop bc
+	jr nc, .noHelm
+	srl b
+	rr c
+.noHelm
 	ld a, b
 	or c
 	jr nz, .updateHP
