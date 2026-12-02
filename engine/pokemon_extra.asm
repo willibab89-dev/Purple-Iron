@@ -1344,18 +1344,28 @@ HeldItemDamageBoost::
 	jp HeldItemApplyTypeDamage
 
 HeldItemFixedDamageModifiers::
+	ld a, [wAbilityHit]
+	push af ; direct-hit marker is cleared by the ability handler
 	callab AbilityFixedDamageModifiers
 	ld a, [wMoveMissed]
 	and a
-	ret nz
+	jr nz, .finish
 	ld a, [wUnusedC000]
 	bit 4, a
-	jr nz, HeldItemApplyTypeDamage
+	jr nz, .typeDamage
 	ld a, [wPlayerMoveNum]
 	cp COUNTER
-	jr z, HeldItemApplyTypeDamage
+	jr z, .typeDamage
 	cp BIDE
-	ret nz
+	jr nz, .finish
+.typeDamage
+	call HeldItemApplyTypeDamage
+.finish
+	pop af
+	bit 5, a
+	ret z
+	call HeldItemMiracleSeed
+	jp HeldItemGentleGlove
 
 HeldItemApplyTypeDamage:
 	; Only the player's attacking Pokemon can hold these items.
@@ -1710,4 +1720,104 @@ HeldItemActiveCompare:
 	jp HeldItemCompare
 .no
 	and a
+	ret
+
+; Only real hits on a Pokemon qualify; do not protect a substitute or recoil.
+HeldItemEligibleDirectHit:
+	ld a, [wCustomTargetHadSub]
+	and a
+	ret nz
+	ld a, [wMoveMissed]
+	and a
+	ret nz
+	scf
+	ret
+
+HeldItemMiracleSeed::
+	ld a, [H_WHOSETURN]
+	and a
+	ret z
+	call HeldItemEligibleDirectHit
+	ret nc
+	ld c, MIRACLE_SEED
+	call HeldItemActiveCompare
+	ret nc
+	ld a, [wPlayerMonNumber]
+	call HeldItemIndexMask
+	ld e, a
+	ld a, [wHeldItemBattleUsed]
+	and e
+	ret nz
+	ld a, [wBattleMonHP]
+	ld b, a
+	ld a, [wBattleMonMaxHP]
+	cp b
+	ret nz
+	ld a, [wBattleMonHP + 1]
+	ld c, a
+	ld a, [wBattleMonMaxHP + 1]
+	cp c
+	ret nz
+	ld a, b
+	or c
+	ret z
+	ld a, [wDamage]
+	cp b
+	ret c
+	jr nz, .survive
+	ld a, [wDamage + 1]
+	cp c
+	ret c
+.survive
+	call HeldItemMarkUsed
+	ld a, c
+	sub 1
+	ld [wDamage + 1], a
+	ld a, b
+	sbc 0
+	ld [wDamage], a
+	ld a, [wCriticalHitOrOHKO]
+	cp 2
+	ret nz
+	xor a
+	ld [wCriticalHitOrOHKO], a
+	ret
+
+HeldItemGentleGlove::
+	ld a, [H_WHOSETURN]
+	and a
+	ret nz
+	ld a, [wIsInBattle]
+	cp 1
+	ret nz
+	call HeldItemEligibleDirectHit
+	ret nc
+	ld c, GENTLE_GLOVE
+	call HeldItemActiveCompare
+	ret nc
+	ld a, [wEnemyMonHP]
+	ld b, a
+	ld a, [wEnemyMonHP + 1]
+	ld c, a
+	or b
+	ret z
+	ld a, [wDamage]
+	cp b
+	ret c
+	jr nz, .cap
+	ld a, [wDamage + 1]
+	cp c
+	ret c
+.cap
+	ld a, c
+	sub 1
+	ld [wDamage + 1], a
+	ld a, b
+	sbc 0
+	ld [wDamage], a
+	ld a, [wCriticalHitOrOHKO]
+	cp 2
+	ret nz
+	xor a
+	ld [wCriticalHitOrOHKO], a
 	ret

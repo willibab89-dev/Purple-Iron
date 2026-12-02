@@ -567,6 +567,8 @@ UsableItems_PartyMenu:
 	db SWIFT_SEED
 	db RUBBER_BOOTS
 	db SAFETY_HELM
+	db MIRACLE_SEED
+	db GENTLE_GLOVE
 	db $ff
 
 ; items which close the item menu when used

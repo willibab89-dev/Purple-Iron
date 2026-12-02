@@ -152,3 +152,5 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 2000 ; SWIFT_SEED
 	money 7000 ; RUBBER_BOOTS
 	money 7000 ; SAFETY_HELM
+	money 10000 ; MIRACLE_SEED
+	money 10000 ; GENTLE_GLOVE

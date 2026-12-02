@@ -105,6 +105,23 @@ def validate(version, cgb):
             for bits, expected in ((0, 0), (1, 2), (2, 1), (3, 3)):
                 put('wHeldItemBattleUsed', bits); put('wMenuItemToSwap', 0); put('wCurrentMenuItem', 1)
                 call('ExtraSwapPartyMons'); assert get('wHeldItemBattleUsed') == expected
+            # Survival seed only prevents a lethal direct hit at full HP once.
+            put('wPlayerMonNumber', 0); put('wIsInBattle', 2); held(0, items['MIRACLE_SEED'])
+            game.memory[0xfff3] = 1; put('wMoveMissed', 0); put('wCustomTargetHadSub', 0)
+            put('wAbilityHit', 32); put('wHeldItemBattleUsed', 0)
+            word('wBattleMonMaxHP', 100); word('wBattleMonHP', 100); word('wDamage', 100)
+            call('HeldItemMiracleSeed'); assert read('wDamage') == 99 and get('wHeldItemBattleUsed') == 1
+            word('wDamage', 100); call('HeldItemMiracleSeed'); assert read('wDamage') == 100
+            for hp, damage, sub, direct in ((99, 100, 0, 32), (100, 99, 0, 32), (100, 100, 1, 32)):
+                put('wHeldItemBattleUsed', 0); put('wCustomTargetHadSub', sub); put('wAbilityHit', direct)
+                word('wBattleMonHP', hp); word('wDamage', damage); call('HeldItemMiracleSeed')
+                assert read('wDamage') == damage and get('wHeldItemBattleUsed') == 0
+            # Gentle Glove caps lethal damage only to wild Pokemon, never a substitute.
+            held(0, items['GENTLE_GLOVE']); game.memory[0xfff3] = 0
+            for battle, sub, direct, hp, damage, expected in ((1,0,32,10,10,9), (1,0,32,10,20,9), (1,0,32,1,5,0), (1,0,32,10,9,9), (2,0,32,10,20,20), (1,1,32,10,20,20)):
+                put('wIsInBattle', battle); put('wCustomTargetHadSub', sub); put('wAbilityHit', direct)
+                word('wEnemyMonHP', hp); word('wDamage', damage); call('HeldItemGentleGlove')
+                assert read('wDamage') == expected, (battle, sub, direct, hp, damage, read('wDamage'))
             print(f'{version} {"CGB" if cgb else "DMG"}: reusable berries and seeds passed')
         finally: game.stop(save=False)
 

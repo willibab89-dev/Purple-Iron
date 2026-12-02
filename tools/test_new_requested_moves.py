@@ -236,6 +236,17 @@ def validate(version):
         protected = incoming('THUNDERBOLT', item_ids['RUBBER_BOOTS'])
         assert protected == max(1, ordinary // 2), (version, 'Rubber Boots live', ordinary, protected)
         assert incoming('EMBER', 0) == incoming('EMBER', item_ids['RUBBER_BOOTS'])
+        # Fixed-damage attacks exercise both items through the real battle pipeline.
+        init('SONICBOOM', 1); put('wPartyCount', 1); held_item(item_ids['MIRACLE_SEED'])
+        call('HeldItemResetResidual'); call('AbilityResetBattle')
+        word('wBattleMonMaxHP', 10); word('wBattleMonHP', 10); word('wPartyMon1HP', 10)
+        execute(1); assert readword('wBattleMonHP') == 1 and get('wHeldItemBattleUsed') & 1, (version, 'Miracle Seed live', readword('wBattleMonHP'))
+        init('SONICBOOM', 0); put('wIsInBattle', 1); put('wPartyCount', 1); held_item(item_ids['GENTLE_GLOVE'])
+        call('AbilityResetBattle'); word('wEnemyMonHP', 10); execute(0)
+        assert readword('wEnemyMonHP') == 1, (version, 'Gentle Glove live', readword('wEnemyMonHP'))
+        init('SONICBOOM', 0); put('wIsInBattle', 2); put('wPartyCount', 1); held_item(item_ids['GENTLE_GLOVE'])
+        call('AbilityResetBattle'); word('wEnemyMonHP', 10); execute(0)
+        assert readword('wEnemyMonHP') == 0, (version, 'Gentle Glove trainer', readword('wEnemyMonHP'))
         # Real enemy actions trigger berries at the point of damage/status.
         init('SONICBOOM', 1); put('wPartyCount', 1); put('wBattleType', 0)
         held_item(item_ids['ORAN_BERRY']); call('HeldItemResetResidual'); call('AbilityResetBattle')

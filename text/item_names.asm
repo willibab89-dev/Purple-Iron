@@ -152,3 +152,5 @@ ItemNames:
 	db "SWIFT SEED@"
 	db "RUBBER BOOTS@"
 	db "SAFETY HELM@"
+	db "MIRACLE SEED@"
+	db "GENTLE GLOVE@"

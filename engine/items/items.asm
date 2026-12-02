@@ -170,6 +170,8 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; SWIFT_SEED
 	dw ItemUseHeldItem ; RUBBER_BOOTS
 	dw ItemUseHeldItem ; SAFETY_HELM
+	dw ItemUseHeldItem ; MIRACLE_SEED
+	dw ItemUseHeldItem ; GENTLE_GLOVE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag
