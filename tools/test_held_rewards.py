@@ -48,16 +48,16 @@ def validate(version, cgb):
                 bank, a = syms[label]
                 location = bank * 0x4000 + a - 0x4000 if bank else a
                 return image[location+offset:location+offset+count]
-            expected_shop = bytes([254, 7, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], items['REPELLENT_TAG'], items['HUNTER_WHISTLE'], items['GRAVITY_CHARM'], 255])
+            expected_shop = bytes([254, 12, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], items['MEDIC_BADGE'], items['REPELLENT_TAG'], items['HUNTER_WHISTLE'], items['GRAVITY_CHARM'], items['CHARCOAL'], items['MYSTIC_WATER'], items['MIRACLE_LEAF'], items['MAGNET'], items['NEVER_MELT_ICE'], 255])
             assert rom_bytes('CeladonPrizeRoomText2', len(expected_shop)) == expected_shop
             assert rom_bytes('PokemonTower1Text5', 4) == bytes([254, 1, items['DREAM_DUST'], 255])
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
-            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000)):
+            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000), ('CHARCOAL', 5000), ('MYSTIC_WATER', 5000), ('MIRACLE_LEAF', 5000), ('MAGNET', 5000), ('NEVER_MELT_ICE', 5000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler
                 assert rom_bytes('ItemPrices', 3, 3 * (items[item] - 1)) == bytes.fromhex(f'{price:06d}')
                 put('wd11e', items[item]); put('wNameListType', 2)
                 call('GetItemName')
-                name = ('HUNTER WHISTL' if item == 'HUNTER_WHISTLE' else item.replace('_', ' ')) + '@'
+                name = ({'HUNTER_WHISTLE': 'HUNTER WHISTL', 'NEVER_MELT_ICE': 'NEVERMELT ICE'}.get(item, item.replace('_', ' '))) + '@'
                 assert bytes(game.memory[addr('wcd6d'):addr('wcd6d')+len(name)]) == bytes(CHARMAP[c] for c in name)
                 put('wcf91', items[item]); put('wListMenuID', 0)
                 game.memory[addr('wItemPrices'):addr('wItemPrices')+2] = [addr('ItemPrices') & 255, addr('ItemPrices') >> 8]

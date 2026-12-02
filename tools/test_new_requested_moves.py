@@ -2,7 +2,7 @@
 """Exercise new move effects and machine mappings on both battle sides."""
 from pyboy import PyBoy
 from test_unique_species import ROOT,symbols
-from test_move_patch_3 import MOVES
+from test_move_patch_3 import MOVES, constants
 
 def validate(version):
     syms=symbols(ROOT/(version+'.sym'));game=PyBoy(str(ROOT/(version+'.gbc')),window='null',sound_emulated=False)
@@ -183,6 +183,29 @@ def validate(version):
             call('TMToMove');assert get('wd11e')==MOVES[move]
         for mon,move,expected in ((177,'PROTECT',True),(205,'PROTECT',False),(194,'PROTECT',True),(206,'PROTECT',False),(205,'ICE_PUNCH',True),(204,'ICE_PUNCH',False),(206,'MEAN_LOOK',True),(34,'HEAD_SMASH',True),(194,'HEAD_SMASH',True),(193,'HEAD_SMASH',False),(153,'MAGICAL_LEAF',True),(198,'MAGICAL_LEAF',True),(199,'MAGICAL_LEAF',True),(200,'MAGICAL_LEAF',True),(36,'HEAD_SMASH',False)):
             put('wcf91',mon);put('wMoveNum',MOVES[move]);call('CanLearnTM');assert bool(game.register_file.C)==expected,(mon,move)
+        # The type item must affect actual player attacks once, including a
+        # fixed-damage move, without leaking to the enemy's move.
+        item_ids = constants(ROOT/'constants/item_constants.asm')
+        call('ExtraInitialize'); put('wPartyCount', 1)
+        def held_item(item):
+            game.memory[0] = 10; game.memory[0x4000] = 4
+            game.memory[addr('sExtraParty') + 31] = item
+            game.memory[0x4000] = 0; game.memory[0] = 0
+        def dealt(move, item):
+            init(move, 0); put('wPartyCount', 1); held_item(item)
+            call('AbilityResetBattle')
+            before = readword('wEnemyMonHP'); execute(0)
+            return before - readword('wEnemyMonHP')
+        normal = dealt('EMBER', 0)
+        boosted = dealt('EMBER', item_ids['CHARCOAL'])
+        penalized = dealt('EMBER', item_ids['MYSTIC_WATER'])
+        assert 0 < penalized < normal < boosted, (version, 'type item actual attack', penalized, normal, boosted)
+        assert dealt('SONICBOOM', 0) == 20
+        assert dealt('SONICBOOM', item_ids['CHARCOAL']) == 18
+        init('TACKLE', 0); put('wPartyCount', 1); held_item(item_ids['CHARCOAL'])
+        call('AbilityResetBattle'); put('wEnemyMonType1', 8); put('wEnemyMonType2', 8)
+        before = readword('wEnemyMonHP'); execute(0)
+        assert readword('wEnemyMonHP') == before, (version, 'type immunity')
         print(f'{version}: new move effects, recoil, accuracy, stat caps and TM mappings passed')
     finally:game.stop(save=False)
 

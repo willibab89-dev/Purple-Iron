@@ -18,7 +18,8 @@ moves are recorded; the held-item and future bytes remain zero. The allocation
 supports move IDs 1–248; any larger move-ID range needs a format revision.
 The current move table ends at ID 246. Everstone, Smoke Ball, Lucky Egg,
 Amulet Coin, Leftovers, Eviolite, Dream Dust, Medic Badge, Repellent Tag,
-Hunter Whistle and Gravity Charm use the held-item byte.
+Hunter Whistle, Gravity Charm and the five elemental items use the held-item
+byte.
 
 | Bank | Contents |
 | --- | --- |
@@ -67,8 +68,9 @@ backup; neither scratch region is included in the saved Pokémon records.
 ## Held items
 
 Everstone and Smoke Ball are sold at Celadon Department Store 4F. Lucky Egg,
-Amulet Coin, Leftovers, Medic Badge, Repellent Tag, Hunter Whistle and Gravity
-Charm are sold in the Game Corner prize room. Hunter Whistle appears as
+Amulet Coin, Leftovers, Medic Badge, Repellent Tag, Hunter Whistle, Gravity
+Charm, Charcoal, Mystic Water, Miracle Leaf, Magnet and Never-Melt Ice are sold
+in the Game Corner prize room. Hunter Whistle appears as
 HUNTER WHISTL so its name fits in the existing item window.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
@@ -103,8 +105,12 @@ in the party halves the normal grass, water and cave encounter threshold,
 rounded down. A Hunter Whistle held anywhere in the party adds 50% to that
 threshold, rounded down and capped at 255. Multiple copies of either item do
 not stack. When both are present, the tag applies first and the whistle
-second; normal Repel filtering remains. Gravity Charm prevents wild enemies from
-fleeing via Teleport when held by the active Pokémon. In Safari battles, where
+second; normal Repel filtering remains. Charcoal, Mystic Water, Miracle Leaf,
+Magnet and Never-Melt Ice multiply the holder’s matching-type move damage by
+1.2 and other move damage by 0.9, rounded down with a 1-damage minimum. This
+also applies to fixed-damage moves without overriding type immunity.
+Never-Melt Ice appears as NEVERMELT ICE to fit the item menu. Gravity Charm
+prevents wild enemies from fleeing via Teleport when held by the active Pokémon. In Safari battles, where
 no Pokémon is active, a holder anywhere in the party prevents fleeing.
 
 `HeldItemPartyAddress` opens the working-record SRAM bank and locates byte 31;
@@ -162,6 +168,9 @@ in both DMG and CGB modes.
 `tools/test_repellent_tag.py` exhaustively checks both encounter items, roll
 thresholds, party slots, grass, water, caves, stacking, their combined effect,
 the rate cap and normal Repel filtering.
+`tools/test_type_held_items.py` checks the five type multipliers, rounding,
+immunities and the fixed-damage path. `tools/test_new_requested_moves.py` also
+checks actual normal and fixed-damage battle moves with these items.
 `tools/test_gravity_charm.py` checks wild Teleport and the Safari flee branch.
 `tools/test_medic_badge.py` verifies trainer-victory healing, fainted holders,
 HP caps, active battle synchronization and wild/link exclusions.

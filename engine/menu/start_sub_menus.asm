@@ -545,6 +545,11 @@ UsableItems_PartyMenu:
 	db REPELLENT_TAG
 	db HUNTER_WHISTLE
 	db GRAVITY_CHARM
+	db CHARCOAL
+	db MYSTIC_WATER
+	db MIRACLE_LEAF
+	db MAGNET
+	db NEVER_MELT_ICE
 	db $ff
 
 ; items which close the item menu when used

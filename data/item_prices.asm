@@ -130,3 +130,8 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 10000 ; REPELLENT_TAG
 	money 10000 ; HUNTER_WHISTLE
 	money 10000 ; GRAVITY_CHARM
+	money 5000 ; CHARCOAL
+	money 5000 ; MYSTIC_WATER
+	money 5000 ; MIRACLE_LEAF
+	money 5000 ; MAGNET
+	money 5000 ; NEVER_MELT_ICE

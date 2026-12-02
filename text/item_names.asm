@@ -130,3 +130,8 @@ ItemNames:
 	db "REPELLENT TAG@"
 	db "HUNTER WHISTL@"
 	db "GRAVITY CHARM@"
+	db "CHARCOAL@"
+	db "MYSTIC WATER@"
+	db "MIRACLE LEAF@"
+	db "MAGNET@"
+	db "NEVERMELT ICE@"

@@ -1334,3 +1334,88 @@ HeldItemEntryTryPhaze::
 HeldItemSafariFleeCheck::
 	callab PrintSafariZoneBattleText
 	jp HeldItemAnyGravityCharm
+
+; Ordinary and fixed-damage paths are separate; apply the item once in the
+; same paths used by the existing damage-modifying abilities.
+HeldItemDamageBoost::
+	callab AbilityDamageBoost
+	jp HeldItemApplyTypeDamage
+
+HeldItemFixedDamageModifiers::
+	callab AbilityFixedDamageModifiers
+	ld a, [wMoveMissed]
+	and a
+	ret nz
+	ld a, [wUnusedC000]
+	bit 4, a
+	jr nz, HeldItemApplyTypeDamage
+	ld a, [wPlayerMoveNum]
+	cp COUNTER
+	jr z, HeldItemApplyTypeDamage
+	cp BIDE
+	ret nz
+
+HeldItemApplyTypeDamage:
+	; Only the player's attacking Pokemon can hold these items.
+	ld a, [H_WHOSETURN]
+	and a
+	ret nz
+	ld a, [wDamage]
+	ld b, a
+	ld a, [wDamage + 1]
+	or b
+	ret z
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret z
+	ret c
+	ld a, b
+	di
+	call HeldItemPartyAddress
+	ld a, [hl]
+	push af
+	call ExtraClose
+	pop af
+	ei
+	sub CHARCOAL
+	cp 5
+	ret nc
+	ld e, a
+	ld d, 0
+	ld hl, .types
+	add hl, de
+	ld a, [wPlayerMoveType]
+	cp [hl]
+	ld c, 90
+	jr nz, .scale
+	ld c, 120
+.scale
+	xor a
+	ld [H_MULTIPLICAND], a
+	ld a, [wDamage]
+	ld [H_MULTIPLICAND + 1], a
+	ld a, [wDamage + 1]
+	ld [H_MULTIPLICAND + 2], a
+	ld a, c
+	ld [H_MULTIPLIER], a
+	call Multiply
+	ld a, 100
+	ld [H_DIVISOR], a
+	ld b, 4
+	call Divide
+	ld a, [H_QUOTIENT + 2]
+	ld [wDamage], a
+	ld b, a
+	ld a, [H_QUOTIENT + 3]
+	ld c, a
+	or b
+	ld a, c
+	jr nz, .store
+	inc a ; a successful hit still deals at least 1 damage
+.store
+	ld [wDamage + 1], a
+	ret
+.types
+	db FIRE, WATER, GRASS, ELECTRIC, ICE

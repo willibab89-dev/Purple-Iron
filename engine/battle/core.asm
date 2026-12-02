@@ -3289,7 +3289,7 @@ PlayerCalcMoveDamage:
 	               ; for these moves, accuracy tests will only occur if they are called as part of the effect itself
 .static_skiphere	;joenote - skip here if a static damage move
 	call AdjustDamageForMoveType
-	abilitycall AbilityDamageBoost
+	abilitycall HeldItemDamageBoost
 	call RandomizeDamage
 .moveHitTest
 	call MoveHitTest
@@ -3418,7 +3418,7 @@ MirrorMoveCheck:
 	call GetDamageVarsForPlayerAttack
 	call CalculateDamage
 	call AdjustDamageForMoveType
-	abilitycall AbilityDamageBoost
+	abilitycall HeldItemDamageBoost
 	call RandomizeDamage
 	pop hl
 	pop de
@@ -4551,7 +4551,7 @@ ApplyAttackToEnemyPokemon:
 	ld [hl], a
 
 ApplyDamageToEnemyPokemon:
-	abilitycall AbilityFixedDamageModifiers
+	abilitycall HeldItemFixedDamageModifiers
 	ld hl, wDamage
 	ld a, [hli]
 	ld b, a
@@ -4682,7 +4682,7 @@ ApplyAttackToPlayerPokemon:
 	ld [hl], a
 
 ApplyDamageToPlayerPokemon:
-	abilitycall AbilityFixedDamageModifiers
+	abilitycall HeldItemFixedDamageModifiers
 	ld hl, wDamage
 	ld a, [hli]
 	ld b, a
@@ -5611,7 +5611,7 @@ EnemyCalcMoveDamage:
 	jp z, EnemyCheckIfFlyOrChargeEffect
 .static_skiphere	;joenote - skip here if a static damage move
 	call AdjustDamageForMoveType
-	abilitycall AbilityDamageBoost
+	abilitycall HeldItemDamageBoost
 	call RandomizeDamage
 
 EnemyMoveHitTest:
@@ -5749,7 +5749,7 @@ EnemyCheckIfMirrorMoveEffect:
 	call SwapPlayerAndEnemyLevels
 	call CalculateDamage
 	call AdjustDamageForMoveType
-	abilitycall AbilityDamageBoost
+	abilitycall HeldItemDamageBoost
 	call RandomizeDamage
 	pop hl
 	pop de

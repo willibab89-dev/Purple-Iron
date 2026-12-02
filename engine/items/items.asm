@@ -148,6 +148,11 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; REPELLENT_TAG
 	dw ItemUseHeldItem ; HUNTER_WHISTLE
 	dw ItemUseHeldItem ; GRAVITY_CHARM
+	dw ItemUseHeldItem ; CHARCOAL
+	dw ItemUseHeldItem ; MYSTIC_WATER
+	dw ItemUseHeldItem ; MIRACLE_LEAF
+	dw ItemUseHeldItem ; MAGNET
+	dw ItemUseHeldItem ; NEVER_MELT_ICE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

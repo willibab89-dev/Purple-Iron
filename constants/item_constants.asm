@@ -135,6 +135,11 @@ SAFARI_ROCK           EQU $16 ; overload
 	const REPELLENT_TAG  ; $7F
 	const HUNTER_WHISTLE ; $80
 	const GRAVITY_CHARM  ; $81
+	const CHARCOAL       ; $82
+	const MYSTIC_WATER   ; $83
+	const MIRACLE_LEAF   ; $84
+	const MAGNET         ; $85
+	const NEVER_MELT_ICE ; $86
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63
