@@ -48,8 +48,8 @@ def validate(version, cgb):
                 bank, a = syms[label]
                 location = bank * 0x4000 + a - 0x4000 if bank else a
                 return image[location+offset:location+offset+count]
-            expected_shop = bytes([254, 2, items['LUCKY_EGG'], items['AMULET_COIN'], 255])
-            assert rom_bytes('CeladonPrizeRoomText2', 5) == expected_shop
+            expected_shop = bytes([254, 3, items['LUCKY_EGG'], items['AMULET_COIN'], items['LEFTOVERS'], 255])
+            assert rom_bytes('CeladonPrizeRoomText2', len(expected_shop)) == expected_shop
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
             for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler

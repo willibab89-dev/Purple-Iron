@@ -13,7 +13,7 @@ CeladonPrizeRoomText1:
 	db "@"
 
 CeladonPrizeRoomText2:
-	TX_MART LUCKY_EGG, AMULET_COIN
+	TX_MART LUCKY_EGG, AMULET_COIN, LEFTOVERS
 
 CeladonPrizeRoomText3:
 	TX_PRIZE_VENDOR

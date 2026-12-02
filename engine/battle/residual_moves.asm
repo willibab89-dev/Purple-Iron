@@ -189,7 +189,8 @@ ResidualEndRound:
 	ld a, [wResidualRoundDone]
 	and a
 	ret nz
-	inc a
+	callab HeldItemLeftovers
+	ld a, 1
 	ld [wResidualRoundDone], a
 	ld a, [H_WHOSETURN]
 	ld [wResidualSavedTurn], a

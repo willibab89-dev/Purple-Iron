@@ -538,6 +538,7 @@ UsableItems_PartyMenu:
 	db SMOKE_BALL
 	db LUCKY_EGG
 	db AMULET_COIN
+	db LEFTOVERS
 	db $ff
 
 ; items which close the item menu when used

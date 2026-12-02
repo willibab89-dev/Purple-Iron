@@ -128,6 +128,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const SMOKE_BALL     ; $78
 	const LUCKY_EGG      ; $79
 	const AMULET_COIN    ; $7A
+	const LEFTOVERS      ; $7B
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

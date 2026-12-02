@@ -873,3 +873,62 @@ HeldItemBoostPrize::
 	ld b, a
 	ld a, c
 	ret
+
+; Heal the active item holder once per completed round.
+HeldItemLeftovers::
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret z
+	ret c
+	ld a, b
+	ld c, LEFTOVERS
+	call HeldItemCompare
+	ret nc
+	ld a, [wBattleMonHP]
+	ld b, a
+	ld a, [wBattleMonHP + 1]
+	or b
+	ret z
+	; floor(max HP / 16), minimum 1; cap at max HP.
+	ld a, [wBattleMonMaxHP]
+	ld b, a
+	ld a, [wBattleMonMaxHP + 1]
+	ld c, a
+	rept 4
+		srl b
+		rr c
+	endr
+	ld a, b
+	or c
+	jr nz, .amountReady
+	inc c
+.amountReady
+	ld a, [wBattleMonHP + 1]
+	add c
+	ld l, a
+	ld a, [wBattleMonHP]
+	adc b
+	ld h, a
+	jr c, .cap
+	ld a, [wBattleMonMaxHP]
+	cp h
+	jr c, .cap
+	jr nz, .store
+	ld a, [wBattleMonMaxHP + 1]
+	cp l
+	jr nc, .store
+.cap
+	ld a, [wBattleMonMaxHP]
+	ld h, a
+	ld a, [wBattleMonMaxHP + 1]
+	ld l, a
+.store
+	ld a, h
+	ld [wBattleMonHP], a
+	ld a, l
+	ld [wBattleMonHP + 1], a
+	xor a
+	ld [wCustomSide], a
+	jpab UtilitySyncParty

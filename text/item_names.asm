@@ -123,3 +123,4 @@ ItemNames:
 	db "SMOKE BALL@"
 	db "LUCKY EGG@"
 	db "AMULET COIN@"
+	db "LEFTOVERS@"
