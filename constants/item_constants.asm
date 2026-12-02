@@ -130,6 +130,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const AMULET_COIN    ; $7A
 	const LEFTOVERS      ; $7B
 	const EVIOLITE       ; $7C
+	const DREAM_DUST     ; $7D
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

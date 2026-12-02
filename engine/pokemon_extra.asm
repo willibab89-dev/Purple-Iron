@@ -892,7 +892,7 @@ HeldItemBoostPrize::
 	ret
 
 ; Heal the active item holder once per completed round.
-HeldItemLeftovers::
+HeldItemResidualHealing::
 	ld a, [wPlayerMonNumber]
 	ld b, a
 	ld a, [wPartyCount]
@@ -902,21 +902,39 @@ HeldItemLeftovers::
 	ld a, b
 	ld c, LEFTOVERS
 	call HeldItemCompare
+	jr c, .leftovers
+	ld a, [wBattleMonStatus]
+	and SLP
+	ret z
+	ld a, [wPlayerMonNumber]
+	ld c, DREAM_DUST
+	call HeldItemCompare
 	ret nc
+	ld d, 0 ; three shifts: 1/8
+	jr .checkHP
+.leftovers
+	ld d, 1 ; four shifts: 1/16
+.checkHP
 	ld a, [wBattleMonHP]
 	ld b, a
 	ld a, [wBattleMonHP + 1]
 	or b
 	ret z
-	; floor(max HP / 16), minimum 1; cap at max HP.
+	; Restore 1/8 or 1/16 maximum HP, minimum 1; cap at max HP.
 	ld a, [wBattleMonMaxHP]
 	ld b, a
 	ld a, [wBattleMonMaxHP + 1]
 	ld c, a
-	rept 4
+	rept 3
 		srl b
 		rr c
 	endr
+	ld a, d
+	and a
+	jr z, .shiftDone
+	srl b
+	rr c
+.shiftDone
 	ld a, b
 	or c
 	jr nz, .amountReady

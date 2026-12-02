@@ -189,7 +189,7 @@ ResidualEndRound:
 	ld a, [wResidualRoundDone]
 	and a
 	ret nz
-	callab HeldItemLeftovers
+	callab HeldItemResidualHealing
 	ld a, 1
 	ld [wResidualRoundDone], a
 	ld a, [H_WHOSETURN]

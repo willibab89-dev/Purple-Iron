@@ -540,6 +540,7 @@ UsableItems_PartyMenu:
 	db AMULET_COIN
 	db LEFTOVERS
 	db EVIOLITE
+	db DREAM_DUST
 	db $ff
 
 ; items which close the item menu when used

@@ -142,6 +142,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; AMULET_COIN
 	dw ItemUseHeldItem ; LEFTOVERS
 	dw ItemUseHeldItem ; EVIOLITE
+	dw ItemUseHeldItem ; DREAM_DUST
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

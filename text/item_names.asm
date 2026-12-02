@@ -125,3 +125,4 @@ ItemNames:
 	db "AMULET COIN@"
 	db "LEFTOVERS@"
 	db "EVIOLITE@"
+	db "DREAM DUST@"

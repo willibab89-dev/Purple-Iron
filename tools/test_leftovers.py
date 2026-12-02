@@ -41,20 +41,31 @@ def validate(version, cgb):
             held(0, 0); held(1, items['LEFTOVERS'])
             for current, maximum, expected in ((0, 160, 0), (1, 2, 2), (40, 160, 50), (159, 160, 160), (160, 160, 160), (90, 159, 99)):
                 word('wBattleMonHP', current); word('wPartyMon2HP', current); word('wBattleMonMaxHP', maximum)
-                call('HeldItemLeftovers')
+                call('HeldItemResidualHealing')
                 assert read('wBattleMonHP') == expected, (version, current, maximum, read('wBattleMonHP'))
                 assert read('wPartyMon2HP') == expected
+            # Dream Dust only heals a sleeping holder, using 1/8 max HP.
+            held(1, items['DREAM_DUST'])
+            for status, current, maximum, expected in ((0, 40, 160, 40), (8, 40, 160, 40), (1, 40, 160, 60), (7, 1, 2, 2), (1, 159, 160, 160), (1, 0, 160, 0)):
+                put('wBattleMonStatus', status)
+                word('wBattleMonHP', current); word('wPartyMon2HP', current); word('wBattleMonMaxHP', maximum)
+                call('HeldItemResidualHealing')
+                assert read('wBattleMonHP') == expected, (version, 'Dream Dust', status, current, maximum, read('wBattleMonHP'))
+                assert read('wPartyMon2HP') == expected
+            # The item on a different party member must not affect the active one.
+            put('wBattleMonStatus', 1)
             word('wBattleMonHP', 40); word('wPartyMon2HP', 40); word('wBattleMonMaxHP', 160)
             put('wPlayerMonNumber', 0)
-            call('HeldItemLeftovers'); assert read('wBattleMonHP') == 40
+            call('HeldItemResidualHealing'); assert read('wBattleMonHP') == 40
             # The real residual dispatcher runs the effect only once even
             # when its completion path is invoked repeatedly in the round.
+            held(1, items['LEFTOVERS']); put('wBattleMonStatus', 0)
             put('wPlayerMonNumber', 1); put('wResidualRoundDone', 0)
             for name in ('ResidualTickSide', 'ResidualClearFainted', 'DrawHUDsAndHPBars'):
                 bank, position = syms[name]; game.memory[bank, position] = 0xc9
             call('ResidualEndRound'); assert read('wBattleMonHP') == 50
             call('ResidualEndRound'); assert read('wBattleMonHP') == 50
-            print(f'{version} {"CGB" if cgb else "DMG"}: Leftovers healing and party sync passed')
+            print(f'{version} {"CGB" if cgb else "DMG"}: Leftovers and Dream Dust healing and party sync passed')
         finally:
             game.stop(save=False)
 

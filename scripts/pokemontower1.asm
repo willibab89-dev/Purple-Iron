@@ -25,5 +25,4 @@ PokemonTower1Text4:
 	db "@"
 
 PokemonTower1Text5:
-	TX_FAR _PokemonTower1Text5
-	db "@"
+	TX_MART DREAM_DUST

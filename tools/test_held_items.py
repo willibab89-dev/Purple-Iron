@@ -135,6 +135,9 @@ def validate(version, cgb, item_name):
             assert game.memory[record(1) + 31] == 0
             assert game.memory[bag + 2] == 2
             if item_name == 'EVIOLITE': assert item_stats() == unboosted
+            if item_name == 'DREAM_DUST':
+                print(f'{version} {'CGB' if cgb else 'DMG'}: Dream Dust giving and retrieval passed')
+                return
             # Restore it for effect and persistence checks.
             game.memory[record(1) + 31] = items[item_name]
             # The item blocks a real stone evolution and is preserved on failure.
@@ -174,4 +177,4 @@ def validate(version, cgb, item_name):
 if __name__ == '__main__':
     for version in ('pokered', 'pokeblue'):
         for cgb in (False, True):
-            for item_name in ('EVERSTONE', 'EVIOLITE'): validate(version, cgb, item_name)
+            for item_name in ('EVERSTONE', 'EVIOLITE', 'DREAM_DUST'): validate(version, cgb, item_name)
