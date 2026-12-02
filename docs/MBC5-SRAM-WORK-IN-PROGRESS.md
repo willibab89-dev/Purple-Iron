@@ -95,6 +95,10 @@ Viridian Forest merchant also sells Regen Stone. Every ten real overworld
 steps, each living holder below maximum HP restores 1 HP. Holders share a
 saved step clock, so the first heal after acquiring one can come sooner than
 10 steps. Simulated movement does not count. The stone is not consumed.
+Lucky Ribbon, also sold there, increases the wild Pokémon catch rate used for
+each throw by 25%, rounded down with a minimum increase of 1 for nonzero rates
+and capped at 255. The active holder applies the bonus; in the Safari Zone,
+any party holder does. Multiple ribbons do not stack and it is not consumed.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

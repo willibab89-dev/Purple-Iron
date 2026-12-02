@@ -174,6 +174,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; GENTLE_GLOVE
 	dw ItemUseHeldItem ; WILD_CHARM
 	dw ItemUseHeldItem ; REGEN_STONE
+	dw ItemUseHeldItem ; LUCKY_RIBBON
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag
@@ -244,6 +245,7 @@ ItemUseBall:
 	jp .captured
 
 .notOldManBattle
+	extracall HeldItemPrepareCatchRate
 ; If the player is fighting the ghost Marowak, set the value that indicates the
 ; Pokémon can't be caught and skip the capture calculations.
 	ld a, [wCurMap]
@@ -391,7 +393,7 @@ ItemUseBall:
 	pop bc ; b = Rand1 - Status
 
 ; If Rand1 - Status > CatchRate, the ball fails to capture the Pokémon.
-	ld a, [wEnemyMonActualCatchRate]
+	ld a, [wCatchEffectiveRate]
 	cp b
 	jr c, .failedToCapture
 
@@ -419,7 +421,7 @@ ItemUseBall:
 	xor a
 	ld [H_MULTIPLICAND], a
 	ld [H_MULTIPLICAND + 1], a
-	ld a, [wEnemyMonActualCatchRate]
+	ld a, [wCatchEffectiveRate]
 	ld [H_MULTIPLICAND + 2], a
 	ld a, 100
 	ld [H_MULTIPLIER], a

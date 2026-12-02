@@ -156,3 +156,4 @@ ItemNames:
 	db "GENTLE GLOVE@"
 	db "WILD CHARM@"
 	db "REGEN STONE@"
+	db "LUCKY RIBBON@"

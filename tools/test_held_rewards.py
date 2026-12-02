@@ -53,10 +53,10 @@ def validate(version, cgb):
             new_shop = bytes([254, 11, items['TWISTED_SPOON'], items['BLACK_BELT'], items['POISON_BARB'], items['SOFT_SAND'], items['HARD_STONE'], items['SHARP_BEAK'], items['SILVER_POWDER'], items['SPELL_TAG'], items['DRAGON_FANG'], items['SILK_SCARF'], items['WILD_CHARM'], 255])
             assert rom_bytes('CeladonPrizeRoomText1', len(new_shop)) == new_shop
             assert rom_bytes('PokemonTower1Text5', 4) == bytes([254, 1, items['DREAM_DUST'], 255])
-            berry_shop = bytes([254, 10, items['ORAN_BERRY'], items['LUM_BERRY'], items['POWER_SEED'], items['MYSTIC_SEED'], items['SWIFT_SEED'], items['RUBBER_BOOTS'], items['SAFETY_HELM'], items['MIRACLE_SEED'], items['GENTLE_GLOVE'], items['REGEN_STONE'], 255])
+            berry_shop = bytes([254, 11, items['ORAN_BERRY'], items['LUM_BERRY'], items['POWER_SEED'], items['MYSTIC_SEED'], items['SWIFT_SEED'], items['RUBBER_BOOTS'], items['SAFETY_HELM'], items['MIRACLE_SEED'], items['GENTLE_GLOVE'], items['REGEN_STONE'], items['LUCKY_RIBBON'], 255])
             assert rom_bytes('ViridianForestText8', len(berry_shop)) == berry_shop
             item_handler = syms['ItemUseHeldItem'][1].to_bytes(2, 'little')
-            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000), ('CHARCOAL', 5000), ('MYSTIC_WATER', 5000), ('MIRACLE_LEAF', 5000), ('MAGNET', 5000), ('NEVER_MELT_ICE', 5000), ('TWISTED_SPOON', 5000), ('BLACK_BELT', 5000), ('POISON_BARB', 5000), ('SOFT_SAND', 5000), ('HARD_STONE', 5000), ('SHARP_BEAK', 5000), ('SILVER_POWDER', 5000), ('SPELL_TAG', 5000), ('DRAGON_FANG', 5000), ('SILK_SCARF', 5000), ('ORAN_BERRY', 1000), ('LUM_BERRY', 1500), ('POWER_SEED', 2000), ('MYSTIC_SEED', 2000), ('SWIFT_SEED', 2000), ('RUBBER_BOOTS', 7000), ('SAFETY_HELM', 7000), ('MIRACLE_SEED', 10000), ('GENTLE_GLOVE', 10000), ('WILD_CHARM', 12000), ('REGEN_STONE', 10000)):
+            for item, price in (('LUCKY_EGG', 15000), ('AMULET_COIN', 12000), ('DREAM_DUST', 8000), ('MEDIC_BADGE', 12000), ('REPELLENT_TAG', 10000), ('HUNTER_WHISTLE', 10000), ('GRAVITY_CHARM', 10000), ('CHARCOAL', 5000), ('MYSTIC_WATER', 5000), ('MIRACLE_LEAF', 5000), ('MAGNET', 5000), ('NEVER_MELT_ICE', 5000), ('TWISTED_SPOON', 5000), ('BLACK_BELT', 5000), ('POISON_BARB', 5000), ('SOFT_SAND', 5000), ('HARD_STONE', 5000), ('SHARP_BEAK', 5000), ('SILVER_POWDER', 5000), ('SPELL_TAG', 5000), ('DRAGON_FANG', 5000), ('SILK_SCARF', 5000), ('ORAN_BERRY', 1000), ('LUM_BERRY', 1500), ('POWER_SEED', 2000), ('MYSTIC_SEED', 2000), ('SWIFT_SEED', 2000), ('RUBBER_BOOTS', 7000), ('SAFETY_HELM', 7000), ('MIRACLE_SEED', 10000), ('GENTLE_GLOVE', 10000), ('WILD_CHARM', 12000), ('REGEN_STONE', 10000), ('LUCKY_RIBBON', 12000)):
                 assert rom_bytes('ItemUsePtrTable', 2, 2 * (items[item] - 1)) == item_handler
                 assert rom_bytes('ItemPrices', 3, 3 * (items[item] - 1)) == bytes.fromhex(f'{price:06d}')
                 put('wd11e', items[item]); put('wNameListType', 2)
@@ -143,6 +143,35 @@ def validate(version, cgb):
                 before = [exp(i) for i in (1, 2)]
                 call('GainExperience')
                 assert [exp(i) - before[i-1] for i in (1, 2)] == expected, (version, traded, expected, exp(1), exp(2), before)
+            # Catch-rate bonus is per throw, capped, and never changes the original.
+            put('wPartyCount', 2); put('wPlayerMonNumber', 0); put('wBattleType', 0)
+            held(0, items['LUCKY_RIBBON']); held(1, 0)
+            for base in (0, 1, 3, 4, 45, 200, 204, 205, 255):
+                put('wEnemyMonActualCatchRate', base); call('HeldItemPrepareCatchRate')
+                expected = min(255, base + max(1, base//4)) if base else 0
+                assert game.memory[addr('wCatchEffectiveRate')] == expected
+                call('HeldItemPrepareCatchRate')
+                assert game.memory[addr('wCatchEffectiveRate')] == expected and game.memory[addr('wEnemyMonActualCatchRate')] == base
+            held(0, 0); held(1, items['LUCKY_RIBBON']); put('wEnemyMonActualCatchRate', 45)
+            call('HeldItemPrepareCatchRate'); assert game.memory[addr('wCatchEffectiveRate')] == 45
+            put('wBattleType', 2); call('HeldItemPrepareCatchRate')
+            assert game.memory[addr('wCatchEffectiveRate')] == 56
+            # Drive the real ball calculation with deterministic random rolls.
+            for name in ('RunDefaultPaletteCommand', 'LoadScreenTilesFromBuffer1', 'PrintText'):
+                patch(name, [0xc9])
+            patch('IsGhostBattle', [0x3e, 1, 0xb7, 0xc9]); patch('Random', [0x3e, 50, 0xc9])
+            result = []
+            for label, outcome in (('ItemUseBall.captured', 0x11), ('ItemUseBall.setAnimData', 0x22)):
+                patch(label, [0xc9])
+                bank, address = syms[label]
+                game.hook_register(bank, address, lambda value: result.append(value), outcome)
+            put('wIsInBattle', 1); put('wBattleType', 0); put('wPlayerMonNumber', 0)
+            put('wcf91', items['POKE_BALL']); put('wCurMap', 0); put('wEnemyMonStatus', 0)
+            game.memory[addr('wEnemyMonHP'):addr('wEnemyMonHP')+2] = [0, 1]
+            game.memory[addr('wEnemyMonMaxHP'):addr('wEnemyMonMaxHP')+2] = [0, 100]
+            for item, expected in ((0, 0x22), (items['LUCKY_RIBBON'], 0x11)):
+                held(0, item); put('wEnemyMonActualCatchRate', 45); result.clear(); call('ItemUseBall')
+                assert result == [expected], (version, item, result)
             print(f'{version} {"CGB" if cgb else "DMG"}: Lucky Egg and Amulet Coin reward math passed')
         finally:
             game.stop(save=False)

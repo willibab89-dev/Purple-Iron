@@ -1928,3 +1928,36 @@ HeldItemRegenStep::
 	dec b
 	jr nz, .loop
 	ret
+
+; Store a throw-local catch rate: active holder in a wild battle, or any
+; party holder in Safari. Multiple ribbons do not stack. Do not change the
+; species catch rate, so repeated throws cannot compound the bonus.
+HeldItemPrepareCatchRate::
+	ld a, [wEnemyMonActualCatchRate]
+	ld [wCatchEffectiveRate], a
+	ld a, [wBattleType]
+	cp BATTLE_TYPE_SAFARI
+	jr nz, .active
+	ld c, LUCKY_RIBBON
+	call HeldItemAnyEncounterItem
+	jr .checked
+.active
+	ld c, LUCKY_RIBBON
+	call HeldItemActiveCompare
+.checked
+	ret nc
+	ld a, [wCatchEffectiveRate]
+	and a
+	ret z
+	ld b, a
+	srl a
+	srl a
+	jr nz, .bonus
+	inc a
+.bonus
+	add b
+	jr nc, .store
+	ld a, 255
+.store
+	ld [wCatchEffectiveRate], a
+	ret
