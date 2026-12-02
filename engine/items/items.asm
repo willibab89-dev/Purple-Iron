@@ -138,6 +138,8 @@ ItemUsePtrTable:
 	dw ItemUseTMHM ; TM_68
 	dw ItemUseHeldItem ; EVERSTONE
 	dw ItemUseHeldItem ; SMOKE_BALL
+	dw ItemUseHeldItem ; LUCKY_EGG
+	dw ItemUseHeldItem ; AMULET_COIN
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

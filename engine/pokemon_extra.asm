@@ -741,3 +741,135 @@ HeldItemTakePC::
 .fullText
 	text "Your BAG is full."
 	prompt
+
+; Boost this experience recipient's final experience by floor(amount / 5).
+; The normal calculation has already split EXP and applied ability bonuses.
+HeldItemBoostExperience::
+	ld a, [wWhichPokemon]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret z
+	ret c
+	ld a, b
+	ld c, LUCKY_EGG
+	call HeldItemCompare
+	ret nc
+	ld a, [H_QUOTIENT + 2]
+	ld b, a
+	ld [H_DIVIDEND], a
+	ld a, [H_QUOTIENT + 3]
+	ld c, a
+	ld [H_DIVIDEND + 1], a
+	push bc
+	ld a, 5
+	ld [H_DIVISOR], a
+	ld b, 2
+	call Divide
+	pop bc
+	ld a, [H_QUOTIENT + 3]
+	add c
+	ld [H_QUOTIENT + 3], a
+	ld a, [H_QUOTIENT + 2]
+	adc b
+	ld [H_QUOTIENT + 2], a
+	ret nc
+	ld a, $ff
+	ld [H_QUOTIENT + 2], a
+	ld [H_QUOTIENT + 3], a
+	ret
+
+AbilityGreedyAndHeldPrize::
+	callab AbilityGreedyPrize
+	jp HeldItemBoostPrize
+
+; An Amulet Coin anywhere in the player's party increases trainer winnings
+; once, even with multiple holders. Greedy is applied before this bonus.
+HeldItemBoostPrize::
+	ld a, [wIsInBattle]
+	cp 2
+	ret nz
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	ret z
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	di
+	call ExtraOpen
+	ld hl, sExtraParty + MON_EXTRA_HELD_ITEM
+	ld de, MON_EXTRA_RECORD_SIZE
+.scan
+	ld a, [hl]
+	cp AMULET_COIN
+	jr z, .found
+	add hl, de
+	dec b
+	jr nz, .scan
+	call ExtraClose
+	ei
+	ret
+.found
+	call ExtraClose
+	ei
+	; Use a preserved overworld buffer as a three-byte BCD quarter of the
+	; payout, then add it with the game's saturating BCD arithmetic.
+	ld a, [wMoveBuffer + 44]
+	push af
+	ld a, [wMoveBuffer + 45]
+	push af
+	ld a, [wMoveBuffer + 46]
+	push af
+	ld hl, wAmountMoneyWon
+	ld de, wMoveBuffer + 44
+	ld b, 0 ; decimal long-division remainder
+.loop
+	ld a, [hl]
+	swap a
+	and $f
+	call .divideDigit
+	swap a
+	ld [de], a
+	ld a, [hli]
+	and $f
+	call .divideDigit
+	ld c, a
+	ld a, [de]
+	or c
+	ld [de], a
+	inc de
+	ld a, l
+	cp LOW(wAmountMoneyWon + 3)
+	jr nz, .loop
+	ld hl, wMoveBuffer + 46
+	ld de, wAmountMoneyWon + 2
+	ld c, 3
+	predef AddBCDPredef
+	pop af
+	ld [wMoveBuffer + 46], a
+	pop af
+	ld [wMoveBuffer + 45], a
+	pop af
+	ld [wMoveBuffer + 44], a
+	ret
+.divideDigit
+	ld c, a
+	ld a, b
+	add a
+	ld b, a
+	add a
+	add a
+	add b
+	add c
+	ld c, 0
+.subtract
+	cp 4
+	jr c, .digitDone
+	sub 4
+	inc c
+	jr .subtract
+.digitDone
+	ld b, a
+	ld a, c
+	ret

@@ -536,6 +536,8 @@ UsableItems_PartyMenu:
 	db TM_68
 	db EVERSTONE
 	db SMOKE_BALL
+	db LUCKY_EGG
+	db AMULET_COIN
 	db $ff
 
 ; items which close the item menu when used

@@ -121,3 +121,5 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 
 	money 3000 ; EVERSTONE
 	money 2000 ; SMOKE_BALL
+	money 15000 ; LUCKY_EGG
+	money 12000 ; AMULET_COIN

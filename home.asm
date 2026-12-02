@@ -2596,7 +2596,7 @@ EngageMapTrainer::
 	jp PlayTrainerMusic
 
 PrintEndBattleText::
-	abilitycall AbilityGreedyPrize
+	abilitycall AbilityGreedyAndHeldPrize
 	push hl
 	ld hl, wd72d
 	bit 7, [hl]

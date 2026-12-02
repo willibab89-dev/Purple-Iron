@@ -121,3 +121,5 @@ ItemNames:
 
 	db "EVERSTONE@"
 	db "SMOKE BALL@"
+	db "LUCKY EGG@"
+	db "AMULET COIN@"
