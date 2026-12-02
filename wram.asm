@@ -3298,6 +3298,7 @@ wHeldItemBattleUsed:: ; per-party once-per-battle item flags; reset at battle st
 wRegenStoneSteps:: ; shared overworld healing clock
 	ds 1
 wCatchEffectiveRate:: ; temporary catch rate for this throw
+wTrainingWeightFlag:: ; temporary per-recipient Stat EXP bonus flag
 	ds 1
 
 wPlayTimeHours:: ; da41

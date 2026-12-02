@@ -68,7 +68,7 @@ def validate(version, cgb, item_name):
             put('wCurEnemyLVL', 25)
             for _ in range(2):
                 put('wcf91', mons['EEVEE']); call('AddPartyMon')
-            if item_name == 'EVIOLITE':
+            if item_name in ('EVIOLITE', 'TRAINING_WEIGHT'):
                 def item_stats():
                     base = addr('wPartyMon2MaxHP')
                     raw = bytes(game.memory[base:base+10])
@@ -96,6 +96,9 @@ def validate(version, cgb, item_name):
             assert game.memory[bag + 2] == 1
             if item_name == 'EVIOLITE':
                 assert item_stats() == [unboosted[0]] + [v + v // 10 for v in unboosted[1:]]
+            if item_name == 'TRAINING_WEIGHT':
+                expected = unboosted[:]; expected[3] = max(1, expected[3]*4//5)
+                assert item_stats() == expected, (item_stats(), expected)
             # Cannot overwrite another item or consume it on a failed give.
             put('wcf91', items[item_name]); put('wWhichPokemon', 0)
             count = events.count('HandlePartyMenuInput')
@@ -134,8 +137,8 @@ def validate(version, cgb, item_name):
             wait('DisplayPCMainMenu', 1)
             assert game.memory[record(1) + 31] == 0
             assert game.memory[bag + 2] == 2
-            if item_name == 'EVIOLITE': assert item_stats() == unboosted
-            if item_name in ('DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE', 'GRAVITY_CHARM', 'CHARCOAL', 'MYSTIC_WATER', 'MIRACLE_LEAF', 'MAGNET', 'NEVER_MELT_ICE', 'TWISTED_SPOON', 'BLACK_BELT', 'POISON_BARB', 'SOFT_SAND', 'HARD_STONE', 'SHARP_BEAK', 'SILVER_POWDER', 'SPELL_TAG', 'DRAGON_FANG', 'SILK_SCARF', 'ORAN_BERRY', 'LUM_BERRY', 'POWER_SEED', 'MYSTIC_SEED', 'SWIFT_SEED', 'RUBBER_BOOTS', 'SAFETY_HELM', 'MIRACLE_SEED', 'GENTLE_GLOVE', 'WILD_CHARM', 'REGEN_STONE', 'LUCKY_RIBBON'):
+            if item_name in ('EVIOLITE', 'TRAINING_WEIGHT'): assert item_stats() == unboosted
+            if item_name in ('DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE', 'GRAVITY_CHARM', 'CHARCOAL', 'MYSTIC_WATER', 'MIRACLE_LEAF', 'MAGNET', 'NEVER_MELT_ICE', 'TWISTED_SPOON', 'BLACK_BELT', 'POISON_BARB', 'SOFT_SAND', 'HARD_STONE', 'SHARP_BEAK', 'SILVER_POWDER', 'SPELL_TAG', 'DRAGON_FANG', 'SILK_SCARF', 'ORAN_BERRY', 'LUM_BERRY', 'POWER_SEED', 'MYSTIC_SEED', 'SWIFT_SEED', 'RUBBER_BOOTS', 'SAFETY_HELM', 'MIRACLE_SEED', 'GENTLE_GLOVE', 'WILD_CHARM', 'REGEN_STONE', 'LUCKY_RIBBON', 'TRAINING_WEIGHT'):
                 print(f'{version} {"CGB" if cgb else "DMG"}: {item_name} giving and retrieval passed')
                 return
             # Restore it for effect and persistence checks.
@@ -177,4 +180,4 @@ def validate(version, cgb, item_name):
 if __name__ == '__main__':
     for version in ('pokered', 'pokeblue'):
         for cgb in (False, True):
-            for item_name in ('EVERSTONE', 'EVIOLITE', 'DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE', 'GRAVITY_CHARM', 'CHARCOAL', 'MYSTIC_WATER', 'MIRACLE_LEAF', 'MAGNET', 'NEVER_MELT_ICE', 'TWISTED_SPOON', 'BLACK_BELT', 'POISON_BARB', 'SOFT_SAND', 'HARD_STONE', 'SHARP_BEAK', 'SILVER_POWDER', 'SPELL_TAG', 'DRAGON_FANG', 'SILK_SCARF', 'ORAN_BERRY', 'LUM_BERRY', 'POWER_SEED', 'MYSTIC_SEED', 'SWIFT_SEED', 'RUBBER_BOOTS', 'SAFETY_HELM', 'MIRACLE_SEED', 'GENTLE_GLOVE', 'WILD_CHARM', 'REGEN_STONE', 'LUCKY_RIBBON'): validate(version, cgb, item_name)
+            for item_name in ('EVERSTONE', 'EVIOLITE', 'DREAM_DUST', 'MEDIC_BADGE', 'REPELLENT_TAG', 'HUNTER_WHISTLE', 'GRAVITY_CHARM', 'CHARCOAL', 'MYSTIC_WATER', 'MIRACLE_LEAF', 'MAGNET', 'NEVER_MELT_ICE', 'TWISTED_SPOON', 'BLACK_BELT', 'POISON_BARB', 'SOFT_SAND', 'HARD_STONE', 'SHARP_BEAK', 'SILVER_POWDER', 'SPELL_TAG', 'DRAGON_FANG', 'SILK_SCARF', 'ORAN_BERRY', 'LUM_BERRY', 'POWER_SEED', 'MYSTIC_SEED', 'SWIFT_SEED', 'RUBBER_BOOTS', 'SAFETY_HELM', 'MIRACLE_SEED', 'GENTLE_GLOVE', 'WILD_CHARM', 'REGEN_STONE', 'LUCKY_RIBBON', 'TRAINING_WEIGHT'): validate(version, cgb, item_name)

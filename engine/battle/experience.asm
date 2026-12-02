@@ -35,6 +35,7 @@ GainExperience:
 	add hl, de
 	ld d, h
 	ld e, l
+	extracall HeldItemPrepareTrainingWeight
 	ld hl, wEnemyMonBaseStats
 	ld c, NUM_STATS
 .gainStatExpLoop
@@ -69,6 +70,30 @@ GainExperience:
 	inc de
 	ld [de], a
 .nextBaseStat
+	ld a, [wTrainingWeightFlag]
+	and a
+	jr z, .nextStatExp
+	ld a, b
+	srl a
+	srl a
+	ld b, a
+	ld a, [de]
+	add b
+	ld [de], a
+	jr nc, .nextStatExp
+	dec de
+	ld a, [de]
+	inc a
+	jr z, .bonusMaxStatExp
+	ld [de], a
+	inc de
+	jr .nextStatExp
+.bonusMaxStatExp
+	ld a, $ff
+	ld [de], a
+	inc de
+	ld [de], a
+.nextStatExp
 	dec c
 	jr z, .statExpDone
 	inc de

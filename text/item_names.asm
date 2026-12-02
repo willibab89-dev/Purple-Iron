@@ -157,3 +157,4 @@ ItemNames:
 	db "WILD CHARM@"
 	db "REGEN STONE@"
 	db "LUCKY RIBBON@"
+	db "TRAINING WGHT@"

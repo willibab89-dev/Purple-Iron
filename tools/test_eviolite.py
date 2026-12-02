@@ -90,6 +90,14 @@ def validate(version, cgb):
             put('wIsInBattle', 0); put('wCurEnemyLVL', 20)
             for name in ('BULBASAUR', 'UNIQUE_BULBASAUR_UNIQUE', 'BLASTOISE', 'UNIQUE_ONIX_BROCK'):
                 put('wcf91', mons[name]); call('AddPartyMon')
+            # Training Weight applies and removes its Speed penalty to any species.
+            for i in range(4):
+                original = stats(i); held(i, items['TRAINING_WEIGHT'])
+                put('wNatureIndex', i); call('HeldItemRecalculatePartyAny')
+                expected = original[:]; expected[3] = max(1, original[3]*4//5)
+                assert stats(i) == expected, (version, i, original, stats(i), expected)
+                call('HeldItemRecalculatePartyAny'); assert stats(i) == expected
+                held(i, 0); call('HeldItemRecalculatePartyAny'); assert stats(i) == original
             for i, eligible in enumerate((True, True, False, False)):
                 original = stats(i)
                 assert all(original), (version, i, original)

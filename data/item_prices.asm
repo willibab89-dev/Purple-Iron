@@ -157,3 +157,4 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 12000 ; WILD_CHARM
 	money 10000 ; REGEN_STONE
 	money 12000 ; LUCKY_RIBBON
+	money 12000 ; TRAINING_WEIGHT

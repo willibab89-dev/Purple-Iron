@@ -162,6 +162,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const WILD_CHARM     ; $9A
 	const REGEN_STONE    ; $9B
 	const LUCKY_RIBBON   ; $9C
+	const TRAINING_WEIGHT ; $9D
 
 FIRST_EXTRA_TM EQU TM_51
 LAST_EXTRA_TM EQU TM_63

@@ -654,9 +654,7 @@ HeldItemGiveFromBag::
 	ld [wcf91], a
 	pop af
 	ld [wWhichPokemon], a
-	ld a, [wcf91]
-	cp EVIOLITE
-	call z, HeldItemRecalculateParty
+	call HeldItemRecalculateIfNeeded
 	ld hl, .givenText
 	call PrintText
 	jpab RemoveUsedItem
@@ -735,9 +733,7 @@ HeldItemTakePC::
 	ld [hl], a
 	call ExtraClose
 	ei
-	ld a, [wcf91]
-	cp EVIOLITE
-	call z, HeldItemRecalculateParty
+	call HeldItemRecalculateIfNeeded
 	ld hl, .takenText
 	jp PrintText
 .nothing
@@ -1031,6 +1027,12 @@ HeldItemApplyCalculatedStats:
 .foundParty
 	push bc
 	ld a, c
+	ld c, TRAINING_WEIGHT
+	call HeldItemCompare
+	pop bc
+	jp c, HeldItemTrainingSpeed
+	push bc
+	ld a, c
 	ld c, EVIOLITE
 	call HeldItemCompare
 	pop bc
@@ -1108,6 +1110,13 @@ EvioliteEligibleSpecies:
 INCLUDE "data/eviolite_eligible.asm"
 
 ; Recompute the selected party member immediately after giving or taking.
+HeldItemRecalculateIfNeeded:
+	ld a, [wcf91]
+	cp EVIOLITE
+	jp z, HeldItemRecalculateParty
+	cp TRAINING_WEIGHT
+	ret nz
+	jp HeldItemRecalculatePartyAny
 HeldItemRecalculateParty:
 	ld a, [wNatureIndex]
 	ld c, a
@@ -1119,6 +1128,7 @@ HeldItemRecalculateParty:
 	ld de, 1
 	call IsInArray
 	ret nc
+HeldItemRecalculatePartyAny:
 	ld a, [wNatureIndex]
 	ld hl, wPartyMon1
 	ld bc, wPartyMon2 - wPartyMon1
@@ -1960,4 +1970,63 @@ HeldItemPrepareCatchRate::
 	ld a, 255
 .store
 	ld [wCatchEffectiveRate], a
+	ret
+
+; C is the party index. Reduce calculated Speed to floor(4/5), minimum 1.
+HeldItemTrainingSpeed:
+	ld a, c
+	ld hl, wPartyMon1Speed
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	push hl
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	ld bc, 0
+.divideFive
+	ld a, d
+	and a
+	jr nz, .subtract
+	ld a, e
+	cp 5
+	jr c, .remainder
+.subtract
+	ld a, e
+	sub 5
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	inc bc
+	jr .divideFive
+.remainder
+	ld a, d
+	or e
+	jr z, .gotCeil
+	inc bc
+.gotCeil
+	pop hl
+	inc hl
+	ld a, [hl]
+	sub c
+	ld [hld], a
+	ld a, [hl]
+	sbc b
+	ld [hli], a
+	or [hl]
+	ret nz
+	inc [hl]
+	ret
+
+; Called once for each recipient before their Stat EXP is added. This
+; scratch byte is shared with the catch calculation, never concurrently.
+HeldItemPrepareTrainingWeight::
+	xor a
+	ld [wTrainingWeightFlag], a
+	ld a, [wWhichPokemon]
+	ld c, TRAINING_WEIGHT
+	call HeldItemCompare
+	ret nc
+	ld a, 1
+	ld [wTrainingWeightFlag], a
 	ret

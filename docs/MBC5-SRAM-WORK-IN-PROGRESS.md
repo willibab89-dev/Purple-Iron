@@ -99,6 +99,10 @@ Lucky Ribbon, also sold there, increases the wild Pokémon catch rate used for
 each throw by 25%, rounded down with a minimum increase of 1 for nonzero rates
 and capped at 255. The active holder applies the bonus; in the Safari Zone,
 any party holder does. Multiple ribbons do not stack and it is not consumed.
+Training Weight, also sold in Viridian Forest, lowers the holder’s calculated
+Speed by 20% (rounded down, minimum 1) and increases each Stat EXP award by
+25% (bonus rounded down), after experience sharing. Stat EXP remains capped at
+65535. Giving or taking it immediately recalculates the holder’s stats.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

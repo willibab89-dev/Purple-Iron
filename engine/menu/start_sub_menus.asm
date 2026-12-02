@@ -572,6 +572,7 @@ UsableItems_PartyMenu:
 	db WILD_CHARM
 	db REGEN_STONE
 	db LUCKY_RIBBON
+	db TRAINING_WEIGHT
 	db $ff
 
 ; items which close the item menu when used
