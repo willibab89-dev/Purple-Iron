@@ -129,3 +129,4 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 12000 ; MEDIC_BADGE
 	money 10000 ; REPELLENT_TAG
 	money 10000 ; HUNTER_WHISTLE
+	money 10000 ; GRAVITY_CHARM

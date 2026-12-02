@@ -129,3 +129,4 @@ ItemNames:
 	db "MEDIC BADGE@"
 	db "REPELLENT TAG@"
 	db "HUNTER WHISTL@"
+	db "GRAVITY CHARM@"

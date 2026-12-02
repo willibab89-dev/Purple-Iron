@@ -6,9 +6,10 @@ UseItem_:
 	jp nc, ItemUseTMHM
 	ld hl, ItemUsePtrTable
 	dec a
-	add a
-	ld c, a
 	ld b, 0
+	add a
+	rl b
+	ld c, a
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -146,6 +147,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; MEDIC_BADGE
 	dw ItemUseHeldItem ; REPELLENT_TAG
 	dw ItemUseHeldItem ; HUNTER_WHISTLE
+	dw ItemUseHeldItem ; GRAVITY_CHARM
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

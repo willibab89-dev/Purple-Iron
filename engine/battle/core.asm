@@ -154,7 +154,8 @@ StartBattle:	;joedebug - start of the battle
 	ld hl, .outOfSafariBallsText
 	jp PrintText
 .notOutOfSafariBalls
-	callab PrintSafariZoneBattleText
+	callab HeldItemSafariFleeCheck
+	jr c, .checkAnyPartyAlive
 	;ld a, [wEnemyMonSpeed + 1]
 	ld a, [wEnemyMonLevel]		;joenote - make escaping pokemon based on level instead of speed
 	add a
@@ -8134,7 +8135,7 @@ ThrashPetalDanceEffect:
 	jp PlayBattleAnimation2
 
 SwitchAndTeleportEffect:
-	callab EntryTryPhaze
+	callab HeldItemEntryTryPhaze
 	ret nz
 	ld a, [H_WHOSETURN]
 	and a

@@ -544,6 +544,7 @@ UsableItems_PartyMenu:
 	db MEDIC_BADGE
 	db REPELLENT_TAG
 	db HUNTER_WHISTLE
+	db GRAVITY_CHARM
 	db $ff
 
 ; items which close the item menu when used

@@ -1269,6 +1269,9 @@ HeldItemAnyRepellentTag::
 	jr HeldItemAnyEncounterItem
 HeldItemAnyHunterWhistle::
 	ld c, HUNTER_WHISTLE
+	jr HeldItemAnyEncounterItem
+HeldItemAnyGravityCharm::
+	ld c, GRAVITY_CHARM
 HeldItemAnyEncounterItem:
 	ld a, [wPartyCount]
 	and a
@@ -1294,3 +1297,40 @@ HeldItemAnyEncounterItem:
 	ei
 	scf
 	ret
+
+; Preserve trainer phazing behavior, but block a wild enemy's Teleport when
+; the active player Pokemon holds the charm. Player escape is unaffected.
+HeldItemEntryTryPhaze::
+	callab EntryTryPhaze
+	ret nz
+	ld a, [wIsInBattle]
+	cp 1
+	jr nz, .allow
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .allow
+	ld a, [wEnemyMoveNum]
+	cp TELEPORT
+	jr nz, .allow
+	ld a, [wPlayerMonNumber]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr z, .allow
+	jr c, .allow
+	ld a, b
+	ld c, GRAVITY_CHARM
+	call HeldItemCompare
+	jr nc, .allow
+	callab PrintButItFailedText_
+	ld a, 1
+	and a
+	ret
+.allow
+	xor a
+	ret
+
+; Safari has no active battler, so any party holder prevents fleeing.
+HeldItemSafariFleeCheck::
+	callab PrintSafariZoneBattleText
+	jp HeldItemAnyGravityCharm
