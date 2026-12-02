@@ -1261,3 +1261,31 @@ HeldItemMedicBadge::
 	dec b
 	jr nz, .loop
 	ret
+
+; Carry if any party member holds a Repellent Tag; multiple tags do not stack.
+; This is called from overworld code with SRAM closed.
+HeldItemAnyRepellentTag::
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	di
+	call ExtraOpen
+	ld hl, sExtraParty + MON_EXTRA_HELD_ITEM
+	ld de, MON_EXTRA_RECORD_SIZE
+.loop
+	ld a, [hl]
+	cp REPELLENT_TAG
+	jr z, .found
+	add hl, de
+	dec b
+	jr nz, .loop
+	call ExtraClose
+	ei
+	and a
+	ret
+.found
+	call ExtraClose
+	ei
+	scf
+	ret

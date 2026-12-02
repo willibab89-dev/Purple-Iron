@@ -40,12 +40,22 @@ TryDoWildEncounter:
 ; ...as long as it's not Viridian Forest or Safari Zone.
 	ld a, [wCurMap]
 	cp REDS_HOUSE_1F ; is this an indoor map?
-	jr c, .CantEncounter2
+	jp c, .CantEncounter2
 	ld a, [wCurMapTileset]
 	cp FOREST ; Viridian Forest/Safari Zone
-	jr z, .CantEncounter2
+	jp z, .CantEncounter2
 	ld a, [wGrassRate]
 .CanEncounter
+; A held tag halves the ordinary encounter threshold, before Repel filtering.
+	push af
+	callab HeldItemAnyRepellentTag
+	jr nc, .noRepellentTag
+	pop af
+	srl a
+	jr .encounterThresholdReady
+.noRepellentTag
+	pop af
+.encounterThresholdReady
 ; compare encounter chance with a random number to determine if there will be an encounter
 	ld b, a
 	ld a, [hRandomAdd]

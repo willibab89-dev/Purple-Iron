@@ -127,3 +127,4 @@ ItemNames:
 	db "EVIOLITE@"
 	db "DREAM DUST@"
 	db "MEDIC BADGE@"
+	db "REPELLENT TAG@"
