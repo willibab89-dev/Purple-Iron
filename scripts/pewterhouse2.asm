@@ -48,9 +48,49 @@ PewterHouse2AfterText:
 	done
 
 PewterHouse2Text1:
-	TX_FAR _PewterHouse2Text1
+	TX_ASM
+	ld hl, PewterHouse2Text1Question
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	ld hl, PewterHouse2Text1Answer
+	jr z, .show
+	ld hl, PewterHouse2Text1Decline
+.show
+	call PrintText
+	jp TextScriptEnd
+
+PewterHouse2Text1Question:
+	TX_FAR _PewterHouse2Text1Question
+	db "@"
+PewterHouse2Text1Answer:
+	TX_FAR _PewterHouse2Text1Answer
+	db "@"
+PewterHouse2Text1Decline:
+	TX_FAR _PewterHouse2Text1Decline
 	db "@"
 
 PewterHouse2Text2:
-	TX_FAR _PewterHouse2Text2
+	TX_ASM
+	ld hl, PewterHouse2Text2Question
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	ld hl, PewterHouse2Text2Answer
+	jr z, .show
+	ld hl, PewterHouse2Text2Decline
+.show
+	call PrintText
+	jp TextScriptEnd
+
+PewterHouse2Text2Question:
+	TX_FAR _PewterHouse2Text2Question
+	db "@"
+PewterHouse2Text2Answer:
+	TX_FAR _PewterHouse2Text2Answer
+	db "@"
+PewterHouse2Text2Decline:
+	TX_FAR _PewterHouse2Text2Decline
 	db "@"

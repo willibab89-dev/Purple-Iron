@@ -17,3 +17,42 @@ _PewterHouse2Text2::
 	para "But, it's not a"
 	line "sure thing!"
 	done
+
+_PewterHouse2Text1Question::
+	text "My #MON and I"
+	line "have different"
+	cont "NATURES. Want to"
+	cont "know what it does?"
+	done
+_PewterHouse2Text1Answer::
+	text "A NATURE can raise"
+	line "one attribute and"
+	cont "lower another."
+
+	para "Some are neutral."
+	line "Check yours from"
+	cont "the party menu."
+	done
+_PewterHouse2Text1Decline::
+	text "That's fine. My"
+	line "#MON is the shy"
+	cont "one anyway."
+	done
+_PewterHouse2Text2Question::
+	text "Status problems"
+	line "work differently"
+	cont "around here. Want"
+	cont "a quick reminder?"
+	done
+_PewterHouse2Text2Answer::
+	text "POISON lowers"
+	line "SPECIAL. PARALYSIS"
+	cont "halves SPEED and"
+	cont "sometimes stops"
+	cont "a move."
+	done
+_PewterHouse2Text2Decline::
+	text "All right! I hope"
+	line "your team stays"
+	cont "healthy."
+	done

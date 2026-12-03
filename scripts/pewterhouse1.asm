@@ -19,5 +19,25 @@ PewterHouse1Text2:
 	db "@"
 
 PewterHouse1Text3:
-	TX_FAR _PewterHouse1Text3
+	TX_ASM
+	ld hl, PewterHouse1Text3Question
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	ld hl, PewterHouse1Text3Answer
+	jr z, .show
+	ld hl, PewterHouse1Text3Decline
+.show
+	call PrintText
+	jp TextScriptEnd
+
+PewterHouse1Text3Question:
+	TX_FAR _PewterHouse1Text3Question
+	db "@"
+PewterHouse1Text3Answer:
+	TX_FAR _PewterHouse1Text3Answer
+	db "@"
+PewterHouse1Text3Decline:
+	TX_FAR _PewterHouse1Text3Decline
 	db "@"

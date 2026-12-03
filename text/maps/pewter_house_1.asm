@@ -22,3 +22,26 @@ _PewterHouse1Text3::
 	para "If only we had"
 	line "some BADGEs..."
 	done
+
+_PewterHouse1Text3Question::
+	text "My NIDORAN has a"
+	line "favorite item."
+
+	para "Want to know how"
+	line "held items work?"
+	done
+_PewterHouse1Text3Answer::
+	text "Use a held item"
+	line "from your BAG to"
+	cont "give it to a"
+	cont "party #MON."
+
+	para "At a PC, choose"
+	line "TAKE ITEM to get"
+	cont "it back."
+	done
+_PewterHouse1Text3Decline::
+	text "NIDORAN won't"
+	line "tell me what it"
+	cont "likes about it."
+	done
