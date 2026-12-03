@@ -53,6 +53,21 @@ SchoolText2:
 	ld hl, SchoolText2Decline
 .show
 	call PrintText
+	CheckEvent EVENT_91D
+	jr nz, .done
+	ld hl, SchoolTeacherOffer
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .declineBattle
+	ld hl, SchoolTeacherHeader
+	call TalkToTrainer
+	jr .done
+.declineBattle
+	ld hl, SchoolTeacherDeclined
+	call PrintText
+.done
 	jp TextScriptEnd
 
 SchoolText2Question:
@@ -89,4 +104,30 @@ SchoolTrainerEndText:
 	db "@"
 SchoolTrainerAfterText:
 	TX_FAR _SchoolText3
+	db "@"
+
+; Separate defeat flag from the schoolboy and all other trainers.
+SchoolTeacherHeader:
+	dbEventFlagBit EVENT_91D
+	db 0
+	dwEventFlagAddress EVENT_91D
+	dw SchoolTeacherBefore
+	dw SchoolTeacherAfter
+	dw SchoolTeacherEnd
+	dw SchoolTeacherEnd
+	db $ff
+SchoolTeacherOffer:
+	TX_FAR _SchoolTeacherOffer
+	db "@"
+SchoolTeacherDeclined:
+	TX_FAR _SchoolTeacherDeclined
+	db "@"
+SchoolTeacherBefore:
+	TX_FAR _SchoolTeacherBefore
+	db "@"
+SchoolTeacherEnd:
+	TX_FAR _SchoolTeacherEnd
+	db "@"
+SchoolTeacherAfter:
+	TX_FAR _SchoolTeacherAfter
 	db "@"

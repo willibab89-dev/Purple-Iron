@@ -72,3 +72,29 @@ _SchoolText2Decline::
 	line "PC will be there"
 	cont "when you need it."
 	done
+
+_SchoolTeacherOffer::
+	text "Ready to put that"
+	line "into practice?"
+
+	para "My GRASS and WATER"
+	line "#MON make a good"
+	cont "type lesson!"
+	done
+_SchoolTeacherDeclined::
+	text "No rush. Come back"
+	line "when you're ready."
+	done
+_SchoolTeacherBefore::
+	text "Let's see how you"
+	line "handle two types!"
+	done
+_SchoolTeacherEnd::
+	text "Well done! A fine"
+	line "piece of work."
+	done
+_SchoolTeacherAfter::
+	text "Remember: a move's"
+	line "type can matter as"
+	cont "much as its power."
+	done

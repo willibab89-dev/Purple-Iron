@@ -59,6 +59,21 @@ PewterHouse2Text1:
 	ld hl, PewterHouse2Text1Decline
 .show
 	call PrintText
+	CheckEvent EVENT_927
+	jr nz, .done
+	ld hl, PewterTeacherOffer
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .declineBattle
+	ld hl, PewterTeacherHeader
+	call TalkToTrainer
+	jr .done
+.declineBattle
+	ld hl, PewterTeacherDeclined
+	call PrintText
+.done
 	jp TextScriptEnd
 
 PewterHouse2Text1Question:
@@ -93,4 +108,29 @@ PewterHouse2Text2Answer:
 	db "@"
 PewterHouse2Text2Decline:
 	TX_FAR _PewterHouse2Text2Decline
+	db "@"
+
+PewterTeacherHeader:
+	dbEventFlagBit EVENT_927
+	db 0
+	dwEventFlagAddress EVENT_927
+	dw PewterTeacherBefore
+	dw PewterTeacherAfter
+	dw PewterTeacherEnd
+	dw PewterTeacherEnd
+	db $ff
+PewterTeacherOffer:
+	TX_FAR _PewterTeacherOffer
+	db "@"
+PewterTeacherDeclined:
+	TX_FAR _PewterTeacherDeclined
+	db "@"
+PewterTeacherBefore:
+	TX_FAR _PewterTeacherBefore
+	db "@"
+PewterTeacherEnd:
+	TX_FAR _PewterTeacherEnd
+	db "@"
+PewterTeacherAfter:
+	TX_FAR _PewterTeacherAfter
 	db "@"

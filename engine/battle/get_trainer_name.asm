@@ -2,7 +2,7 @@ GetTrainerName_:
 	ld hl, wGrassRate
 	ld a, [wLinkState]
 	and a
-	jr nz, .foundName
+	jp nz, .foundName
 	ld a, [wCurMap]
 	cp VERMILION_HOUSE_2
 	jr nz, .checkSchool
@@ -17,14 +17,33 @@ GetTrainerName_:
 .checkSchool
 	ld a, [wCurMap]
 	cp VIRIDIAN_SCHOOL
-	jr nz, .ordinaryName
+	jr nz, .checkPewterTeacher
 	ld a, [wTrainerClass]
+	cp JR_TRAINER_F
+	jr nz, .schoolboy
+	ld a, [wTrainerNo]
+	cp 24
+	jr nz, .ordinaryName
+	ld hl, SchoolTeacherName
+	jr .foundName
+.schoolboy
 	cp BUG_CATCHER
 	jr nz, .ordinaryName
 	ld a, [wTrainerNo]
 	cp 1
 	jr nz, .ordinaryName
 	ld hl, SchoolTrainerName
+	jr .foundName
+.checkPewterTeacher
+	cp PEWTER_HOUSE_2
+	jr nz, .ordinaryName
+	ld a, [wTrainerClass]
+	cp SCIENTIST
+	jr nz, .ordinaryName
+	ld a, [wTrainerNo]
+	cp 14
+	jr nz, .ordinaryName
+	ld hl, SchoolTeacherName
 	jr .foundName
 .ordinaryName
 	ld hl, wRivalName
@@ -52,4 +71,8 @@ SchoolTrainerName:
 	ds 3
 IndoorSoldierName:
 	db "SOLDIER@"
+	ds 5
+
+SchoolTeacherName:
+	db "TEACHER@"
 	ds 5

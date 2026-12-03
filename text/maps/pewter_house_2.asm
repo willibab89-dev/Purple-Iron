@@ -56,3 +56,25 @@ _PewterHouse2Text2Decline::
 	line "your team stays"
 	cont "healthy."
 	done
+
+_PewterTeacherOffer::
+	text "I used to teach"
+	line "trainers. Up for"
+	cont "a practice battle?"
+	done
+_PewterTeacherDeclined::
+	text "All right. Lessons"
+	line "can wait!"
+	done
+_PewterTeacherBefore::
+	text "Watch the skies"
+	line "and the ground!"
+	done
+_PewterTeacherEnd::
+	text "You've learned a"
+	line "thing or two!"
+	done
+_PewterTeacherAfter::
+	text "Even a good plan"
+	line "needs a backup."
+	done

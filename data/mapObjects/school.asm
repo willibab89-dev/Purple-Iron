@@ -9,7 +9,7 @@ SchoolObject:
 
 	db 3 ; objects
 	object SPRITE_BRUNETTE_GIRL, 3, 5, STAY, UP, 1 ; person
-	object SPRITE_LASS, 4, 1, STAY, DOWN, 2 ; person
+	object SPRITE_LASS, 4, 1, STAY, DOWN, 2, OPP_JR_TRAINER_F, 24 ; teacher
 	object SPRITE_YOUNG_BOY, 5, 4, STAY, LEFT, 3, OPP_BUG_CATCHER, 1 ; optional school battle
 
 	; warp-to

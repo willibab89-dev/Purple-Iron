@@ -17,7 +17,7 @@ def object_file(name):
     return ROOT/'data/mapObjects'/f'{special.get(name, name.replace("_", "").lower())}.asm'
 
 def validate_data():
-    assert len(ROWS)==43 and len({(m,c,n) for m,c,n,p in ROWS})==43
+    assert len(ROWS)==45 and len({(m,c,n) for m,c,n,p in ROWS})==45
     assert {p for m,c,n,p in ROWS} == {p.stem for p in (ROOT/'pic/new_trainers').glob('*.png')}
     for m,c,n,p in ROWS:
         assert m in MAPS and c in TRAINERS, (m,c,n,p)
@@ -95,6 +95,22 @@ def validate(version):
         put('wd730',0)
         call('SchoolScript')
         assert g.memory[flagaddr]&8 and g.memory[addr('wSchoolCurScript')]==0,(version,'school completion')
+        # The teacher uses a separate early-game team and the teacher title.
+        put('wCurMap',MAPS['VIRIDIAN_SCHOOL']);put('wTrainerClass',TRAINERS['JR_TRAINER_F']);put('wTrainerNo',24)
+        call('GetTrainerName_')
+        encoded=bytes(0x80+ord(c)-ord('A') for c in 'TEACHER')+b'\x50'
+        assert bytes(g.memory[addr('wTrainerName'):addr('wTrainerName')+len(encoded)])==encoded
+        put('wPartyCount',0);put('wIsInBattle',2);call('ReadTrainer')
+        assert g.memory[addr('wEnemyPartyCount')]==2
+        assert [g.memory[addr('wEnemyMon1')],g.memory[addr('wEnemyMon2')]]==[species['ODDISH'],species['POLIWAG']]
+        assert [g.memory[addr('wEnemyMon1Level')],g.memory[addr('wEnemyMon2Level')]]==[7,7]
+        put('wCurMap',MAPS['PEWTER_HOUSE_2']);put('wTrainerClass',TRAINERS['SCIENTIST']);put('wTrainerNo',14)
+        call('GetTrainerName_')
+        assert bytes(g.memory[addr('wTrainerName'):addr('wTrainerName')+len(encoded)])==encoded
+        put('wPartyCount',0);put('wIsInBattle',2);call('ReadTrainer')
+        assert g.memory[addr('wEnemyPartyCount')]==2
+        assert [g.memory[addr('wEnemyMon1')],g.memory[addr('wEnemyMon2')]]==[species['PIDGEY'],species['GEODUDE']]
+        assert [g.memory[addr('wEnemyMon1Level')],g.memory[addr('wEnemyMon2Level')]]==[9,9]
         # Decompress real portraits through the game's own loader. Stub only
         # the VBlank transfer; the resulting SRAM sprite buffer is inspected.
         g.hook_deregister(unpack_bank,unpack_addr)
