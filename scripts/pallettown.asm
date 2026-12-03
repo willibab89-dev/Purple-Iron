@@ -19,7 +19,11 @@ PalletTownScriptPointers:
 
 PalletTownScript0:
 	CheckEvent EVENT_GOT_STARTER
-	ret nz
+	jr z, .beforeStarter
+	ld a, 5
+	ld [wPalletTownCurScript], a
+	jp PalletTownScript5
+.beforeStarter
 	ld a, [wYCoord]
 	cp 1
 	ret nz

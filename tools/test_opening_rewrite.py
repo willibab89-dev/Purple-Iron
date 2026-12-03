@@ -47,6 +47,12 @@ def validate(version, cgb):
             call('OaksLabScript0')
             assert get('wOaksLabCurScript') == 5
             assert event('EVENT_FOLLOWED_OAK_INTO_LAB') and event('EVENT_FOLLOWED_OAK_INTO_LAB_2')
+            # Walking north into the lab must not trigger the exit warning.
+            put('wYCoord', 6); put('wOaksLabCurScript', 6)
+            game.memory[addr('wSpriteStateData1') + 9] = 4  # facing up
+            call('OaksLabScript6'); assert get('wOaksLabCurScript') == 6
+            game.memory[addr('wSpriteStateData1') + 9] = 0  # facing down
+            call('OaksLabScript6'); assert get('wOaksLabCurScript') == 7
             put('wd730', 0); put('wRivalStarterBallSpriteIndex', 2); put('wRivalStarterTemp', 177)
             call('OaksLabScript9')
             assert event('EVENT_GOT_STARTER') and event('EVENT_GOT_POKEDEX') and event('EVENT_OAK_GOT_PARCEL')
@@ -57,7 +63,11 @@ def validate(version, cgb):
             put('wd730', 0); call('OaksLabScript11')
             assert get('wOaksLabCurScript') == 12 and get('wCurOpponent') != 0
             put('wPalletTownCurScript', 0); put('wYCoord', 1); call('PalletTownScript0')
-            assert get('wPalletTownCurScript') == 0
+            assert get('wPalletTownCurScript') == 5
+            for name in ('EVENT_GOT_TOWN_MAP', 'EVENT_ENTERED_BLUES_HOUSE', 'EVENT_GOT_POKEBALLS_FROM_OAK'):
+                i = events[name]; game.memory[addr('wEventFlags') + i // 8] |= 1 << (i % 8)
+            call('PalletTownScript5'); assert event('EVENT_DAISY_WALKING')
+            call('PalletTownScript5'); assert event('EVENT_PALLET_AFTER_GETTING_POKEBALLS_2')
             call('ViridianMartScript')
             pointer = game.memory[addr('wMapTextPtr')] | game.memory[addr('wMapTextPtr')+1] << 8
             assert pointer == addr('ViridianMartTextPointers') + 10

@@ -154,6 +154,10 @@ OaksLabScript6:
 	ld a, [wYCoord]
 	cp $6
 	ret nz
+	; Only stop the player when facing the exit, not while entering.
+	ld a, [wSpriteStateData1 + 9]
+	cp SPRITE_FACING_DOWN
+	ret nz
 	ld a, $5
 	ld [H_SPRITEINDEX], a
 	xor a ; SPRITE_FACING_DOWN
