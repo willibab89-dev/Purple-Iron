@@ -2837,7 +2837,11 @@ wRoute22GateCurScript:: ; d60e
 	ds 1
 wCeruleanCityCurScript:: ; d60f
 	ds 1
-	ds 7
+wCeruleanLessonCurScript:: ds 1
+wVermilionLessonCurScript:: ds 1
+wLavenderLessonCurScript:: ds 1
+wFuchsiaLessonCurScript:: ds 1
+	ds 3
 wSSAnne5CurScript:: ; d617
 	ds 1
 wViridianForestCurScript:: ; d618

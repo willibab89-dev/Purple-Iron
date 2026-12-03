@@ -9,7 +9,7 @@ LavenderHouse2Object:
 
 	db 2 ; objects
 	object SPRITE_SLOWBRO, 3, 5, STAY, UP, 1 ; person
-	object SPRITE_BRUNETTE_GIRL, 2, 4, STAY, RIGHT, 2 ; person
+	object SPRITE_BRUNETTE_GIRL, 2, 4, STAY, RIGHT, 2, OPP_JR_TRAINER_F, 26
 
 	; warp-to
 	warp_to 2, 7, LAVENDER_HOUSE_2_WIDTH

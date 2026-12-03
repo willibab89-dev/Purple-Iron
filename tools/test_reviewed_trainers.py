@@ -95,6 +95,13 @@ def validate(version):
         # The reviewed historical roster remains unchanged; these two new
         # optional teachers are covered separately by their battle tests.
         baseline=source.replace('; Viridian school teacher: an optional lesson in type matchups.\n\tdb 7,ODDISH,POLIWAG,0\n','').replace('; Retired teacher in Pewter City.\n\tdb 9,PIDGEY,GEODUDE,0\n','')
+        for label, roster in (('Cerulean status lesson.', '18,BUTTERFREE,PARAS'),
+                              ('Lavender ghost lesson.', '26,GASTLY,HAUNTER'),
+                              ('Vermilion speed lesson.', '23,DODUO,PIKACHU'),
+                              ('Fuchsia recovery lesson.', '36,TANGELA,PARASECT')):
+            entry=' ; '+label+'\n\tdb '+roster+',0\n'
+            assert entry in baseline, label
+            baseline=baseline.replace(entry,'')
         assert baseline != source
         assert hashlib.sha256(baseline.encode()).hexdigest()==plan['trainer_parties_sha256']
         rom=(ROOT/(version+'.gbc')).read_bytes()
@@ -126,10 +133,12 @@ def validate(version):
         assert set(revised).isdisjoint(protected)
         assert (set(revised)|set(protected)).isdisjoint(rematches)
         assert (set(revised)|set(protected)|set(rematches)).isdisjoint(league_rematches)
-        teacher_teams={('JR_TRAINER_F',24),('SCIENTIST',14)}
+        teacher_teams={('JR_TRAINER_F',24),('JR_TRAINER_F',25),('JR_TRAINER_F',26),('SCIENTIST',14),('SCIENTIST',15),('SCIENTIST',16)}
         assert set(revised)|set(protected)|set(rematches)|set(league_rematches)|teacher_teams==set(records)
         assert records['JR_TRAINER_F',24]==[(indexes['ODDISH'],7),(indexes['POLIWAG'],7)]
         assert records['SCIENTIST',14]==[(indexes['PIDGEY'],9),(indexes['GEODUDE'],9)]
+        for key,party in ((('JR_TRAINER_F',25),[('BUTTERFREE',18),('PARAS',18)]), (('JR_TRAINER_F',26),[('GASTLY',26),('HAUNTER',26)]), (('SCIENTIST',15),[('DODUO',23),('PIKACHU',23)]), (('SCIENTIST',16),[('TANGELA',36),('PARASECT',36)])):
+            assert records[key]==[(indexes[mon],level) for mon,level in party]
         assert sum(d['before']!=d['after'] for d in revised.values())==281
         assert sum(len(d['after'])>len(d['before']) for d in revised.values())==183
         assert sum(len(d['after'])<=2 for d in revised.values())==17
@@ -226,7 +235,7 @@ def validate(version):
                     assert get('wEnemyMonSpecies')[0]==index and get('wEnemyMonLevel')[0]==level,key
                     assert list(get('wEnemyMonMoves',4))==moves,('send-out moves',key)
                     assert list(get('wEnemyMonPP',4))==[move_data[(m-1)*6+5] if m else 0 for m in moves],('send-out PP',key)
-        assert len(records)==plan['expected_teams']+2 and entries==plan['expected_roster_entries']+4
+        assert len(records)==plan['expected_teams']+6 and entries==plan['expected_roster_entries']+12
         assert seen==set(expected) and special==1
         for title in ('ReviewedNidoranMUnique','ReviewedOmanyteUnique','ReviewedOnixBrock','ReviewedRaichuUnique','ReviewedSquirtleUnique','ReviewedTangelaErika','ReviewedTentacoolBig','ReviewedVenusaurErika'):
             bank,a=syms[title+'EvosMoves'];assert game.memory[bank,a]==0

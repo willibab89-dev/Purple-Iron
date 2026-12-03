@@ -53,6 +53,14 @@ NewTrainerPortraitAssignments::
  dw NewTrainer_schoolboy
  db VIRIDIAN_SCHOOL, JR_TRAINER_F, 24
  dw NewTrainer_teacherfemale
+ db CERULEAN_HOUSE_1, JR_TRAINER_F, 25
+ dw NewTrainer_teacherfemale
+ db VERMILION_HOUSE_1, SCIENTIST, 15
+ dw NewTrainer_teachermale
+ db LAVENDER_HOUSE_2, JR_TRAINER_F, 26
+ dw NewTrainer_teacherfemale
+ db FUCHSIA_HOUSE_1, SCIENTIST, 16
+ dw NewTrainer_teachermale
  db ROUTE_3, YOUNGSTER, 1
  dw NewTrainer_schoolboy
  db ROUTE_3, YOUNGSTER, 2

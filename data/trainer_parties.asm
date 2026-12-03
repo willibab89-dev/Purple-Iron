@@ -198,6 +198,10 @@ JrTrainerFData:
 	db 29,WEEPINBELL,GLOOM,TANGELA,0
 ; Viridian school teacher: an optional lesson in type matchups.
 	db 7,ODDISH,POLIWAG,0
+ ; Cerulean status lesson.
+	db 18,BUTTERFREE,PARAS,0
+ ; Lavender ghost lesson.
+	db 26,GASTLY,HAUNTER,0
 ; Unused
 	;db 22,BULBASAUR,0
 
@@ -505,6 +509,10 @@ ScientistData:
 	db 33,KOFFING,ELECTRODE,PORYGON,0
 ; Retired teacher in Pewter City.
 	db 9,PIDGEY,GEODUDE,0
+ ; Vermilion speed lesson.
+	db 23,DODUO,PIKACHU,0
+ ; Fuchsia recovery lesson.
+	db 36,TANGELA,PARASECT,0
 GiovanniData:
 ; Rocket Hideout B4F
 	db $FF,25,ONIX,24,RHYHORN,29,KANGASKHAN,0

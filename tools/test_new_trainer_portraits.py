@@ -17,7 +17,7 @@ def object_file(name):
     return ROOT/'data/mapObjects'/f'{special.get(name, name.replace("_", "").lower())}.asm'
 
 def validate_data():
-    assert len(ROWS)==45 and len({(m,c,n) for m,c,n,p in ROWS})==45
+    assert len(ROWS)==49 and len({(m,c,n) for m,c,n,p in ROWS})==49
     assert {p for m,c,n,p in ROWS} == {p.stem for p in (ROOT/'pic/new_trainers').glob('*.png')}
     for m,c,n,p in ROWS:
         assert m in MAPS and c in TRAINERS, (m,c,n,p)

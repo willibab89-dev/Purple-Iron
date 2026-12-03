@@ -13,7 +13,7 @@ GetTrainerName_:
 	cp 1
 	jr nz, .ordinaryName
 	ld hl, IndoorSoldierName
-	jr .foundName
+	jp .foundName
 .checkSchool
 	ld a, [wCurMap]
 	cp VIRIDIAN_SCHOOL
@@ -25,7 +25,7 @@ GetTrainerName_:
 	cp 24
 	jr nz, .ordinaryName
 	ld hl, SchoolTeacherName
-	jr .foundName
+	jp .foundName
 .schoolboy
 	cp BUG_CATCHER
 	jr nz, .ordinaryName
@@ -33,18 +33,45 @@ GetTrainerName_:
 	cp 1
 	jr nz, .ordinaryName
 	ld hl, SchoolTrainerName
-	jr .foundName
+	jp .foundName
 .checkPewterTeacher
 	cp PEWTER_HOUSE_2
+	jr z, .teacherScientist14
+	cp CERULEAN_HOUSE_1
+	jr z, .teacherFemale25
+	cp VERMILION_HOUSE_1
+	jr z, .teacherScientist15
+	cp LAVENDER_HOUSE_2
+	jr z, .teacherFemale26
+	cp FUCHSIA_HOUSE_1
 	jr nz, .ordinaryName
+	ld b, 16
+	jr .teacherScientist
+.teacherScientist14
+	ld b, 14
+	jr .teacherScientist
+.teacherScientist15
+	ld b, 15
+.teacherScientist
 	ld a, [wTrainerClass]
 	cp SCIENTIST
 	jr nz, .ordinaryName
+	jr .teacherNumber
+.teacherFemale25
+	ld b, 25
+	jr .teacherFemale
+.teacherFemale26
+	ld b, 26
+.teacherFemale
+	ld a, [wTrainerClass]
+	cp JR_TRAINER_F
+	jr nz, .ordinaryName
+.teacherNumber
 	ld a, [wTrainerNo]
-	cp 14
+	cp b
 	jr nz, .ordinaryName
 	ld hl, SchoolTeacherName
-	jr .foundName
+	jp .foundName
 .ordinaryName
 	ld hl, wRivalName
 	ld a, [wTrainerClass]
