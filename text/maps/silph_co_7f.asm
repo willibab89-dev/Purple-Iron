@@ -151,21 +151,17 @@ _SilphCo7Text_51ebe::
 
 _SilphCo7Text_51ec3::
 	text "<RIVAL>: Hahaha!"
-	line "I thought you'd"
-	cont "turn up if I"
-	cont "waited here!"
+	line "I knew you'd show"
+	cont "up, <PLAYER>!"
 
-	para "I guess TEAM"
-	line "ROCKET slowed you"
-	cont "down! Not that I"
-	cont "care!"
+	para "ROCKET slowed you"
+	line "down? I had time"
+	cont "to try another"
+	cont "lineup!"
 
-	para "I saw you in"
-	line "SAFFRON, so I"
-	cont "decided to see if"
-	cont "you got better!"
+	para "Let's see if you"
+	line "can figure it out!"
 	done
-
 _SilphCo7Text_51ec8::
 	text "Oh ho!"
 	line "So, you are ready"

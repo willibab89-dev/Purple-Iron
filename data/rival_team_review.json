@@ -1,0 +1,809 @@
+{
+  "description": "Rival journey teams; opening and champion teams retained.",
+  "records": [
+    {
+      "trainer": "SONY1",
+      "number": 4,
+      "before_line": "\tdb $FF,9,PIDGEY,8,SQUIRTLE,0",
+      "after_line": "\tdb $FF,9,SPEAROW,8,SQUIRTLE,0",
+      "before": [
+        [
+          "PIDGEY",
+          9
+        ],
+        [
+          "SQUIRTLE",
+          8
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          9
+        ],
+        [
+          "SQUIRTLE",
+          8
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY1",
+      "number": 5,
+      "before_line": "\tdb $FF,9,PIDGEY,8,BULBASAUR,0",
+      "after_line": "\tdb $FF,9,SPEAROW,8,BULBASAUR,0",
+      "before": [
+        [
+          "PIDGEY",
+          9
+        ],
+        [
+          "BULBASAUR",
+          8
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          9
+        ],
+        [
+          "BULBASAUR",
+          8
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY1",
+      "number": 6,
+      "before_line": "\tdb $FF,9,PIDGEY,8,CHARMANDER,0",
+      "after_line": "\tdb $FF,9,SPEAROW,8,CHARMANDER,0",
+      "before": [
+        [
+          "PIDGEY",
+          9
+        ],
+        [
+          "CHARMANDER",
+          8
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          9
+        ],
+        [
+          "CHARMANDER",
+          8
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY1",
+      "number": 7,
+      "before_line": "\tdb $FF,18,PIDGEOTTO,15,ABRA,15,RATTATA,17,SQUIRTLE,0",
+      "after_line": "\tdb $FF,18,SPEAROW,15,NIDORAN_M,15,MAREEP,17,SQUIRTLE,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          18
+        ],
+        [
+          "ABRA",
+          15
+        ],
+        [
+          "RATTATA",
+          15
+        ],
+        [
+          "SQUIRTLE",
+          17
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          18
+        ],
+        [
+          "NIDORAN_M",
+          15
+        ],
+        [
+          "MAREEP",
+          15
+        ],
+        [
+          "SQUIRTLE",
+          17
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY1",
+      "number": 8,
+      "before_line": "\tdb $FF,18,PIDGEOTTO,15,ABRA,15,RATTATA,17,BULBASAUR,0",
+      "after_line": "\tdb $FF,18,SPEAROW,15,NIDORAN_M,15,MAREEP,17,BULBASAUR,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          18
+        ],
+        [
+          "ABRA",
+          15
+        ],
+        [
+          "RATTATA",
+          15
+        ],
+        [
+          "BULBASAUR",
+          17
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          18
+        ],
+        [
+          "NIDORAN_M",
+          15
+        ],
+        [
+          "MAREEP",
+          15
+        ],
+        [
+          "BULBASAUR",
+          17
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY1",
+      "number": 9,
+      "before_line": "\tdb $FF,18,PIDGEOTTO,15,ABRA,15,RATTATA,17,CHARMANDER,0",
+      "after_line": "\tdb $FF,18,SPEAROW,15,NIDORAN_M,15,MAREEP,17,CHARMANDER,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          18
+        ],
+        [
+          "ABRA",
+          15
+        ],
+        [
+          "RATTATA",
+          15
+        ],
+        [
+          "CHARMANDER",
+          17
+        ]
+      ],
+      "after": [
+        [
+          "SPEAROW",
+          18
+        ],
+        [
+          "NIDORAN_M",
+          15
+        ],
+        [
+          "MAREEP",
+          15
+        ],
+        [
+          "CHARMANDER",
+          17
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 1,
+      "before_line": "\tdb $FF,19,PIDGEOTTO,16,RATICATE,18,KADABRA,20,WARTORTLE,0",
+      "after_line": "\tdb $FF,19,DODUO,16,SANDSHREW,18,MAGNEMITE,20,WARTORTLE,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          19
+        ],
+        [
+          "RATICATE",
+          16
+        ],
+        [
+          "KADABRA",
+          18
+        ],
+        [
+          "WARTORTLE",
+          20
+        ]
+      ],
+      "after": [
+        [
+          "DODUO",
+          19
+        ],
+        [
+          "SANDSHREW",
+          16
+        ],
+        [
+          "MAGNEMITE",
+          18
+        ],
+        [
+          "WARTORTLE",
+          20
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 2,
+      "before_line": "\tdb $FF,19,PIDGEOTTO,16,RATICATE,18,KADABRA,20,IVYSAUR,0",
+      "after_line": "\tdb $FF,19,DODUO,16,SANDSHREW,18,MAGNEMITE,20,IVYSAUR,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          19
+        ],
+        [
+          "RATICATE",
+          16
+        ],
+        [
+          "KADABRA",
+          18
+        ],
+        [
+          "IVYSAUR",
+          20
+        ]
+      ],
+      "after": [
+        [
+          "DODUO",
+          19
+        ],
+        [
+          "SANDSHREW",
+          16
+        ],
+        [
+          "MAGNEMITE",
+          18
+        ],
+        [
+          "IVYSAUR",
+          20
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 3,
+      "before_line": "\tdb $FF,19,PIDGEOTTO,16,RATICATE,18,KADABRA,20,CHARMELEON,0",
+      "after_line": "\tdb $FF,19,DODUO,16,SANDSHREW,18,MAGNEMITE,20,CHARMELEON,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          19
+        ],
+        [
+          "RATICATE",
+          16
+        ],
+        [
+          "KADABRA",
+          18
+        ],
+        [
+          "CHARMELEON",
+          20
+        ]
+      ],
+      "after": [
+        [
+          "DODUO",
+          19
+        ],
+        [
+          "SANDSHREW",
+          16
+        ],
+        [
+          "MAGNEMITE",
+          18
+        ],
+        [
+          "CHARMELEON",
+          20
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 4,
+      "before_line": "\tdb $FF,25,PIDGEOTTO,23,GROWLITHE,22,EXEGGCUTE,20,KADABRA,25,WARTORTLE,0",
+      "after_line": "\tdb $FF,25,HAUNTER,23,CUBONE,22,VENONAT,20,KADABRA,25,WARTORTLE,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          25
+        ],
+        [
+          "GROWLITHE",
+          23
+        ],
+        [
+          "EXEGGCUTE",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "WARTORTLE",
+          25
+        ]
+      ],
+      "after": [
+        [
+          "HAUNTER",
+          25
+        ],
+        [
+          "CUBONE",
+          23
+        ],
+        [
+          "VENONAT",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "WARTORTLE",
+          25
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 5,
+      "before_line": "\tdb $FF,25,PIDGEOTTO,23,GYARADOS,22,GROWLITHE,20,KADABRA,25,IVYSAUR,0",
+      "after_line": "\tdb $FF,25,HAUNTER,23,CUBONE,22,VENONAT,20,KADABRA,25,IVYSAUR,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          25
+        ],
+        [
+          "GYARADOS",
+          23
+        ],
+        [
+          "GROWLITHE",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "IVYSAUR",
+          25
+        ]
+      ],
+      "after": [
+        [
+          "HAUNTER",
+          25
+        ],
+        [
+          "CUBONE",
+          23
+        ],
+        [
+          "VENONAT",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "IVYSAUR",
+          25
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 6,
+      "before_line": "\tdb $FF,25,PIDGEOTTO,23,EXEGGCUTE,22,GYARADOS,20,KADABRA,25,CHARMELEON,0",
+      "after_line": "\tdb $FF,25,HAUNTER,23,CUBONE,22,VENONAT,20,KADABRA,25,CHARMELEON,0",
+      "before": [
+        [
+          "PIDGEOTTO",
+          25
+        ],
+        [
+          "EXEGGCUTE",
+          23
+        ],
+        [
+          "GYARADOS",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "CHARMELEON",
+          25
+        ]
+      ],
+      "after": [
+        [
+          "HAUNTER",
+          25
+        ],
+        [
+          "CUBONE",
+          23
+        ],
+        [
+          "VENONAT",
+          22
+        ],
+        [
+          "KADABRA",
+          20
+        ],
+        [
+          "CHARMELEON",
+          25
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 7,
+      "before_line": "\tdb $FF,37,PIDGEOT,38,GROWLITHE,35,EXEGGCUTE,35,ALAKAZAM,40,UNIQUE_BLASTOISE_UNIQUE,0",
+      "after_line": "\tdb $FF,37,CROBAT,38,JOLTEON,35,MAROWAK,35,ALAKAZAM,40,UNIQUE_BLASTOISE_UNIQUE,0",
+      "before": [
+        [
+          "PIDGEOT",
+          37
+        ],
+        [
+          "GROWLITHE",
+          38
+        ],
+        [
+          "EXEGGCUTE",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "UNIQUE_BLASTOISE_UNIQUE",
+          40
+        ]
+      ],
+      "after": [
+        [
+          "CROBAT",
+          37
+        ],
+        [
+          "JOLTEON",
+          38
+        ],
+        [
+          "MAROWAK",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "UNIQUE_BLASTOISE_UNIQUE",
+          40
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 8,
+      "before_line": "\tdb $FF,37,PIDGEOT,38,GYARADOS,35,GROWLITHE,35,ALAKAZAM,40,VENUSAUR,0",
+      "after_line": "\tdb $FF,37,CROBAT,38,FLAREON,35,MAROWAK,35,ALAKAZAM,40,VENUSAUR,0",
+      "before": [
+        [
+          "PIDGEOT",
+          37
+        ],
+        [
+          "GYARADOS",
+          38
+        ],
+        [
+          "GROWLITHE",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "VENUSAUR",
+          40
+        ]
+      ],
+      "after": [
+        [
+          "CROBAT",
+          37
+        ],
+        [
+          "FLAREON",
+          38
+        ],
+        [
+          "MAROWAK",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "VENUSAUR",
+          40
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 9,
+      "before_line": "\tdb $FF,37,PIDGEOT,38,EXEGGCUTE,35,GYARADOS,35,ALAKAZAM,40,CHARIZARD,0",
+      "after_line": "\tdb $FF,37,CROBAT,38,VAPOREON,35,MAROWAK,35,ALAKAZAM,40,CHARIZARD,0",
+      "before": [
+        [
+          "PIDGEOT",
+          37
+        ],
+        [
+          "EXEGGCUTE",
+          38
+        ],
+        [
+          "GYARADOS",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "CHARIZARD",
+          40
+        ]
+      ],
+      "after": [
+        [
+          "CROBAT",
+          37
+        ],
+        [
+          "VAPOREON",
+          38
+        ],
+        [
+          "MAROWAK",
+          35
+        ],
+        [
+          "ALAKAZAM",
+          35
+        ],
+        [
+          "CHARIZARD",
+          40
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 10,
+      "before_line": "\tdb $FF,47,PIDGEOT,45,RHYHORN,45,GROWLITHE,47,EXEGGCUTE,50,ALAKAZAM,53,UNIQUE_BLASTOISE_UNIQUE,0",
+      "after_line": "\tdb $FF,47,DODRIO,45,DONPHAN,45,MAGNETON,47,JOLTEON,50,ALAKAZAM,53,UNIQUE_BLASTOISE_UNIQUE,0",
+      "before": [
+        [
+          "PIDGEOT",
+          47
+        ],
+        [
+          "RHYHORN",
+          45
+        ],
+        [
+          "GROWLITHE",
+          45
+        ],
+        [
+          "EXEGGCUTE",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "UNIQUE_BLASTOISE_UNIQUE",
+          53
+        ]
+      ],
+      "after": [
+        [
+          "DODRIO",
+          47
+        ],
+        [
+          "DONPHAN",
+          45
+        ],
+        [
+          "MAGNETON",
+          45
+        ],
+        [
+          "JOLTEON",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "UNIQUE_BLASTOISE_UNIQUE",
+          53
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 11,
+      "before_line": "\tdb $FF,47,PIDGEOT,45,RHYHORN,45,GYARADOS,47,GROWLITHE,50,ALAKAZAM,53,VENUSAUR,0",
+      "after_line": "\tdb $FF,47,DODRIO,45,DONPHAN,45,MAGNETON,47,FLAREON,50,ALAKAZAM,53,VENUSAUR,0",
+      "before": [
+        [
+          "PIDGEOT",
+          47
+        ],
+        [
+          "RHYHORN",
+          45
+        ],
+        [
+          "GYARADOS",
+          45
+        ],
+        [
+          "GROWLITHE",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "VENUSAUR",
+          53
+        ]
+      ],
+      "after": [
+        [
+          "DODRIO",
+          47
+        ],
+        [
+          "DONPHAN",
+          45
+        ],
+        [
+          "MAGNETON",
+          45
+        ],
+        [
+          "FLAREON",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "VENUSAUR",
+          53
+        ]
+      ]
+    },
+    {
+      "trainer": "SONY2",
+      "number": 12,
+      "before_line": "\tdb $FF,47,PIDGEOT,45,RHYHORN,45,EXEGGCUTE,47,GYARADOS,50,ALAKAZAM,53,CHARIZARD,0",
+      "after_line": "\tdb $FF,47,DODRIO,45,DONPHAN,45,MAGNETON,47,VAPOREON,50,ALAKAZAM,53,CHARIZARD,0",
+      "before": [
+        [
+          "PIDGEOT",
+          47
+        ],
+        [
+          "RHYHORN",
+          45
+        ],
+        [
+          "EXEGGCUTE",
+          45
+        ],
+        [
+          "GYARADOS",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "CHARIZARD",
+          53
+        ]
+      ],
+      "after": [
+        [
+          "DODRIO",
+          47
+        ],
+        [
+          "DONPHAN",
+          45
+        ],
+        [
+          "MAGNETON",
+          45
+        ],
+        [
+          "VAPOREON",
+          47
+        ],
+        [
+          "ALAKAZAM",
+          50
+        ],
+        [
+          "CHARIZARD",
+          53
+        ]
+      ]
+    }
+  ]
+}

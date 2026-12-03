@@ -1,22 +1,17 @@
 _Route22RivalBeforeBattleText1::
-	text "<RIVAL>: Hey!"
+	text "<RIVAL>: Hey,"
 	line "<PLAYER>!"
 
-	para "You're going to"
-	line "#MON LEAGUE?"
+	para "Already heading"
+	line "to the LEAGUE?"
+	cont "Good luck with"
+	cont "no BADGEs!"
 
-	para "Forget it! You"
-	line "probably don't"
-	cont "have any BADGEs!"
-
-	para "The guard won't"
-	line "let you through!"
-
-	para "By the way, did"
-	line "your #MON"
-	cont "get any stronger?"
+	para "I've been trying"
+	line "new #MON."
+	cont "Let's see if yours"
+	cont "can keep up!"
 	done
-
 _Route22RivalAfterBattleText1::
 	text "I heard #MON"
 	line "LEAGUE has many"

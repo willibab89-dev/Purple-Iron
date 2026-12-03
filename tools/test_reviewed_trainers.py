@@ -92,8 +92,8 @@ def validate(version):
         assert set(leaders).isdisjoint(league_rematches)
         leaders.update(league_rematches)
         source=(ROOT/'data/trainer_parties.asm').read_text()
-        # The reviewed historical roster remains unchanged; these two new
-        # optional teachers are covered separately by their battle tests.
+        # Normalize the approved new teachers and rival changes before checking
+        # that every other reviewed roster remains unchanged.
         baseline=source.replace('; Viridian school teacher: an optional lesson in type matchups.\n\tdb 7,ODDISH,POLIWAG,0\n','').replace('; Retired teacher in Pewter City.\n\tdb 9,PIDGEY,GEODUDE,0\n','')
         for label, roster in (('Cerulean status lesson.', '18,BUTTERFREE,PARAS'),
                               ('Lavender ghost lesson.', '26,GASTLY,HAUNTER'),
@@ -102,6 +102,12 @@ def validate(version):
             entry=' ; '+label+'\n\tdb '+roster+',0\n'
             assert entry in baseline, label
             baseline=baseline.replace(entry,'')
+        rival_review=json.loads((ROOT/'data/rival_team_review.json').read_text())['records']
+        rival_teams={(d['trainer'],d['number']):d for d in rival_review}
+        assert len(rival_teams)==18
+        for row in rival_review:
+            assert baseline.count(row['after_line']+'\n')==1, (row['trainer'],row['number'])
+            baseline=baseline.replace(row['after_line']+'\n',row['before_line']+'\n',1)
         assert baseline != source
         assert hashlib.sha256(baseline.encode()).hexdigest()==plan['trainer_parties_sha256']
         rom=(ROOT/(version+'.gbc')).read_bytes()
@@ -148,7 +154,7 @@ def validate(version):
             assert max(lv for s,lv in d['after'])==max(lv for s,lv in d['before'])-added,key
             assert 1<=len(d['after'])<=6
         for key,d in protected.items():
-            roster=leaders[key]['after'] if key in leaders else d['before']
+            roster=rival_teams[key]['after'] if key in rival_teams else leaders[key]['after'] if key in leaders else d['before']
             assert records[key]==[(indexes[s],lv) for s,lv in roster],('protected/leader',key)
         for key,d in rematches.items():
             assert records[key]==[(indexes[s],lv) for s,lv in d['after']],('rematch',key)
@@ -180,7 +186,7 @@ def validate(version):
                 assert (slot,move_slot) not in writes,(trainer,number,slot,move_slot)
                 writes.add((slot,move_slot))
             pos+=1
-        dexorder=data('PokedexOrder')[:190]
+        dexorder=data('PokedexOrder')[:max(indexes.values())]
         tune={d['dex']:d for d in TUNING.values()}
         tmplan=json.loads((ROOT/'data/tm_distribution.json').read_text())
         tms={d['dex']:d for d in tmplan['entries']}
@@ -222,6 +228,10 @@ def validate(version):
                     assert pp==[min(move_data[(m-1)*6+5]+(5 if resourceful else 0),63) if m else 0 for m in moves],('PP',key,moves,pp)
                     # Ditto's automatic transformation supplies its offense.
                     assert index==indexes['DITTO'] or any(move_data[(m-1)*6+2]>0 for m in nonzero),('no attack',key,moves)
+                if dex not in tune:
+                    # New post-review species have their own learnset tests.
+                    assert any(move_data[(m-1)*6+2]>0 for m in nonzero), ('no attack',key,moves)
+                    continue
                 d=tune[dex]
                 allowed={MOVES[m] for m in d['start']}|{MOVES[m] for lv,m in d['learn'] if lv<=level}
                 allowed|={machines[n-1] for n in tms[dex]['new'] if n<=55}
@@ -239,7 +249,7 @@ def validate(version):
         assert seen==set(expected) and special==1
         for title in ('ReviewedNidoranMUnique','ReviewedOmanyteUnique','ReviewedOnixBrock','ReviewedRaichuUnique','ReviewedSquirtleUnique','ReviewedTangelaErika','ReviewedTentacoolBig','ReviewedVenusaurErika'):
             bank,a=syms[title+'EvosMoves'];assert game.memory[bank,a]==0
-        print(f'{version}: {len(records)} teams/{entries} entries, 313 unchanged regular rosters, 12 base Gym/Elite, seven Gym and seven League rematch teams/send-outs/PP, 36 unchanged other boss rosters, {len(expected)} exact boss sets and bounded overrides passed')
+        print(f'{version}: {len(records)} teams/{entries} entries, 313 unchanged regular rosters, 12 base Gym/Elite, seven Gym and seven League rematch teams/send-outs/PP, 36 audited other boss rosters, {len(expected)} exact boss sets and bounded overrides passed')
     finally:
         game.stop(save=False)
 

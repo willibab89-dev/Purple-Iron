@@ -1,21 +1,16 @@
 _CeruleanCityText_19668::
-	text "<RIVAL>: Yo!"
+	text "<RIVAL>: Yo,"
 	line "<PLAYER>!"
 
-	para "You're still"
-	line "struggling along"
-	cont "back here?"
+	para "I swapped my team"
+	line "around again."
+	cont "There are too many"
+	cont "#MON to try just"
+	cont "one lineup!"
 
-	para "I'm doing great!"
-	line "I caught a bunch"
-	cont "of strong and"
-	cont "smart #MON!"
-
-	para "Here, let me see"
-	line "what you caught,"
-	cont "<PLAYER>!"
+	para "Let's see what"
+	line "you brought!"
 	done
-
 _CeruleanCityText_1966d::
 	text "Hey!"
 	line "Take it easy!"

@@ -9,28 +9,17 @@ _SSAnne2Text1::
 	done
 
 _SSAnneRivalBeforeBattleText::
-	text "<RIVAL>: Bonjour!"
+	text "<RIVAL>: Bonjour,"
 	line "<PLAYER>!"
 
-	para "Imagine seeing"
-	line "you here!"
+	para "I've been testing"
+	line "a different team"
+	cont "on this trip."
 
-	para "<PLAYER>, were you"
-	line "really invited?"
-
-	para "So how's your"
-	line "#DEX coming?"
-
-	para "I already caught"
-	line "40 kinds, pal!"
-
-	para "Different kinds"
-	line "are everywhere!"
-
-	para "Crawl around in"
-	line "grassy areas!"
+	para "You're just in"
+	line "time to be my"
+	cont "next experiment!"
 	done
-
 _SSAnneRivalDefeatedText::
 	text "Humph!"
 

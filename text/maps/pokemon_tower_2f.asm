@@ -1,15 +1,16 @@
 _PokemonTower2Text_6062d::
 	text "<RIVAL>: Hey,"
-	line "<PLAYER>! What"
-	cont "brings you here?"
-	cont "Your #MON"
-	cont "don't look dead!"
+	line "<PLAYER>!"
 
-	para "I can at least"
-	line "make them faint!"
-	cont "Let's go, pal!"
+	para "I came to see what"
+	line "GHOST types do."
+	cont "Naturally, I found"
+	cont "new teammates!"
+
+	para "Let's see if they"
+	line "can make yours"
+	cont "faint!"
 	done
-
 _PokemonTower2Text_60632::
 	text "What?"
 	line "You stinker!"
