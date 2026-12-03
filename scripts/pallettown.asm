@@ -18,46 +18,33 @@ PalletTownScriptPointers:
 	dw PalletTownScript6
 
 PalletTownScript0:
-	CheckEvent EVENT_FOLLOWED_OAK_INTO_LAB
+	CheckEvent EVENT_GOT_STARTER
 	ret nz
 	ld a, [wYCoord]
-	cp 1 ; is player near north exit?
+	cp 1
 	ret nz
-	xor a
-	ld [hJoyHeld], a
-	ld a, PLAYER_DIR_DOWN
-	ld [wPlayerMovingDirection], a
-	ld a, $FF
-	call PlaySound ; stop music
-	ld a, BANK(Music_MeetProfOak)
-	ld c, a
-	ld a, MUSIC_MEET_PROF_OAK ; “oak appears” music
-	call PlayMusic
-	ld a, $FC
-	ld [wJoyIgnore], a
-	SetEvent EVENT_OAK_APPEARED_IN_PALLET
-
-	; trigger the next script
+	ld hl, PalletGrassWarning
+	call PrintText
+	ld a, 1
+	ld [wSimulatedJoypadStatesIndex], a
+	ld a, D_DOWN
+	ld [wSimulatedJoypadStatesEnd], a
+	call StartSimulatingJoypadStates
 	ld a, 1
 	ld [wPalletTownCurScript], a
 	ret
 
 PalletTownScript1:
+	ld a, [wSimulatedJoypadStatesIndex]
+	and a
+	ret nz
 	xor a
-	ld [wcf0d], a
-	ld a, 1
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
-	ld a, $FF
-	ld [wJoyIgnore], a
-	ld a, HS_PALLET_TOWN_OAK
-	ld [wMissableObjectIndex], a
-	predef ShowObject
-
-	; trigger the next script
-	ld a, 2
 	ld [wPalletTownCurScript], a
 	ret
+
+PalletGrassWarning:
+	TX_FAR _PalletGrassWarning
+	db "@"
 
 PalletTownScript2:
 	ld a, 1

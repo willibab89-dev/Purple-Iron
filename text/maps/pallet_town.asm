@@ -1,3 +1,12 @@
+_PalletGrassWarning::
+	text "You shouldn't go"
+	line "into tall grass"
+	cont "without a #MON!"
+
+	para "Visit PROF.OAK's"
+	line "LAB first."
+	done
+
 _OakAppearsText::
 	text "OAK: Hey! Wait!"
 	line "Don't go out!@@"

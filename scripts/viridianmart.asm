@@ -1,9 +1,10 @@
 ViridianMartScript:
-	call ViridianMartScript_1d47d
-	call EnableAutoTextBoxDrawing
-	ld hl, ViridianMartScriptPointers
-	ld a, [wViridianMarketCurScript]
-	jp CallFunctionInTable
+	ld hl, ViridianMartTextPointers + $a
+	ld a, l
+	ld [wMapTextPtr], a
+	ld a, h
+	ld [wMapTextPtr + 1], a
+	jp EnableAutoTextBoxDrawing
 
 ViridianMartScript_1d47d:
 	CheckEvent EVENT_OAK_GOT_PARCEL

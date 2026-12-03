@@ -568,3 +568,19 @@ _OaksLabText_AideQ_reject::
 	line "you change your"
 	cont "mind later."
 	done
+
+_OaksLabEarlyDexText::
+	text "OAK: <PLAYER> and"
+	line "<RIVAL>, take these"
+	cont "#DEXes!"
+
+	para "They record the"
+	line "#MON you see"
+	cont "and catch."
+
+	para "Please help me"
+	line "complete my guide!"
+
+	para "<PLAYER> and <RIVAL>"
+	line "received #DEXes!"
+	done

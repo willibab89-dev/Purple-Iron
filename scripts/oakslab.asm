@@ -32,18 +32,17 @@ OaksLabScriptPointers:
 	dw OaksLabScript19
 
 OaksLabScript0:
-	CheckEvent EVENT_OAK_APPEARED_IN_PALLET
-	ret z
-	ld a, [wNPCMovementScriptFunctionNum]
-	and a
+	CheckEvent EVENT_GOT_STARTER
 	ret nz
-	ld a, HS_OAKS_LAB_OAK_2
+	ld a, HS_OAKS_LAB_OAK_1
 	ld [wMissableObjectIndex], a
 	predef ShowObject
-	ld hl, wd72e
-	res 4, [hl]
-
-	ld a, $1
+	ld a, HS_OAKS_LAB_OAK_2
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	SetEvent EVENT_FOLLOWED_OAK_INTO_LAB
+	SetEvent EVENT_FOLLOWED_OAK_INTO_LAB_2
+	ld a, 5
 	ld [wOaksLabCurScript], a
 	ret
 
@@ -333,12 +332,35 @@ OaksLabScript9:
 	ld [hSpriteIndexOrTextID], a
 	call DisplayTextID
 	SetEvent EVENT_GOT_STARTER
+	ld hl, OaksLabEarlyDexText
+	call PrintText
+	SetEvent EVENT_GOT_POKEDEX
+	SetEvent EVENT_OAK_GOT_PARCEL
+	SetEvent EVENT_1ST_ROUTE22_RIVAL_BATTLE
+	ResetEvent EVENT_2ND_ROUTE22_RIVAL_BATTLE
+	SetEvent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	ld a, HS_POKEDEX_1
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	ld a, HS_POKEDEX_2
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	ld a, HS_LYING_OLD_MAN
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	ld a, HS_OLD_MAN
+	ld [wMissableObjectIndex], a
+	predef ShowObject
 	xor a
 	ld [wJoyIgnore], a
 
 	ld a, $a
 	ld [wOaksLabCurScript], a
 	ret
+
+OaksLabEarlyDexText:
+	TX_FAR _OaksLabEarlyDexText
+	db "@"
 
 OaksLabScript10:
 	ld a, [wYCoord]
