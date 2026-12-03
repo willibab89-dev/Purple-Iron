@@ -2828,7 +2828,7 @@ wSSAnne9CurScript:: ; d609
 	ds 1
 wRoute22CurScript:: ; d60a
 	ds 1
-	ds 1
+wRoute2ChallengeCurScript:: ds 1
 wRedsHouse2CurScript:: ; d60c
 	ds 1
 wViridianMarketCurScript:: ; d60d
@@ -2843,7 +2843,7 @@ wLavenderLessonCurScript:: ds 1
 wFuchsiaLessonCurScript:: ds 1
 wPewterChallengeCurScript:: ds 1
 wFishingChallengeCurScript:: ds 1
-	ds 1
+wRetreatChallengeCurScript:: ds 1
 wSSAnne5CurScript:: ; d617
 	ds 1
 wViridianForestCurScript:: ; d618

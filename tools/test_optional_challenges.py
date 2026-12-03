@@ -11,6 +11,8 @@ from test_move_patch_3 import constants
 CASES = (
     ('Pewter', 0x37, 2, 'HIKER', 1, 0x930, 'wPewterChallengeCurScript', ('GEODUDE', 'MACHOP', 'ONIX')),
     ('Fishing', 0xbd, 1, 'FISHER', 11, 0x931, 'wFishingChallengeCurScript', ('GYARADOS', 'POLIWAG', 'OMANYTE', 'KABUTO')),
+    ('Retreat', 0xbc, 1, 'BIRD_KEEPER', 1, 0x932, 'wRetreatChallengeCurScript', ('PIDGEOTTO', 'FEAROW', 'DODUO')),
+    ('Cave', 0x30, 1, 'JR_TRAINER_F', 2, 0x933, 'wRoute2ChallengeCurScript', ('RATTATA', 'PIKACHU', 'MEOWTH')),
 )
 
 def validate(version, cgb):
@@ -48,6 +50,19 @@ def validate(version, cgb):
             choices[:]=[1]; shown.clear(); call('Route12HouseText1',1)
             assert not choices and addr('Route12HouseText_564c0') in shown
             assert addr('FishingChallengeOffer') not in shown and not event(0x931)
+            # The retreat first gives FLY; the challenge appears on a later visit.
+            events=constants(ROOT/'constants/event_constants.asm'); hm=events['EVENT_GOT_HM02']
+            put('wCurMap',0xbc); put('wSpriteIndex',1); put('wNumBagItems',20)
+            game.memory[addr('wBagItems'):addr('wBagItems')+41]=[0x14,99]*20+[255]
+            shown.clear(); choices.clear(); call('Route16HouseText1',1)
+            assert not event(hm) and addr('HM02NoRoomText') in shown and not choices
+            put('wNumBagItems',0); put('wBagItems',255); shown.clear(); call('Route16HouseText1',1)
+            assert event(hm) and addr('ReceivedHM02Text') in shown and not choices
+            choices[:]=[1]; shown.clear(); call('Route16HouseText1',1)
+            assert not choices and addr('RetreatChallengeOffer') in shown
+            put('wCurMap',0x30); put('wSpriteIndex',1); choices[:]=[1]; shown.clear()
+            call('Route2HouseText1',1)
+            assert not choices and addr('Route2HouseOriginalText1') in shown and addr('CaveChallengeOffer') in shown
             for prefix,mapid,sprite,klass,number,flag,scriptvar,mons in CASES:
                 for n,v in (('wCurMap',mapid),('wSpriteIndex',sprite),('wCurMapScript',0),(scriptvar,0),('wFlags_D733',0),('wFlags_0xcd60',0),('wLinkState',0)): put(n,v)
                 extra=addr('wMapSpriteExtraData')+(sprite-1)*2
@@ -60,12 +75,20 @@ def validate(version, cgb):
                 call('ReadTrainer')
                 assert get('wEnemyPartyCount')==len(mons)
                 assert [get('wEnemyMon'+str(i+1)) for i in range(len(mons))]==[species[m] for m in mons]
-                script='PewterHouse1Script' if prefix=='Pewter' else 'Route12HouseScript'
+                script={'Pewter':'PewterHouse1Script','Fishing':'Route12HouseScript','Retreat':'Route16HouseScript','Cave':'Route2HouseScript'}[prefix]
                 put('wIsInBattle',0xff); put('wd730',0); call(script); assert not event(flag)
                 put('wCurMapScript',0); put('wFlags_D733',0); put('wFlags_0xcd60',0)
                 choices[:]=[0]; call(label); assert get('wCurMapScript')==2
                 put('wIsInBattle',2); put('wd730',0); call(script); assert event(flag) and get(scriptvar)==0
-                choices.clear(); shown.clear(); call(label); assert not choices and addr(prefix+'ChallengeAfter') in shown
+                choices.clear(); shown.clear()
+                if prefix in ('Retreat', 'Cave'):
+                    reward_flag, item = (0x934, 0x4f) if prefix == 'Retreat' else (0x935, 0x13)
+                    put('wNumBagItems',20); game.memory[addr('wBagItems'):addr('wBagItems')+41]=[0x14,99]*20+[255]
+                    call(label); assert not event(reward_flag) and addr(prefix+'ChallengeFull') in shown
+                    put('wNumBagItems',0); put('wBagItems',255); shown.clear(); call(label)
+                    assert event(reward_flag) and list(game.memory[addr('wBagItems'):addr('wBagItems')+3])==[item,1,255]
+                    shown.clear()
+                call(label); assert not choices and addr(prefix+'ChallengeAfter') in shown
             call('SaveSAVtoSRAM0')
             for case in CASES:
                 flag=case[5]; game.memory[addr('wEventFlags')+flag//8] &= ~(1 << (flag%8))
