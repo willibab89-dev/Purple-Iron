@@ -296,6 +296,30 @@ def validate(version):
         put('wMenuItemToSwap',0);put('wWhichPokemon',0);call('SwitchPartyMon_InitVarOrSwapData')
         put('wCurrentMenuItem',1);call('SwitchPartyMon_InitVarOrSwapData')
         assert inspect('wPartyMon1')==second and inspect('wPartyMon2')==first
+        # Nature Stone uses the first living lead's nature half the time.
+        item_ids=constants(ROOT/'constants/item_constants.asm')
+        def held(i, value):
+            game.memory[0]=10;game.memory[0x4000]=4
+            game.memory[addr('sExtraParty')+i*40+31]=value
+            game.memory[0x4000]=0;game.memory[0]=0
+        put('wPartyCount',2);put('wIsInBattle',1);put('wBattleType',0)
+        word('wPartyMon1HP',10);word('wPartyMon2HP',10)
+        stored('wPartyMon1',137,4,22,3);stored('wPartyMon2',55,2,22,3)
+        held(0,item_ids['NATURE_STONE']);held(1,0)
+        for roll,expected in ((0,137),(127,137),(128,roll_ids[87%43]),(255,roll_ids[87%43])):
+            put('wNatureMode',0);rng(2,87,roll);call('NatureInitializeEnemy')
+            assert game.memory[addr('wNatureIDs')+1]==expected and get('wNatureEnemySlot')==3,(version,roll,expected)
+            assert state['index']==3
+        # A fainted lead is skipped, but a non-lead holder does not apply.
+        held(0,0);held(1,item_ids['NATURE_STONE']);put('wNatureMode',0)
+        rng(2,87);call('NatureInitializeEnemy')
+        assert game.memory[addr('wNatureIDs')+1]==roll_ids[87%43] and state['index']==2
+        word('wPartyMon1HP',0);put('wNatureMode',0);rng(2,87,0);call('NatureInitializeEnemy')
+        assert game.memory[addr('wNatureIDs')+1]==55 and get('wNatureEnemySlot')==3
+        # The captured wild Pokemon retains the selected nature without another roll.
+        rng(4,99);call('NatureInitializeEnemy');assert state['index']==0
+        assert game.memory[addr('wNatureIDs')+1]==55 and get('wNatureEnemySlot')==3
+        held(0,0);held(1,0);word('wPartyMon1HP',10)
         # Wild capture reload must not reroll an existing nature or ability slot.
         put('wNatureMode',0);put('wIsInBattle',1);rng(2,87);call('NatureInitializeEnemy')
         wild=(game.memory[addr('wNatureIDs')+1],get('wNatureEnemySlot'));assert wild==(roll_ids[87%43],3)

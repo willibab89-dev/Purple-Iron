@@ -206,6 +206,7 @@ NatureInitializeEnemy:
 .freshWild
 	call NatureRollSlot
 	call NatureRoll
+	callab HeldItemNatureStone
 .cache
 	ld a, [wNatureID]
 	ld [wNatureIDs + 1], a

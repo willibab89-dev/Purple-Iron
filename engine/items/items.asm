@@ -176,6 +176,7 @@ ItemUsePtrTable:
 	dw ItemUseHeldItem ; REGEN_STONE
 	dw ItemUseHeldItem ; LUCKY_RIBBON
 	dw ItemUseHeldItem ; TRAINING_WEIGHT
+	dw ItemUseHeldItem ; NATURE_STONE
 
 ItemUseHeldItem:
 	jpab HeldItemGiveFromBag

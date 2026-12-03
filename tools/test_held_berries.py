@@ -164,6 +164,15 @@ def validate(version, cgb):
             assert read('wPartyMon1HP') == 7 and get('wRegenStoneSteps') == 0
             put('wRegenStoneSteps', 9); put('wd730', 128); call('ApplyOutOfBattlePoisonDamage')
             assert read('wPartyMon1HP') == 7 and get('wRegenStoneSteps') == 9
+            # Nature Stone uses the lead's nature without changing the ability slot.
+            random_bank, random_addr = syms['Random']
+            game.memory[random_bank, random_addr:random_addr+3] = [0x3e, 0, 0xc9]
+            put('wPartyCount', 1); put('wIsInBattle', 1); word('wPartyMon1HP', 10)
+            put('wPartyMon1Type2', 0xc0); put('wPartyMon1CatchRate', 55)
+            held(0, items['NATURE_STONE']); put('wNatureID', 2); put('wNatureSlot', 3)
+            call('HeldItemNatureStone'); assert get('wNatureID') == 55 and get('wNatureSlot') == 3
+            put('wIsInBattle', 2); put('wNatureID', 2); call('HeldItemNatureStone')
+            assert get('wNatureID') == 2
             print(f'{version} {"CGB" if cgb else "DMG"}: reusable berries and seeds passed')
         finally: game.stop(save=False)
 

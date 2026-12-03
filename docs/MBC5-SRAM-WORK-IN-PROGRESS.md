@@ -103,6 +103,10 @@ Training Weight, also sold in Viridian Forest, lowers the holder’s calculated
 Speed by 20% (rounded down, minimum 1) and increases each Stat EXP award by
 25% (bonus rounded down), after experience sharing. Stat EXP remains capped at
 65535. Giving or taking it immediately recalculates the holder’s stats.
+Nature Stone, sold by the same merchant, gives a wild Pokémon a 50% chance
+of inheriting the nature of the first living party Pokémon if that lead holds
+it. It does not affect trainer Pokémon, the ability slot or capture reloads,
+and is not consumed. A naturally matching roll can also occur.
 Use an item from the Bag and choose a party Pokémon to give it to; an existing
 held item must first be removed using **TAKE ITEM** at a PC. A full Bag prevents
 removal without changing the held item. Each Pokémon can hold one item.

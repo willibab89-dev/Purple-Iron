@@ -573,6 +573,7 @@ UsableItems_PartyMenu:
 	db REGEN_STONE
 	db LUCKY_RIBBON
 	db TRAINING_WEIGHT
+	db NATURE_STONE
 	db $ff
 
 ; items which close the item menu when used

@@ -158,3 +158,4 @@ ItemNames:
 	db "REGEN STONE@"
 	db "LUCKY RIBBON@"
 	db "TRAINING WGHT@"
+	db "NATURE STONE@"

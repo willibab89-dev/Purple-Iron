@@ -2030,3 +2030,56 @@ HeldItemPrepareTrainingWeight::
 	ld a, 1
 	ld [wTrainingWeightFlag], a
 	ret
+
+; A living lead holding Nature Stone gives wild Pokemon a 50% chance to
+; share its nature. The first living party member is the battle lead; the
+; enemy is initialized before wPlayerMonNumber is selected.
+HeldItemNatureStone::
+	ld a, [wIsInBattle]
+	cp 1
+	ret nz
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	ld c, 0
+	ld hl, wPartyMon1HP
+.findLead
+	ld a, [hli]
+	or [hl]
+	jr nz, .foundLead
+	dec hl
+	ld de, wPartyMon2 - wPartyMon1
+	add hl, de
+	inc c
+	dec b
+	jr nz, .findLead
+	ret
+.foundLead
+	push bc
+	ld a, c
+	ld c, NATURE_STONE
+	call HeldItemCompare
+	pop bc
+	ret nc
+	ld a, c
+	ld hl, wPartyMon1Type2
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	ld a, [hli]
+	and NATURE_FORMAT_MASK
+	cp NATURE_FORMAT_TAG
+	ret nz
+	ld a, [hl]
+	cp NUM_NATURES
+	ret nc
+	push af
+	call Random
+	cp 128
+	jr nc, .keepWildNature
+	pop af
+	ld [wNatureID], a
+	ret
+.keepWildNature
+	pop af
+	ret
