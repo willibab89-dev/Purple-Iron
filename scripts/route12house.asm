@@ -1,5 +1,16 @@
 Route12HouseScript:
-	jp EnableAutoTextBoxDrawing
+	call EnableAutoTextBoxDrawing
+	ld hl, FishingChallengeHeader
+	ld de, FishingChallengeScripts
+	ld a, [wFishingChallengeCurScript]
+	call ExecuteCurMapScriptInTable
+	ld [wFishingChallengeCurScript], a
+	ret
+
+FishingChallengeScripts:
+	dw CheckFightingMapTrainers
+	dw DisplayEnemyTrainerTextAndStartBattle
+	dw EndTrainerBattle
 
 Route12HouseTextPointers:
 	dw Route12HouseText1
@@ -29,7 +40,7 @@ Route12HouseText1:
 	ld hl, Route12HouseText_564cf
 	jr .asm_df984
 .asm_b4cad
-	ld hl, Route12HouseText_564d4
+	jp FishingChallengeConversation
 .asm_df984
 	call PrintText
 	jp TextScriptEnd
@@ -55,3 +66,48 @@ Route12HouseText_564d4:
 Route12HouseText_564d9:
 	TX_FAR _Route12HouseText_564d9
 	db "@"
+
+; The rod remains available before this entirely optional battle.
+FishingChallengeConversation:
+	CheckEvent EVENT_931
+	jr nz, .after
+	ld hl, FishingChallengeOffer
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld hl, FishingChallengeHeader
+	call TalkToTrainer
+.done
+	jp TextScriptEnd
+.after
+	ld hl, FishingChallengeAfter
+	call PrintText
+	jp TextScriptEnd
+
+FishingChallengeHeader:
+	dbEventFlagBit EVENT_931
+	db 0
+	dwEventFlagAddress EVENT_931
+	dw FishingChallengeBefore
+	dw FishingChallengeAfter
+	dw FishingChallengeEnd
+	dw FishingChallengeEnd
+	db $ff
+FishingChallengeOffer:
+	text "How about a match"
+	line "with my best catch?"
+	done
+FishingChallengeBefore:
+	text "Some catches are"
+	line "older than others!"
+	done
+FishingChallengeEnd:
+	text "Great catch!"
+	done
+FishingChallengeAfter:
+	text "The SUPER ROD may"
+	line "find surprises in"
+	cont "familiar waters."
+	done

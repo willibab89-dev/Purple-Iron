@@ -2841,7 +2841,9 @@ wCeruleanLessonCurScript:: ds 1
 wVermilionLessonCurScript:: ds 1
 wLavenderLessonCurScript:: ds 1
 wFuchsiaLessonCurScript:: ds 1
-	ds 3
+wPewterChallengeCurScript:: ds 1
+wFishingChallengeCurScript:: ds 1
+	ds 1
 wSSAnne5CurScript:: ; d617
 	ds 1
 wViridianForestCurScript:: ; d618

@@ -57,4 +57,5 @@ HiddenItemCoords:
 	db VERMILION_DOCK,$00,$15	;joenote - added hidden surfboard and some other dock goodies
 	db VERMILION_DOCK,$01,$01
 	db VERMILION_DOCK,$0A,$1B
+	db BLUES_HOUSE,$01,$07
 	db $ff

@@ -8,7 +8,7 @@ Route12HouseObject:
 	db 0 ; signs
 
 	db 1 ; objects
-	object SPRITE_FISHER, 2, 4, STAY, RIGHT, 1 ; person
+	object SPRITE_FISHER, 2, 4, STAY, RIGHT, 1, OPP_FISHER, 11
 
 	; warp-to
 	warp_to 2, 7, ROUTE_12_HOUSE_WIDTH

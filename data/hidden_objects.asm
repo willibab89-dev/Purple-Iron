@@ -206,9 +206,8 @@ BluesHouseHiddenObjects:
 	db $01,$01,$04
 	db BANK(PrintBookcaseText)
 	dw PrintBookcaseText
-	db $01,$07,$04
-	db BANK(PrintBookcaseText)
-	dw PrintBookcaseText
+	db $01,$07,ETHER
+	dbw BANK(HiddenItems), HiddenItems
 	db $FF
 OaksLabHiddenObjects:
 	db $00,$04,$04
