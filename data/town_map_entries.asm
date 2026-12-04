@@ -58,6 +58,9 @@ InternalMapEntries:
 	IMAP BILLS_HOUSE,               $C,$0,SeaCottageName
 	IMAP VERMILION_DOCK,            $A,$9,VermilionCityName
 	IMAP SS_ANNE_10,                $9,$A,SSAnneName
+	IMAP DIGLETTS_TUNNELS,          $3,$4,DiglettsCaveName
+	IMAP DIGLETTS_DEEP_TUNNELS,     $3,$4,DiglettsCaveName
+	IMAP DIGLETTS_COLONY,           $3,$4,DiglettsCaveName
 	IMAP VICTORY_ROAD_1,            $0,$4,VictoryRoadName
 	IMAP HALL_OF_FAME,              $0,$2,PokemonLeagueName
 	IMAP UNDERGROUND_PATH_NS,       $A,$5,UndergroundPathName

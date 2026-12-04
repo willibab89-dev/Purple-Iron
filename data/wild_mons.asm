@@ -104,9 +104,9 @@ WildDataPointers:
 	dw NoMons
 	dw NoMons
 	dw NoMons
-	dw NoMons
-	dw NoMons
-	dw NoMons
+	dw CaveMons
+	dw DiglettsDeepMons
+	dw DiglettsColonyMons
 	dw PlateauMons1
 	dw NoMons
 	dw NoMons
@@ -319,3 +319,6 @@ INCLUDE "data/wildPokemon/victoryroad2.asm"
 INCLUDE "data/wildPokemon/victoryroad3.asm"
 INCLUDE "data/wildPokemon/victoryroad1.asm"
 INCLUDE "data/wildPokemon/diglettscave.asm"
+
+INCLUDE "data/wildPokemon/diglettsdeep.asm"
+INCLUDE "data/wildPokemon/diglettscolony.asm"

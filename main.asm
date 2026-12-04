@@ -1860,6 +1860,96 @@ INCLUDE "data/mapHeaders/undergroundpathwe.asm"
 INCLUDE "scripts/undergroundpathwe.asm"
 INCLUDE "data/mapObjects/undergroundpathwe.asm"
 
+DiglettsTunnels_h:
+	db CAVERN
+	db DIGLETTS_TUNNELS_HEIGHT, DIGLETTS_TUNNELS_WIDTH
+	dw DiglettsTunnelsBlocks, DiglettsTunnelsTextPointers, DiglettsTunnelsScript
+	db 0
+	dw DiglettsTunnelsObject
+DiglettsTunnelsScript:
+	jp EnableAutoTextBoxDrawing
+DiglettsTunnelsTextPointers:
+	db "@"
+DiglettsTunnelsObject:
+	db $19
+	db 3
+	warp 3, 3, 2, DIGLETTS_CAVE
+	warp 17, 13, 3, DIGLETTS_CAVE
+	warp 5, 3, 0, DIGLETTS_DEEP_TUNNELS
+	db 0
+	db 0
+	warp_to 3, 3, DIGLETTS_TUNNELS_WIDTH
+	warp_to 17, 13, DIGLETTS_TUNNELS_WIDTH
+	warp_to 5, 3, DIGLETTS_TUNNELS_WIDTH
+DiglettsTunnelsBlocks: INCBIN "maps/diglettstunnels.blk"
+
+DiglettsDeepTunnels_h:
+	db CAVERN
+	db DIGLETTS_DEEP_TUNNELS_HEIGHT, DIGLETTS_DEEP_TUNNELS_WIDTH
+	dw DiglettsDeepTunnelsBlocks, DiglettsDeepTunnelsTextPointers, DiglettsDeepTunnelsScript
+	db 0
+	dw DiglettsDeepTunnelsObject
+DiglettsDeepTunnelsScript:
+	ld a, [wWarpedFromWhichMap]
+	cp ROCK_TUNNEL_1
+	jr nz, .normalEntry
+	xor a
+	ld [wMapPalOffset], a
+	ld a, DIGLETTS_DEEP_TUNNELS
+	ld [wWarpedFromWhichMap], a
+.normalEntry
+	jp EnableAutoTextBoxDrawing
+DiglettsDeepTunnelsTextPointers:
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+	dw BoulderText
+DiglettsDeepTunnelsObject:
+	db $03
+	db 4
+	warp 3, 11, 2, DIGLETTS_TUNNELS
+	warp 25, 11, 5, MT_MOON_1
+	warp 13, 3, 8, ROCK_TUNNEL_1
+	warp 13, 21, 0, DIGLETTS_COLONY
+	db 0
+	db 8
+	object SPRITE_BOULDER, 8, 10, STAY, BOULDER_MOVEMENT_BYTE_2, 1
+	object SPRITE_BOULDER, 8, 11, STAY, BOULDER_MOVEMENT_BYTE_2, 2
+	object SPRITE_BOULDER, 20, 10, STAY, BOULDER_MOVEMENT_BYTE_2, 3
+	object SPRITE_BOULDER, 20, 11, STAY, BOULDER_MOVEMENT_BYTE_2, 4
+	object SPRITE_BOULDER, 12, 6, STAY, BOULDER_MOVEMENT_BYTE_2, 5
+	object SPRITE_BOULDER, 13, 6, STAY, BOULDER_MOVEMENT_BYTE_2, 6
+	object SPRITE_BOULDER, 12, 16, STAY, BOULDER_MOVEMENT_BYTE_2, 7
+	object SPRITE_BOULDER, 13, 16, STAY, BOULDER_MOVEMENT_BYTE_2, 8
+	warp_to 3, 11, DIGLETTS_DEEP_TUNNELS_WIDTH
+	warp_to 25, 11, DIGLETTS_DEEP_TUNNELS_WIDTH
+	warp_to 13, 3, DIGLETTS_DEEP_TUNNELS_WIDTH
+	warp_to 13, 21, DIGLETTS_DEEP_TUNNELS_WIDTH
+DiglettsDeepTunnelsBlocks: INCBIN "maps/diglettsdeep.blk"
+
+DiglettsColony_h:
+	db CAVERN
+	db DIGLETTS_COLONY_HEIGHT, DIGLETTS_COLONY_WIDTH
+	dw DiglettsColonyBlocks, DiglettsColonyTextPointers, DiglettsColonyScript
+	db 0
+	dw DiglettsColonyObject
+DiglettsColonyScript:
+	jp EnableAutoTextBoxDrawing
+DiglettsColonyTextPointers:
+	db "@"
+DiglettsColonyObject:
+	db $19
+	db 1
+	warp 3, 3, 3, DIGLETTS_DEEP_TUNNELS
+	db 0
+	db 0
+	warp_to 3, 3, DIGLETTS_COLONY_WIDTH
+DiglettsColonyBlocks: INCBIN "maps/diglettscolony.blk"
+
 INCLUDE "data/mapHeaders/diglettscave.asm"
 INCLUDE "scripts/diglettscave.asm"
 INCLUDE "data/mapObjects/diglettscave.asm"

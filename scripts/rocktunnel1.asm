@@ -1,4 +1,15 @@
 RockTunnel1Script:
+	ld a, [wWarpedFromWhichMap]
+	cp DIGLETTS_DEEP_TUNNELS
+	jr nz, .normalEntry
+	ld a, ROUTE_10
+	ld [wLastMap], a
+; Initialize darkness once; Flash must remain effective after this frame.
+	ld a, $06
+	ld [wMapPalOffset], a
+	ld a, ROCK_TUNNEL_1
+	ld [wWarpedFromWhichMap], a
+.normalEntry
 	call EnableAutoTextBoxDrawing
 	ld hl, RockTunnel1TrainerHeader0
 	ld de, RockTunnel1ScriptPointers

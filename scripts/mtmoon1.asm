@@ -1,4 +1,10 @@
 MtMoon1Script:
+	ld a, [wWarpedFromWhichMap]
+	cp DIGLETTS_DEEP_TUNNELS
+	jr nz, .normalEntry
+	ld a, ROUTE_4
+	ld [wLastMap], a
+.normalEntry
 	call EnableAutoTextBoxDrawing
 	ld hl, MtMoon1TrainerHeader0
 	ld de, MtMoon1ScriptPointers

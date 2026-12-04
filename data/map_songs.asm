@@ -104,9 +104,9 @@ MapSongBanks:
 	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ; SSAnne8
 	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ; SSAnne9
 	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ; SSAnne10
-	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ;unused
-	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ;unused
-	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ;unused
+	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ; Digletts tunnels
+	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ; Digletts deep tunnels
+	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ; Digletts colony
 	db MUSIC_DUNGEON3, BANK(Music_Dungeon3) ; VictoryRoad1
 	db MUSIC_POKEMON_TOWER, BANK(Music_PokemonTower) ;unused
 	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ;unused

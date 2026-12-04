@@ -1,0 +1,14 @@
+DiglettsDeepMons:
+	db $12
+	db 28,DIGLETT
+	db 29,GEODUDE
+	db 29,SANDSHREW
+	db 30,DIGLETT
+	db 30,ZUBAT
+	db 30,GRAVELER
+	db 31,SANDSHREW
+	db 32,DUGTRIO
+	db 33,DUGTRIO
+	db 33,ONIX
+	db $00
+

@@ -1,7 +1,7 @@
 RockTunnel1Object:
 	db $3 ; border block
 
-	db 8 ; warps
+	db 9 ; warps
 	warp 15, 3, 1, -1
 	warp 15, 0, 1, -1
 	warp 15, 33, 2, -1
@@ -10,6 +10,8 @@ RockTunnel1Object:
 	warp 5, 3, 1, ROCK_TUNNEL_2
 	warp 17, 11, 2, ROCK_TUNNEL_2
 	warp 37, 17, 3, ROCK_TUNNEL_2
+
+	warp 17, 5, 2, DIGLETTS_DEEP_TUNNELS
 
 	db 1 ; signs
 	sign 11, 29, 8 ; RockTunnel1Text8
@@ -32,3 +34,5 @@ RockTunnel1Object:
 	warp_to 5, 3, ROCK_TUNNEL_1_WIDTH ; ROCK_TUNNEL_2
 	warp_to 17, 11, ROCK_TUNNEL_1_WIDTH ; ROCK_TUNNEL_2
 	warp_to 37, 17, ROCK_TUNNEL_1_WIDTH ; ROCK_TUNNEL_2
+
+	warp_to 17, 5, ROCK_TUNNEL_1_WIDTH

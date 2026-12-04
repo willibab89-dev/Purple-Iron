@@ -1,0 +1,13 @@
+DiglettsColonyMons:
+	db $10
+	db 30,DIGLETT
+	db 31,DIGLETT
+	db 31,GEODUDE
+	db 32,DIGLETT
+	db 32,SANDSHREW
+	db 33,DUGTRIO
+	db 33,DIGLETT
+	db 34,DUGTRIO
+	db 34,SABLEYE
+	db 35,SABLEYE
+	db $00

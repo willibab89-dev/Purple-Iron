@@ -1,12 +1,14 @@
 MtMoon1Object:
 	db $3 ; border block
 
-	db 5 ; warps
+	db 6 ; warps
 	warp 14, 35, 1, -1
 	warp 15, 35, 1, -1
 	warp 5, 5, 0, MT_MOON_2
 	warp 17, 11, 2, MT_MOON_2
 	warp 25, 15, 3, MT_MOON_2
+
+	warp 7, 33, 1, DIGLETTS_DEEP_TUNNELS
 
 	db 1 ; signs
 	sign 15, 23, 14 ; MtMoon1Text14
@@ -32,3 +34,5 @@ MtMoon1Object:
 	warp_to 5, 5, MT_MOON_1_WIDTH ; MT_MOON_2
 	warp_to 17, 11, MT_MOON_1_WIDTH ; MT_MOON_2
 	warp_to 25, 15, MT_MOON_1_WIDTH ; MT_MOON_2
+
+	warp_to 7, 33, MT_MOON_1_WIDTH
